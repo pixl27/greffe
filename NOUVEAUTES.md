@@ -1,5 +1,32 @@
 # Nouveautés de Greffe
 
+## Version 0.5.0 : Le poids des coups
+
+29 décembre 2026
+
+Les armes frappent plus fort, l’épée passe devant, et les bienfaits de Chessqueen et One2K se voient enfin.
+
+**Le poids des coups**
+- Chaque arme a son propre impact : arrêt, recul de l’ennemi, secousse, élan vers la cible. Une hache ne répond plus comme une dague.
+- L’ennemi plie dès l’instant du contact. Le coup final le casse vraiment, et le dernier ennemi d’une salle tombe au ralenti.
+- Chaque coup a un nouveau son, plus lourd, selon l’arme et ce qu’elle touche.
+- Le héros tient son arme devant lui, pointée vers ta visée, à l’arrêt, en course et en ruée.
+
+**Les bêtes**
+- Le rôdeur, l’archer, l’ogre et le molosse ont de nouveaux corps et une vraie peau peinte.
+- Gorak prépare chaque attaque d’un geste différent : regarde ses bras, tu sauras ce qui vient.
+- L’hoplite avance derrière son bouclier. Fermé, il pare. Ouvert, frappe.
+
+**Chessqueen et One2K**
+- Ils ont leurs portraits peints, seuls et à deux.
+- Leurs bienfaits ont leurs propres effets : pièces d’échecs géantes qui tombent, tours qui te gardent, mur de briques qui éclate, code qui te protège.
+- Leur arrivée aussi : l’échiquier s’allume sous elle, une fenêtre s’ouvre pour lui.
+- Le Pare-feu montre au sol s’il est prêt. Sa version renforcée bloque un coup, puis un autre toutes les 25 secondes.
+
+Pas encore fini : dans la salle, ils ne bougent pas encore. Leurs modèles animés sont en cours.
+
+Ta progression dans la version en ligne est gardée.
+
 ## Version 0.4.0 : Chessqueen et One2K
 
 29 décembre 2026
