@@ -1,5 +1,16 @@
 # Nouveautés de Greffe
 
+## Version 0.1.1 : Les ennemis gelés disparaissent
+
+29 décembre 2026
+
+Une correction, grâce à vos retours.
+
+- Un ennemi tué pendant qu'il était gelé ou changé en pierre restait affiché, et suivait le héros de salle en salle. Il tombe et disparaît maintenant comme les autres.
+- Un ennemi qui tombe au moment où tu passes une porte ne te suit plus dans la salle suivante.
+
+Ta progression dans la version en ligne est gardée.
+
 ## Version 0.1 : Première version à tester
 
 29 décembre 2026
