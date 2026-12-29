@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://pixl27.github.io/greffe/">
 <meta property="og:title" content="Greffe : ils t’ont pris ton corps, prends le leur">
 <meta property="og:description" content="Un jeu d’action à jouer tout de suite dans ton navigateur, sur ordinateur. Rien à installer.">
-<meta property="og:image" content="https://pixl27.github.io/greffe/apercu.jpg?v=0.5.0">
+<meta property="og:image" content="https://pixl27.github.io/greffe/apercu.jpg?v=0.6.0">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -122,12 +122,12 @@ body[data-etat=telephone] .touches{display:none}
  <li>Pouvoirs greffés <b id="kMembres">Q E R F</b></li>
  <li>Pause et réglages <b>Échap</b></li>
 </ul>
-<footer><span>Version 0.5.0, 29 décembre 2026</span><a href="https://github.com/pixl27/greffe/blob/main/NOUVEAUTES.md" target="_blank" rel="noopener">Nouveautés</a><a href="https://github.com/pixl27/greffe#donner-ton-avis" target="_blank" rel="noopener">Donner ton avis</a><span id="tNavigateur" hidden>Le jeu n’a jamais été essayé sur ce navigateur. En cas de souci, ouvre-le dans Chrome ou Edge.</span></footer>
+<footer><span>Version 0.6.0, 29 décembre 2026</span><a href="https://github.com/pixl27/greffe/blob/main/NOUVEAUTES.md" target="_blank" rel="noopener">Nouveautés</a><a href="https://github.com/pixl27/greffe#donner-ton-avis" target="_blank" rel="noopener">Donner ton avis</a><span id="tNavigateur" hidden>Le jeu n’a jamais été essayé sur ce navigateur. En cas de souci, ouvre-le dans Chrome ou Edge.</span></footer>
 </main>
 <script>
 (() => {
 'use strict';
-const FICHIER = 'jeu-0.5.0.html', TAILLE = 37990351, EMPREINTE = '461b0b4a41a4791737b26ea037d70424459983b0630847ef7911d79d1971dce2', RESERVE = 'greffe-jeu';
+const FICHIER = 'jeu-0.6.0.html', TAILLE = 38817978, EMPREINTE = '4dfdea4930723d132c246a3e51e7dd080d5ed2d6d23f324d67b1fa15d0704489', RESERVE = 'greffe-jeu';
 const $ = s => document.querySelector(s), svg = $('.logo'), attend = ms => new Promise(r => setTimeout(r, ms));
 const mo = n => (n / 1e6).toFixed(1).replace('.', ',') + ' Mo';
 let octets = null, recu = 0, poids = TAILLE, mesures = [], occupe = false;

@@ -1,5 +1,37 @@
 # Nouveautés de Greffe
 
+## Version 0.6.0 : Le monde peint
+
+29 décembre 2026
+
+L’interface est peinte à la main, Chessqueen et One2K prennent vie, et les armes claquent vraiment.
+
+**L’interface**
+- Chaque don, objet, serment et organe a son icône peinte. Les cartes ont de vrais cadres d’os, de fer et de cuir.
+- Chaque écran a son décor : l’étal du marchand, la crypte du coffre, l’autel des Titans, la table d’anatomie.
+- En jeu, ta vie est une barre d’os et de sang avec ton cœur à côté. Les portes montrent leur récompense sur un médaillon.
+- Une élite montre toujours sa barre de vie, avec un symbole qui dit son pouvoir.
+
+**Chessqueen et One2K**
+- Ils sont là en chair et en os : ils arrivent, bougent, te regardent approcher, te parlent et te saluent.
+- À deux, ils se répondent. Laisse-les tranquilles un moment, tu verras.
+- Leurs bienfaits ont chacun leur son.
+
+**Les armes**
+- Dix armes de mêlée se chargent, puis claquent : l’épée, les dagues, le marteau, les gantelets, la lance, la hache, l’épée pourrie, la lame de givre, celle de sang et la torche.
+- L’entaille s’ouvre là où tu touches, sur le corps de l’ennemi. Chaque arme a la sienne : une étoile pour la lance, des pierres pour les gantelets, des griffes pour le sang.
+- Au milieu d’un groupe, le coup fait une grande entaille et des plus petites sur les autres.
+
+**Les ennemis**
+- Le mage, la harpie, la pleureuse, la gorgone, la jarre, l’œil, la larve et le ver ont de nouveaux corps et une peau peinte.
+- Chaque espèce a sa couleur à chaque étage : tu sais d’un coup d’œil qui est qui.
+- Les cinq boss et onze espèces ont de nouveaux gestes. Regarde-les se préparer, ils te préviennent.
+- Explosions, fumée, poison, givre et brûlure sont redessinés.
+
+Tu peux parler aux visiteurs d’un peu plus loin.
+
+Ta progression dans la version en ligne est gardée.
+
 ## Version 0.5.0 : Le poids des coups
 
 29 décembre 2026
