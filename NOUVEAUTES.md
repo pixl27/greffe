@@ -1,5 +1,17 @@
 # Nouveautés de Greffe
 
+## Version 0.1.2 : Les boss s'écroulent pour de bon
+
+29 décembre 2026
+
+La suite du ménage chez les morts.
+
+- Un boss vaincu restait presque debout pendant sa chute, et encore derrière l'écran de greffe. Il s'écroule et se défait maintenant dans son explosion, avec toute sa suite.
+- Si une erreur survient pendant une partie, le jeu saute une image au lieu de s'arrêter.
+
+Tous les ennemis ont été repassés un par un, avec chaque statut : plus aucun corps ne reste à l'écran.
+Ta progression dans la version en ligne est gardée.
+
 ## Version 0.1.1 : Les ennemis gelés disparaissent
 
 29 décembre 2026
