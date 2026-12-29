@@ -1,5 +1,28 @@
 # Nouveautés de Greffe
 
+## Version 0.4.0 : Chessqueen et One2K
+
+29 décembre 2026
+
+Deux personnages arrivent dans le donjon : Chessqueen, la joueuse, et One2K, le dev.
+
+**La rencontre**
+- Vide la première salle : l’un des deux t’attend. Une seule rencontre par partie.
+- Chessqueen t’offre une pièce d’échecs parmi cinq : le Pion, le Cavalier, le Fou, la Tour ou la Reine.
+- One2K t’offre un outil parmi cinq : Hotfix, Ctrl + Z, Copier-coller, Overclock ou Pare-feu.
+- Le bienfait choisi te suit jusqu’à la fin de la partie.
+
+**Quand ils sont ensemble**
+- Trois fois sur dix, ils arrivent à deux. Tu prends alors un bienfait de chacun, en version plus puissante.
+- Le Roi et Sudo n’existent que ce jour-là : l’un achève les ennemis affaiblis, l’autre te rend intouchable quelques secondes pendant les combats.
+
+**Ce qu’ils se disent**
+- Ils se cherchent d’une partie à l’autre. Si tu as croisé l’un, l’autre voudra des nouvelles.
+
+Pas encore fini : la force de ces bienfaits n’a pas encore été réglée avec de vrais joueurs. Dis-moi lequel est trop fort, et lequel tu ne prends jamais.
+
+Ta progression dans la version en ligne est gardée.
+
 ## Version 0.3.0 : Les Titans peints
 
 29 décembre 2026
