@@ -1,0 +1,44 @@
+name: Donner mon avis ou signaler un problème
+description: Trois questions, une minute.
+title: "Retour : "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci d'avoir joué ! Tout le monde peut lire ce que tu écris ici : n'y mets rien de personnel.
+        Si c'est un simple avis, réponds comme tu veux, même en une phrase.
+  - type: textarea
+    id: action
+    attributes:
+      label: Que faisais-tu ?
+      placeholder: "Exemple : je combattais le premier boss avec les dagues."
+    validations:
+      required: true
+  - type: textarea
+    id: resultat
+    attributes:
+      label: Que s'est-il passé ?
+      description: Tu peux glisser une capture d'écran dans ce cadre.
+      placeholder: "Exemple : mon personnage est resté coincé dans un mur."
+    validations:
+      required: true
+  - type: dropdown
+    id: navigateur
+    attributes:
+      label: Avec quel navigateur ?
+      options:
+        - Chrome
+        - Edge
+        - Firefox
+        - Safari
+        - Un autre, ou je ne sais pas
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Quelle version du jeu ?
+      description: Elle est écrite en bas de la page de chargement.
+      value: "0.1"
+    validations:
+      required: false
