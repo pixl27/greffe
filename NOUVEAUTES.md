@@ -1,5 +1,30 @@
 # Nouveautés de Greffe
 
+## Version 0.2 : Greffer, mourir, revenir
+
+29 décembre 2026
+
+La plus grosse mise à jour depuis le début : presque tout a changé.
+
+**Se battre**
+- Toutes les armes ont de nouveaux enchaînements et de nouvelles animations : chaque coup part du précédent, et le dernier pèse plus lourd.
+- La manette marche : Xbox, PlayStation ou Switch, avec les bons boutons affichés, les vibrations et tous les menus.
+- Les cinq boss ont chacun leur arène, et les ennemis de nouvelles variantes selon l’étage.
+
+**Se transformer**
+- Un boss vaincu s’écroule dans l’arène. Tu t’approches du membre que tu veux et tu l’arraches toi-même.
+- Quand tu meurs, ton corps reste en bas. À la partie suivante, il se relève avec ton arme et tes membres : bats-le pour en reprendre un morceau.
+- Le marchand vend treize objets, qui changent chacun une règle de la partie.
+
+**Voir et comprendre**
+- La toute première partie commence en plein combat et t’apprend les gestes un par un.
+- Les huit Titans et les cinq boss ont leur portrait peint. Le titre, la mort et l’entrée des deux premiers étages aussi.
+- Ta mort et ta sortie sont maintenant de vraies scènes.
+
+Pas encore fini : l’animation des coups spéciaux, les sons des nouvelles scènes et la difficulté des deux premiers boss, sans doute trop durs quand on débute. La manette n’a été essayée qu’avec des manettes simulées : si un bouton ne répond pas, dis-moi laquelle tu as.
+
+Ta progression dans la version en ligne est gardée.
+
 ## Version 0.1.2 : Les boss s'écroulent pour de bon
 
 29 décembre 2026

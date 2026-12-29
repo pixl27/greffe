@@ -12,11 +12,11 @@
 <meta property="og:url" content="https://pixl27.github.io/greffe/">
 <meta property="og:title" content="Greffe : ils t’ont pris ton corps, prends le leur">
 <meta property="og:description" content="Un jeu d’action à jouer tout de suite dans ton navigateur, sur ordinateur. Rien à installer.">
-<meta property="og:image" content="https://pixl27.github.io/greffe/apercu.jpg?v=0.1.2">
+<meta property="og:image" content="https://pixl27.github.io/greffe/apercu.jpg?v=0.2">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Le héros de Greffe face à Morkath, le dernier boss">
+<meta property="og:image:alt" content="Le héros de Greffe, de dos, face à trois géants enchaînés au fond d’un gouffre">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23efe5d6' d='M2 2h28v11L2 19z'/%3E%3Cpath fill='%23c9293e' d='M2 21l28-6v15H2z'/%3E%3Cpath stroke='%230a0609' stroke-width='5' stroke-linecap='round' d='M7 12l4 13M15 10l4 13M23 8l4 13'/%3E%3Cpath stroke='%23fff6e6' stroke-width='2.4' stroke-linecap='round' d='M7 12l4 13M15 10l4 13M23 8l4 13'/%3E%3C/svg%3E">
 <style>
@@ -26,18 +26,18 @@
 *{box-sizing:border-box}
 html{font-size:max(8px,min(calc(100vw/128),calc(100vh/72)));background:#08040c;color:var(--os)}
 body{margin:0;min-height:100vh;font:500 max(15px,1.9rem)/1.4 var(--corps);overflow-x:hidden}
-.fond{position:fixed;inset:0;z-index:-1;background:url(fond.webp) 60% 20%/cover}
-.fond::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0b070b 24%,rgba(11,7,11,.84) 46%,rgba(11,7,11,.08) 66%,rgba(11,7,11,.3)),linear-gradient(0deg,rgba(11,7,11,.9),rgba(11,7,11,0) 26%)}
-main{min-height:100vh;display:flex;flex-direction:column;align-items:flex-start;padding:15.5vh 5.4rem 2.2rem}
-.logo{display:block;width:66rem;max-width:100%;height:auto;overflow:visible;flex:none}
+.fond{position:fixed;inset:0;z-index:-1;background:url(fond.webp) 100% 40%/cover}
+.fond::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,7,11,.88) 20%,rgba(11,7,11,.62) 44%,rgba(11,7,11,0) 62%),linear-gradient(0deg,rgba(11,7,11,.85),rgba(11,7,11,0) 24%)}
+main{min-height:100vh;display:flex;flex-direction:column;align-items:flex-start;padding:5.6vh 5.4rem 2.2rem}
+.logo{display:block;width:47.6rem;max-width:100%;height:auto;overflow:visible;flex:none}
 .logo .haut,.logo .basL{transition:transform .5s cubic-bezier(.2,.9,.3,1)}
 .logo .haut{transform:translate(calc(var(--reste)*-9px),calc(var(--reste)*-7px))}
 .logo .basL{transform:translate(calc(var(--reste)*9px),calc(var(--reste)*7px))}
 .logo .pt{opacity:0}
 .logo .pt.fait{opacity:1;animation:pique .22s cubic-bezier(.2,.9,.3,1)}
 @keyframes pique{from{opacity:0;transform:translateY(-22px)}}
-.dit{margin:0 0 0 1rem;font-size:max(17px,2.1rem);color:#d8c8ba}
-section{width:66rem;max-width:100%;margin:2.8vh 0 0 1rem}
+.dit{margin:1.4vh 0 0 1rem;font-size:max(17px,2.1rem);color:#d8c8ba}
+section{width:66rem;max-width:100%;margin:9vh 0 0 1rem}
 section[hidden]{display:none}
 h1{margin:0;font:700 max(24px,3rem)/1.1 var(--titre);color:#fff4e6}
 section p{margin:.4rem 0 0;color:var(--os2);max-width:60rem;text-wrap:pretty}
@@ -72,7 +72,7 @@ body[data-etat=telephone] .touches{display:none}
  main{padding:9vh 22px 22px}
  .fond{bottom:auto;height:66vh;background-position:74% 0}
  .fond::after{background:linear-gradient(0deg,#0b070b 4%,rgba(11,7,11,.6) 45%,rgba(11,7,11,.25))}
- .dit{margin:4px 0 0 4px}section,.touches,footer{margin-left:4px;width:calc(100% - 4px)}
+ .dit{margin:4px 0 0 4px}section{margin-top:3vh}section,.touches,footer{margin-left:4px;width:calc(100% - 4px)}
  .touches{grid-template-columns:1fr}
 }
 @media (max-width:820px) and (orientation:portrait){main{padding-top:30vh}}
@@ -92,7 +92,7 @@ body[data-etat=telephone] .touches{display:none}
  <h1 id="tTitre">Le jeu se charge</h1>
  <div class="plaie" role="progressbar" aria-labelledby="tTitre" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i style="--p:0%"></i></div>
  <div class="chiffres"><b id="tMo">Connexion…</b><span id="tTemps"></span></div>
- <p>Il se lance tout seul dès que c’est prêt. Rien à installer, aucun compte à créer.</p>
+ <p>Il se lance tout seul dès que c’est prêt. Tu peux aussi jouer à la manette.</p>
 </section>
 <section data-pour="echec" hidden>
  <h1>Le chargement s’est arrêté</h1>
@@ -106,9 +106,9 @@ body[data-etat=telephone] .touches{display:none}
 </section>
 <section data-pour="telephone" hidden>
  <h1>Ce jeu se joue sur ordinateur</h1>
- <p>Il faut un clavier et une souris. Garde le lien de côté, puis ouvre-le dans <b>Chrome</b> ou <b>Edge</b> sur ton ordinateur : le jeu se lance tout de suite, sans rien installer.</p>
+ <p>Il faut un clavier et une souris, ou une manette. Garde le lien de côté, puis ouvre-le dans <b>Chrome</b> ou <b>Edge</b> sur ton ordinateur : le jeu se lance tout de suite, sans rien installer.</p>
  <button class="btn copie partage">M’envoyer le lien</button>
- <button class="lien" id="bQuandMeme">J’ai un clavier et une souris branchés : lancer quand même</button>
+ <button class="lien" id="bQuandMeme">J’ai une manette, ou un clavier et une souris : lancer quand même</button>
 </section>
 <noscript><section><h1>JavaScript est coupé</h1><p>Le jeu en a besoin. Réactive-le pour cette page, puis recharge-la.</p></section><style>section[data-pour]{display:none}</style></noscript>
 
@@ -118,16 +118,16 @@ body[data-etat=telephone] .touches{display:none}
  <li>Attaquer <b>Clic gauche</b></li>
  <li>Coup spécial <b>Clic droit</b></li>
  <li>Esquiver (ruée) <b>Espace</b></li>
- <li>Parler, ouvrir <b data-k="KeyG">G</b></li>
+ <li>Parler, ouvrir, arracher un membre <b data-k="KeyG">G</b></li>
  <li>Pouvoirs greffés <b id="kMembres">Q E R F</b></li>
  <li>Pause et réglages <b>Échap</b></li>
 </ul>
-<footer><span>Version 0.1.2, 29 décembre 2026</span><a href="https://github.com/pixl27/greffe/blob/main/NOUVEAUTES.md" target="_blank" rel="noopener">Nouveautés</a><a href="https://github.com/pixl27/greffe#donner-ton-avis" target="_blank" rel="noopener">Donner ton avis</a><span id="tNavigateur" hidden>Le jeu n’a jamais été essayé sur ce navigateur. En cas de souci, ouvre-le dans Chrome ou Edge.</span></footer>
+<footer><span>Version 0.2, 29 décembre 2026</span><a href="https://github.com/pixl27/greffe/blob/main/NOUVEAUTES.md" target="_blank" rel="noopener">Nouveautés</a><a href="https://github.com/pixl27/greffe#donner-ton-avis" target="_blank" rel="noopener">Donner ton avis</a><span id="tNavigateur" hidden>Le jeu n’a jamais été essayé sur ce navigateur. En cas de souci, ouvre-le dans Chrome ou Edge.</span></footer>
 </main>
 <script>
 (() => {
 'use strict';
-const FICHIER = 'jeu-0.1.2.html', TAILLE = 24241688, EMPREINTE = 'b3abab337a0c5944c63da9e1828fba723781075866fcadebfa527a8e3bd6b2bd', RESERVE = 'greffe-jeu';
+const FICHIER = 'jeu-0.2.html', TAILLE = 28187604, EMPREINTE = 'd0e35dab648c9a3bfb4a6eae7a2489ddf5b0e5a6f535f05cc183b4a428a5aac1', RESERVE = 'greffe-jeu';
 const $ = s => document.querySelector(s), svg = $('.logo'), attend = ms => new Promise(r => setTimeout(r, ms));
 const mo = n => (n / 1e6).toFixed(1).replace('.', ',') + ' Mo';
 let octets = null, recu = 0, poids = TAILLE, mesures = [], occupe = false;
