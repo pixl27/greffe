@@ -1,5 +1,29 @@
 # Nouveautés de Greffe
 
+## Version 0.2.1 : Les monstres peints
+
+29 décembre 2026
+
+Les premiers monstres peints arrivent, et les combats de boss ont leur vraie fin.
+
+**Ce qui se voit**
+- Gorak, le premier boss, a un nouveau modèle, plus détaillé et couvert de peinture au lieu d’aplats de couleur. L’hoplite et le minotaure de l’étage 4 aussi. Le héros et les quatre autres boss suivront.
+- Chaque étage a maintenant son écran d’entrée peint. La victoire, les visiteurs et la plupart des ennemis du codex ont leur image.
+- La torche laisse un arc de feu. Le givre, le sang, le trident, le marteau, la hache, les gantelets et l’ancre sèment leur propre matière à chaque coup.
+
+**Ce qui se joue**
+- À leur troisième phase, les quatre premiers boss appellent une escorte et se protègent : abats-la pour les atteindre à nouveau.
+- Les grosses vagues arrivent par groupes au lieu de tomber d’un coup, et un champion ferme souvent la salle.
+- Les deux premiers boss sont plus indulgents avec les débutants. Les deux derniers étages sont plus rapides.
+- Contre Morkath, les tombes à briser ont maintenant un contour lumineux.
+
+**Ce qui s’entend**
+- Arracher un membre, mourir, croiser son propre cadavre, sortir vivant : chaque moment a son son. Chaque boss tombe avec le sien.
+
+Pas encore fini : quelques ennemis du codex n’ont pas encore leur portrait, et le héros paraît simple à côté des monstres peints. La difficulté a été réglée avec des joueurs automatiques : dis-moi à quel étage tu bloques, et contre quoi.
+
+Ta progression dans la version en ligne est gardée.
+
 ## Version 0.2 : Greffer, mourir, revenir
 
 29 décembre 2026
