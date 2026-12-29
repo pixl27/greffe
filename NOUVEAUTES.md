@@ -1,5 +1,22 @@
 # Nouveautés de Greffe
 
+## Version 0.3.0 : Les Titans peints
+
+29 décembre 2026
+
+Le héros et les cinq boss sont maintenant sculptés et peints, comme leurs portraits.
+
+**Ce qui se voit**
+- Le héros a un nouveau corps : cheveux blancs en bataille, écharpe et ceinture rouges, bras recousu. Il ressort mieux au milieu des ennemis.
+- Ignara, Nyx, Voltar et Morkath rejoignent Gorak : nouveau modèle, plus détaillé, couvert de peinture au lieu d’aplats de couleur.
+- Les membres que tu arraches gardent cette peinture une fois greffés sur toi.
+- Toutes les armes ont un dégradé et un tranchant clair.
+- Tous les ennemis ont maintenant leur portrait peint dans le codex.
+
+Pas encore fini : la plupart des petits ennemis sont encore en aplats de couleur dans l’arène. Les animations des monstres et des projectiles sont en cours de refonte : ce sera la prochaine étape.
+
+Ta progression dans la version en ligne est gardée.
+
 ## Version 0.2.1 : Les monstres peints
 
 29 décembre 2026
