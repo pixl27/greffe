@@ -1,5 +1,50 @@
 # Nouveautés de Greffe
 
+## Version 0.7.0 : Les Titans se souviennent
+
+30 décembre 2026
+
+Les boss te parlent et se souviennent de toi, le monde a de nouveaux lieux, et le jeu se défend enfin.
+
+**Une vraie difficulté**
+- La seconde chance n’est plus offerte : elle se gagne avec le stigmate « Second cœur ». Une nouvelle sauvegarde commence avec une seule arme.
+- Les ennemis n’apparaissent plus sur toi. Ils frappent plus fort, varient leurs coups et feintent parfois.
+- Longer un mur ou se coller à un bloc ne te met plus à l’abri : avant, bien des ennemis ne te voyaient plus.
+- À chaque phase, un boss reste sur ses gardes et encaisse à moitié, jusqu’à ce qu’il ait montré toutes ses attaques. Ensuite, sa garde cède.
+- Le vol de vie a une réserve par salle, écrite sur la carte.
+- Les bonus trop forts sont calmés : Cronos, l’Obole sous la langue, les stigmates de dégâts (un quart de moins) et les cadeaux de Chessqueen et One2K. Le Second cœur te relève maintenant avec 40, 55 ou 70 % de ta vie. L’Obole ne sert qu’une fois par étage, et son prix double à chaque fois.
+- Ta progression est gardée : rien ne t’est repris, seuls les effets changent.
+
+**Les boss parlent**
+- Chacun a gardé un morceau de ton corps, et s’en sert. Va leur demander.
+- Ils se rappellent combien de fois tu es venu, ce que tu leur as arraché et comment tu es mort.
+- Ils parlent aussi pendant le combat, quand ils tombent, et quand c’est toi qui tombes.
+- Les deux Titans d’un don jumeau se chamaillent devant toi, et le Codex se remplit de tes notes sur chaque ennemi.
+
+**De nouveaux lieux**
+- Quatre salles de combat par étage au lieu de deux : le cœur enchaîné d’un Titan, la mue d’une araignée géante, un navire amarré dans les nuages, un orgue de lave…
+- Les anciennes salles ont chacune leur grand décor : un serpent géant, un géant de bronze pris dans la lave, un poing qui brandit la foudre.
+- L’étal du marchand, la source et la salle au trésor sont maintenant de vrais lieux où souffler. Méfie-toi des mains, au trésor.
+- À l’entrée d’une salle, la caméra te montre ce qu’elle a de plus beau.
+- Les décors vivent : des bêtes s’enfuient à ton passage, les portes s’ouvrent à deux battants, la salle s’apaise quand le dernier ennemi tombe.
+
+**Le sol devient dangereux**
+- Dalles qui s’effondrent, lave qui déborde, toiles qui engluent, foudre entre les paratonnerres, tombes qui rendent leurs morts : chaque étage a son piège. Attires-y tes ennemis.
+
+**Les armes et les ennemis**
+- Ton héros court de tout son corps, et ses lames laissent une vraie traînée. À l’épée, le coup spécial se plante enfin à deux mains, un genou au sol.
+- L’arc, le tromblon et les dés ont leurs vrais gestes, et tes tirs partent de ton arme.
+- Chaque arme a son icône peinte.
+- De nouveaux gestes pour les ennemis, et une vraie entrée en scène pour les boss.
+- Au cœur de la mêlée, tu te vois enfin : tes effets s’adoucissent autour de toi, et le rouge vif annonce un danger.
+- Quand plusieurs attaques se croisent, leurs zones rouges se fondent en une seule : tu vois d’un coup d’œil où ne pas être.
+
+**Corrigé**
+- Une partie commencée avec un membre greffé ne fait plus planter l’affichage.
+
+**À savoir**
+- Le jeu pèse maintenant 49 Mo au lieu de 39 : le premier chargement est un peu plus long.
+
 ## Version 0.6.0 : Le monde peint
 
 29 décembre 2026

@@ -48,17 +48,17 @@ Dans les deux cas, dis ce que tu faisais, ce qui s'est passé et quel navigateur
 ## Ce qui n'est pas fini
 
 - La manette a été essayée avec des manettes simulées, jamais avec une vraie. Si un bouton ne répond pas, dis-moi laquelle tu as.
-- La difficulté se règle encore. Les boss des deux premiers étages sont sans doute trop durs quand on débute.
-- Certains modèles 3D vont être refaits, et il manque des images peintes : visiteurs, ennemis, étages 3 à 5.
-- Les nouveaux moments (membre arraché, mort, sortie) n’ont pas encore tous leur son.
+- La difficulté vient d'être nettement relevée, et elle se règle encore. Tes toutes premières descentes seront rudes, c'est voulu : dis-moi si c'est trop, ou encore trop peu.
+- Les gestes de plusieurs armes vont encore être refaits, surtout ceux des armes les plus rares.
+- Le premier combat peut avoir un petit à-coup, le temps que le jeu se prépare.
 - Le jeu n'a jamais été essayé sur Firefox ni sur Safari.
 
 ## Bon à savoir
 
 - Le premier chargement peut prendre une à deux minutes si ta connexion est lente. Ensuite, le jeu reste gardé dans ton navigateur.
 - Ta progression est gardée dans ce navigateur, sur cet ordinateur. Elle disparaît si tu effaces les données du site.
-- Pour jouer sans Internet, télécharge le fichier `greffe-0.6.0.html` dans la [dernière publication](https://github.com/pixl27/greffe/releases/latest), puis ouvre-le dans Chrome ou Edge.
+- Pour jouer sans Internet, télécharge le fichier `greffe-0.7.0.html` dans la [dernière publication](https://github.com/pixl27/greffe/releases/latest), puis ouvre-le dans Chrome ou Edge.
 
-Version 0.6.0, 29 décembre 2026. [Voir les nouveautés](NOUVEAUTES.md).
+Version 0.7.0, 30 décembre 2026. [Voir les nouveautés](NOUVEAUTES.md).
 
 <sub>Polices Grenze et Alegreya Sans, sous licence SIL Open Font License 1.1.</sub>
