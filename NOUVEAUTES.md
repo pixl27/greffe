@@ -1,5 +1,18 @@
 # Nouveautés de Greffe
 
+## Version 0.11.1 : Les morts gardent leurs couleurs
+
+30 décembre 2026
+
+Deux défauts d’affichage corrigés, et la version Windows remise à jour.
+
+**Corrigé**
+- Un ennemi tué restait une seconde en silhouette toute blanche. Il se défait maintenant dans ses couleurs.
+- Certaines attaques de boss (en ligne, en cône ou en anneau) affichaient en plus un grand disque rouge, même là où tu ne risquais rien. Seule la vraie zone de danger se dessine.
+
+**Version Windows**
+- `Greffe.exe` contient tout ce qui est arrivé avec la 0.11.0 : l’ADN gardé pour toujours et posé par Botor, le défi du Bandit, et l’écran qui ne devient plus blanc quand la carte graphique décroche.
+
 ## Version 0.11.0 : Le défi du Bandit
 
 30 décembre 2026

@@ -14,6 +14,7 @@ html,body{margin:0;height:100%;background:#08040c;color:var(--os);font-family:va
 #wrap{position:fixed;inset:0;display:grid;place-items:center}
 canvas{display:block}#wrap>canvas{grid-area:1/1}#h{pointer-events:none}
 #c{cursor:crosshair}
+#panne{position:fixed;inset:0;z-index:99;display:grid;place-items:center;text-align:center;padding:0 12rem;background:#08040c;color:#f0c060;font:700 2.8rem/1.35 var(--titre)}#panne[hidden]{display:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 button:disabled{cursor:default}
 button:focus,[tabindex]:focus{outline:none}
@@ -4338,16 +4339,18 @@ function replique(t){
 
 /* ---------- adn.js ---------- */
 /* ===== ADN des monstres (30 décembre 2026) =====
- Chaque bête a trois chances sur dix de lâcher le sien en mourant. Vingt espèces, vingt ADN, trois sortes :
-  bleu   10 pouvoirs actifs, dans la Glande (touche « adn »). Il reste d'une partie à l'autre (META.adn) ; un seul est branché (META.adnB), on en change dans la pause
-  rouge   5 passifs qui ne vivent que pendant l'Éveil. Pour la partie (P.adn), un seul à la fois
-  jaune   5 bonus permanents. Pour la partie (P.adn), un seul à la fois
- Rien de tout ça n'existe dans les premières parties : Botor l'apprend au joueur dans l'Antre (adn_apprend), après ADN_PARTIES parties. Avant, aucune bête ne lâche d'ADN et aucun écran n'en parle. Leurs capacités, elles, sont là dès le début.
- Un second rouge ou un second jaune attend dans P.adnQ que la salle soit vide, puis le joueur choisit lequel garder : le choix n'arrête jamais un combat. Celui qu'il laisse vaut ADN_DOUBLE pièces.
- G.adn : ceux qui sont au sol, {k,x,y,t,P}. Ils n'entrent pas dans G.butins, qui retient les portes. Rien ne se perd : salle vidée, ils viennent au joueur ; porte franchie, ils sont pris. */
-const ADN_CHANCE=.3,ADN_DOUBLE=12,ADN_PARTIES=4;
+ Une bête sur trois environ (ADN_CHANCE) porte un ADN que le joueur n'a pas encore : c'est tiré à sa naissance (adn_tire), et elle luit de sa couleur (adn_lueur). Vingt espèces, vingt ADN, trois sortes :
+  bleu   10 pouvoirs actifs, dans la Glande (touche « adn »)
+  rouge   5 passifs qui ne vivent que pendant l'Éveil
+  jaune   5 bonus permanents
+ Un ADN ramassé entre dans la collection pour toujours (META.adn), mais n'agit pas encore : c'est Botor, dans l'Antre, qui pose un bleu, un rouge et un jaune (META.adnB, adnR, adnJ).
+ Une bête dont on a déjà l'ADN n'en porte plus : ni doublon, ni pièces à la place.
+ Rien de tout ça n'existe dans les premières parties : Botor l'apprend au joueur (adn_apprend), après ADN_PARTIES parties. Avant, aucune bête ne porte d'ADN et aucun écran n'en parle. Leurs capacités, elles, sont là dès le début.
+ G.adn : ceux qui sont au sol, {k,x,y,t,P}. Ils n'entrent pas dans G.butins, qui retient les portes. Rien ne se perd : salle vidée, ils viennent au joueur ; porte franchie, ils sont pris.
+ P.adn : le rouge et le jaune de la partie, posés au départ (adn_part). P.adnG : le geste de la main qui prend. */
+const ADN_CHANCE=.3,ADN_PARTIES=4;
 const adn_ouvert=()=>!!(META&&META.adnO);
-const ADN_T={bleu:{n:'ADN bleu',pl:'Bleus',c:'#4aa8ff',d:'Un pouvoir actif. Il reste d’une partie à l’autre.'},rouge:{n:'ADN rouge',pl:'Rouges',c:'#ff4a6a',d:'Agit pendant l’Éveil, pour cette partie. Un seul à la fois.'},jaune:{n:'ADN jaune',pl:'Jaunes',c:'#ffd23e',d:'Toujours actif, pour cette partie. Un seul à la fois.'}};
+const ADN_T={bleu:{n:'ADN bleu',pl:'Bleus',c:'#4aa8ff',d:'Un pouvoir actif, sur une touche.'},rouge:{n:'ADN rouge',pl:'Rouges',c:'#ff4a6a',d:'Agit pendant l’Éveil.'},jaune:{n:'ADN jaune',pl:'Jaunes',c:'#ffd23e',d:'Toujours actif.'}};
 const adn_a=k=>!!(P&&P.adn&&P.adn[k]),adn_rouge=k=>adn_a(k)&&P.evT>0,adn_id=k=>'adn:'+k;
 /* use(p,a,t) : p puissance, a direction, t point visé */
 const ADN={
@@ -4373,7 +4376,7 @@ const ADN={
  harpie:{t:'rouge',n:'Mue de plumes',d:()=>`Pendant l’Éveil, six plumes chercheuses partent de toi chaque demi-seconde : ${dgt(.6)} dégâts chacune.`,image(c,o){if(!enCombat()||!cadence(o,c.dt,.5))return;for(let i=0;i<6;i++)tirD(adn_id('harpie'),P.x,P.y,i*TAU/6+G.t,{v0:430,r:6,dmg:.6*pui(),c:'#8fd0ff',v:'plume',homing:5,life:.9,knock:30})}},
 
  hoplite:{t:'jaune',n:'Bouclier levé',d:()=>`Annule un coup, puis se relève en ${sec(20)}.`,recu(c,o){if(c.opt&&c.opt.dot||c.dot||!(c.dmg>0)||G.t<(o.n||0))return;o.n=G.t+20;c.dmg=0;P.inv=Math.max(P.inv,.5);text(P.x,P.y-54,'Paré','#ffd98a',18);anneau(P.x,P.y,60,'#ffd98a');burst(P.x,P.y-20,'#ffd98a',14,190);sonj('pare',{x:P.x})}},
- scarabee:{t:'jaune',n:'Élytres',d:()=>`Tu subis ${pct(8)} de dégâts en moins.`,pose(){bon(adn_id('scarabee'),'arm',8)},ote(){bon(adn_id('scarabee'),'arm',0)}},
+ scarabee:{t:'jaune',n:'Élytres',d:()=>`Tu subis ${pct(8)} de dégâts en moins.`,pose(){bon(adn_id('scarabee'),'arm',8)}},
  scorpion:{t:'jaune',n:'Dard',d:()=>`Tes coups ont ${pct(18)} de chances d’empoisonner.`,touche(c){if(atk(c)&&c.e.hp>0&&Math.random()<.18)pose(c.e,'venin',1.5)}},
  sporange:{t:'jaune',n:'Humus',d:()=>`Vider une salle te rend ${pct(4)} de ta vie.`,nettoyee(c){if(!c.silent)soinD('adn_sporange',P.maxhp*.04)}},
  gargouille:{t:'jaune',n:'Peau de statue',d:()=>`Immobile depuis une demi-seconde, tu subis ${pct(30)} de dégâts en moins.`,recu(c){if(P.imT>.5)c.dmg*=.7}},
@@ -4381,9 +4384,13 @@ const ADN={
 const ADN_K=Object.keys(ADN),adn_de=t=>ADN_K.filter(k=>ADN[k].t===t),adn_txt=k=>typeof ADN[k].d==='function'?ADN[k].d():ADN[k].d;
 const adn_bete=k=>(FEMININS.has(k)?'une ':'un ')+ET[k].n[0].toLowerCase()+ET[k].n.slice(1);
 
-/* ----- La Glande : le membre des ADN bleus ----- */
-const adn_mien=()=>META&&META.adnB&&META.adn[META.adnB]?META.adnB:null;
-function adn_branche(k){if(!ADN[k]||ADN[k].t!=='bleu'||!META.adn[k])return false;META.adnB=k;sauve();return true}
+/* ----- Ce que Botor a posé : un de chaque couleur. Le bleu va dans la Glande ----- */
+const ADN_SLOT={bleu:'adnB',rouge:'adnR',jaune:'adnJ'};
+const adn_mien=(t='bleu')=>{const k=META&&META[ADN_SLOT[t]];return k&&META.adn[k]&&ADN[k]&&ADN[k].t===t?k:null};
+function adn_branche(k){if(!ADN[k]||!META.adn[k])return false;META[ADN_SLOT[ADN[k].t]]=k;sauve();return true}
+/* Départ d'une partie (partie.js, newRun) : le rouge et le jaune posés entrent dans le sang */
+function adn_part(){P.adn=null;if(!adn_ouvert())return;for(const t of['rouge','jaune']){const k=adn_mien(t);if(k)adn_met(k)}}
+function adn_met(k){(P.adn=P.adn||{})[k]={};if(ADN[k].pose)ADN[k].pose()}
 function adn_use(){
  const k=adn_mien();if(!k||P.cds.adn>0||P.hub)return false;const A=ADN[k],t=aimOf(P),p=(1+P.b.dmg/100)*(1+P.b.limb/100)*1.25*(1+.3*etageE());
  P.cds.adn=P.adnM=A.cd*(1-P.b.cdr/100);P.glow={k:'torso',t:.3};avec('greffe',()=>A.use(p,t.a,t));sonj('capacite2',{x:P.x});vibre(.3,.5,80);emet('adn',{k,p});return true;
@@ -4391,43 +4398,32 @@ function adn_use(){
 /* Appelée par joueurMaj : recharge et touche */
 function adn_maj(dt,ev){if(P.cds.adn>0)P.cds.adn-=dt*(ev?3:1);P.imT=Math.hypot(P.vx||0,P.vy||0)<20&&!P.dash?(P.imT||0)+dt:0;if((veut('adn')||tenue('adn'))&&!(P.cds.adn>0)&&adn_mien()){pris('adn');adn_use()}}
 
-/* ----- Chute et ramassage ----- */
+/* ----- Porteurs, chute et ramassage ----- */
+/* À la naissance (jeu.js) : cette bête porte-t-elle un ADN qui manque ? */
+function adn_tire(e){e.adnP=!!ADN[e.type]&&!e.boss&&!e.rev&&!e.clone&&adn_ouvert()&&!META.adn[e.type]&&Math.random()<ADN_CHANCE}
+/* Vrai tant que sa mort donnerait quelque chose : ramassé ou déjà au sol, les autres de la même espèce s'éteignent */
+const adn_porte=e=>!!e.adnP&&!!ADN[e.type]&&!e.boss&&!META.adn[e.type]&&!(G.adn||[]).some(q=>q.k===e.type);
 function adn_mort(e){
  if(e.adnV||e.boss||!ADN[e.type])return;e.adnV=true;if(e.pouv&&POUVOIRS[e.type].mort)POUVOIRS[e.type].mort(e);
- if(e.rev||e.clone||!P||!adn_ouvert()||Math.random()>=ADN_CHANCE)return;adn_pose(e.type,e.x,e.y);
+ if(P&&adn_porte(e))adn_pose(e.type,e.x,e.y);
 }
 function adn_pose(k,x,y){const q=contient({x,y},24),c=ADN_T[ADN[k].t].c;(G.adn=G.adn||[]).push({k,x:q.x,y:q.y,t:0,P});burst(x,y-14,c,18,210);fxj('recompense',{x:q.x,y:q.y,c});sonj('carte',{x:q.x})}
 function adn_prend(q){
- const k=q.k,A=ADN[k],T=ADN_T[A.t],bleu=A.t==='bleu',eu=bleu?META.adn[k]:adn_a(k)||(P.adnQ||[]).includes(k);burst(P.x,P.y-24,T.c,16,190);sonj('recompense');
- if(eu){adn_or();return}
- // Le premier de chaque couleur dit ce qu'elle fait
- const dit=`adn_${A.t}`,prem=!bleu&&!META.dits[dit];if(prem){META.dits[dit]=1;sauve()}
- if(bleu){META.adn[k]=1;const neuf=!adn_mien();if(neuf)META.adnB=k;sauve();G.banner={s:neuf?`${T.n} : ${A.n}. Touche ${nomTouche('adn',MANETTE.active?'manette':'clavier')}`:`${T.n} : ${A.n}. À brancher dans la pause`,t:3.2}}
- else if(adn_porte(A.t)){(P.adnQ=P.adnQ||[]).push(k);if(!G.cleared)G.banner={s:`${T.n} : ${A.n}. À choisir une fois la salle vide`,t:2.8};return}
- else{adn_met(k);G.banner={s:`${T.n} : ${A.n}${prem?A.t==='rouge'?'. Il agit pendant ton Éveil':'. Il agit tout le temps':''}`,t:prem?3.4:2.4}}
- emet('adnPris',{k});
+ const k=q.k,A=ADN[k],T=ADN_T[A.t],g=P.adnG;if(META.adn[k])return;
+ META.adn[k]=1;META.dits.adn_n=1;sauve();sonj('recompense');
+ P.adnG={k,x:q.x,y:q.y-26,t:g&&g.t<ADN_MAIN[1]?Math.min(g.t,ADN_MAIN[0]):0}; // deux de suite : la main déjà tendue ne revient pas
+ G.banner={s:`${T.n} : ${A.n}. Botor te le posera`,t:3.2};emet('adnPris',{k});
 }
-const adn_or=()=>{P.gold+=ADN_DOUBLE;text(P.x,P.y-60,'+'+ADN_DOUBLE+' pièces','#ffd23e',17)},adn_porte=t=>Object.keys(P.adn||{}).find(k=>ADN[k].t===t);
-function adn_met(k){(P.adn=P.adn||{})[k]={};if(ADN[k].pose)ADN[k].pose()}
-function adn_ote(k){delete P.adn[k];if(ADN[k].ote)ADN[k].ote()}
-/* Le choix : l'écran rend vrai si le joueur prend le nouveau */
-function adn_demande(k){
- const a=adn_porte(ADN[k].t);if(!a){adn_met(k);return}
- ecranAdnChoix(a,k,oui=>{if(oui){adn_ote(a);adn_met(k);burst(P.x,P.y-24,ADN_T[ADN[k].t].c,20,220);emet('adnPris',{k})}adn_or()});
-}
-/* Salle vide, plus aucun ADN en vol, héros posé : on demande, un ADN après l'autre */
-function adn_attend(dt){
- const l=P.adnQ;if(!l||!l.length)return;
- if(!G.cleared||P.hub||!(P.hp>0)||P.dash||enCombat()||(G.adn||[]).some(q=>q.P===P)||CAM.cine||typeof passageFerme==='function'&&passageFerme()){P.adnA=0;return}
- if((P.adnA=(P.adnA||0)+dt)>.4){P.adnA=0;adn_demande(l.shift())}
-}
+/* Le geste : la main part (0,18 s), l'ADN s'y pose et brille, elle revient. gestes.js lit adn_main et rend la place de la main dans P.an.mG */
+const ADN_MAIN=[.18,.6,.92],adn_main=()=>{const g=P&&P.adnG;return g?liss(clamp(g.t/ADN_MAIN[0],0,1))*(1-liss(clamp((g.t-ADN_MAIN[1])/(ADN_MAIN[2]-ADN_MAIN[1]),0,1))):0};
+const adn_paume=()=>P.an&&P.an.mG||[P.x,P.y-30];
 sur('tue',({e})=>adn_mort(e),'adn',50);
 sur('salle',()=>{const l=G.adn||[];G.adn=[];for(const q of l)if(q.P===P)adn_prend(q)},'adn',-80);
 sur('image',({dt})=>{
- if(G.mode!=='play'||!P)return;const l=G.adn;
+ if(G.mode!=='play'||!P)return;const l=G.adn,g=P.adnG;
+ if(g){const a=g.t;g.t+=dt;if(a<.24&&g.t>=.24){const[x,y]=adn_paume(),c=ADN_T[ADN[g.k].t].c;burst(x,y,c,12,150);burst(x,y,'#ffffff',5,90)}if(g.t>=ADN_MAIN[2])P.adnG=null}
  if(l&&l.length){for(const q of l){q.t+=dt;if(q.t<.45)continue;const d=Math.hypot(P.x-q.x,P.y-q.y);if(d<34){q.pris=true;continue}if(d<120||G.cleared){const v=Math.min(d,(G.cleared?520:380)*dt);q.x+=(P.x-q.x)/d*v;q.y+=(P.y-q.y)/d*v}}
   if(l.some(q=>q.pris)){G.adn=l.filter(q=>!q.pris);for(const q of l)if(q.pris)adn_prend(q)}}
- adn_attend(dt);
 },'adn',60);
 /* Rouges et jaunes : un seul abonné par événement, qui regarde ce que le joueur porte */
 for(const ev of['touche','attaque','image','tue','recu','nettoyee'])sur(ev,c=>{if(!P||!P.adn)return;for(const k in P.adn){const A=ADN[k];if(A[ev]&&(A.t==='jaune'||P.evT>0))A[ev](c,P.adn[k])}},'adn',ev==='recu'?5:20);
@@ -4443,6 +4439,19 @@ const adn_src={},adn_img=k=>{const t=ADN[k].t;return adn_src[t]||(adn_src[t]=adn
 function adn_sol(q){
  const A=ADN[q.k],c=ADN_T[A.t].c,y=q.y-26-6*Math.sin(q.t*3)-60*Math.max(0,.45-q.t)*Math.max(0,q.t)*8;ctx.save();ombre(q.x,q.y+4,13);RN.lumiere(q.x,q.y+6,40,150,c,1.1);halo(q.x,y,34,c,.55);ctx.translate(q.x,y);ctx.rotate(.18*Math.sin(q.t*1.7));adn_helice(ctx,c,38,9,q.t*4,.62);ctx.restore();
 }
+/* La bête qui porte un ADN luit de sa couleur : une clarté qui respire et quelques grains qui montent. Jamais un contour : le contour annonce un coup, une armure ou une élite */
+function adn_lueur(e){
+ const c=ADN_T[ADN[e.type].t].c,t=G.t,p=.5+.5*Math.sin(t*2.6+e.r),h=uDe(e);halo(e.x,e.y-h*.45,h*1.15,c,.46+.16*p);RN.lumiere(e.x,e.y+2,60,190+20*p,c,1.3+.35*p);
+ DEVANT.push(()=>{const a=ctx.globalAlpha;for(let i=0;i<6;i++){const f=(t*.45+i/6)%1,x=e.x+Math.sin(i*2.4+t*1.1)*e.r*1.15,y=e.y-f*h*1.7;ctx.globalAlpha=.85*Math.sin(Math.PI*f);circ(x,y,3.1,INK);circ(x,y,1.9,mix(c,'#ffffff',.35))}ctx.globalAlpha=a});
+}
+/* L'ADN qui vole jusqu'à la main, s'y pose, brille et fond dedans */
+function adn_prise(){
+ const g=P.adnG;if(!g)return;const c=ADN_T[ADN[g.k].t].c,[hx,hy]=adn_paume(),v=liss(clamp(g.t/.24,0,1)),x=lerp(g.x,hx,v),y=lerp(g.y,hy-12*v,v),r=1-liss(clamp((g.t-.38)/.28,0,1)),b=clamp((g.t-.24)/.4,0,1);
+ ctx.save();RN.lumiere(x,y+20,50,190,c,.8*r+1.1*(g.t>.24?1-b:0));
+ if(r>.02){halo(x,y,30,c,.6*r);ctx.save();ctx.translate(x,y);ctx.scale(r,r);ctx.rotate(.18+g.t*2);adn_helice(ctx,c,38,9,g.t*9,.62);ctx.restore()}
+ if(g.t>.24&&b<1){const q=1-b,l=26+34*Math.sin(Math.PI*Math.min(1,b*1.4));halo(hx,hy,44*q+10,'#ffffff',.55*q);ctx.globalAlpha=q;cercle(hx,hy,10+34*b,3*q+.5,c);for(const a of[0,Math.PI/2])for(const s of[a,a+Math.PI])eclat(hx+Math.cos(s)*l*.4,hy+Math.sin(s)*l*.4,s,l*q,4.5*q,'#ffffff',q)}
+ ctx.restore();
+}
 /* La pastille de la Glande, à droite de l'arme */
 const ADN_X=462;
 function adn_hud(k){
@@ -4454,53 +4463,61 @@ function adn_hud(k){
 /* L'hélice et, quand il existe, le visage de la bête */
 const adn_vignette=(id,k)=>{const u=ui_buste('e_'+id);return u?hud_mini('adn'+id,u.i,k,HM.r*2.2):hud_mini('adnh',adn_toile('bleu'),k,HM.r*2.1)};
 
-/* ----- L'écran des ADN, ouvert depuis la pause ----- */
-function ecranAdn(retour){
- const va=retour||(()=>ui_retour());
- const carte=k=>{const A=ADN[k],bleu=A.t==='bleu',eu=bleu?!!META.adn[k]:adn_a(k),mis=bleu&&adn_mien()===k,vu=(META.vus.ennemis||{})[k]>0||eu;
-  return`<${bleu?'button':'div'} class="ad ${eu?'eu':''} ${mis?'mis':''}" ${bleu?`data-i="${k}" data-b="${k}"`:'data-foc tabindex="0"'} style="--c:${ADN_T[A.t].c}"><span class="ad-i">${cx_img(k,-1).replace('class="buste','class="buste'+(vu?'':' ombre'))}<img class="ad-h" src="${adn_img(k)}" alt=""></span><span class="ad-t"><b>${eu?A.n:vu?ET[k].n:'Inconnu'}</b>${eu?`<span>${adn_txt(k)}</span><i>${bleu?(mis?'Branché. ':'')+'Recharge : '+ui_vg(A.cd)+' s':'Actif'}</i>`:`<span>${vu?'Tue '+adn_bete(k)+' : 3 chances sur 10.':'Pas encore croisé.'}</span>`}</span></${bleu?'button':'div'}>`};
- const col=t=>`<div class="titre-l">${ADN_T[t].pl} <i>${t==='bleu'?`${adn_de(t).filter(k=>META.adn[k]).length} sur ${adn_de(t).length}`:adn_porte(t)?'1 porté':'aucun porté'}</i></div><p class="ad-d">${ADN_T[t].d}</p>`;
- const dess=()=>`<div class="entete"><h2>ADN</h2><p class="ad-p">Choisis l’ADN bleu à brancher dans ta Glande. Touche : <kbd>${ui_touche('adn')}</kbd></p></div>
- <div class="corps2" style="grid-template-columns:1.9fr 1fr 1fr;gap:1.6rem">${['bleu','rouge','jaune'].map(t=>`<div class="colp" data-cadre="panneau"><div class="defile">${col(t)}<div class="ad-l ${t}">${adn_de(t).map(carte).join('')}</div></div></div>`).join('')}</div>
- <div class="pied"><button class="btn alt" data-i="ret">Retour</button>${ui_aide([[ui_touche('clic'),'Brancher'],[ui_touche('non'),'Retour']])}</div>`;
- ecran('adn',dess(),(i,b)=>{if(i==='ret'){va();return}if(!META.adn[i]){sonj('refus');b.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:200});return}
-  adn_branche(i);sonj('choix');const y=ui.querySelector('.defile').scrollTop;ui.querySelector('.panel').innerHTML=dess();ui_habille();peindre();ui_modeles();ui.querySelector('.defile').scrollTop=y;ui_cible=null;const e=ui.querySelector(`[data-b="${i}"]`);if(e)ui_vise(e,true)},
-  {classe:'e-large',echap:va,premier:adn_mien()?`[data-b="${adn_mien()}"]`:'[data-b]'});
+/* ----- La collection. chez : ouverte par Botor, on choisit ce qu'il pose ; sinon (pause) on la regarde ----- */
+function ecranAdn(retour,chez){
+ const va=retour||(()=>ui_retour()),TT=['bleu','rouge','jaune'],bal=chez?'button':'div';
+ const carte=k=>{const A=ADN[k],eu=!!META.adn[k],mis=adn_mien(A.t)===k,vu=(META.vus.ennemis||{})[k]>0||eu,etat=[mis?'Posé.':'',A.t==='bleu'?'Recharge : '+ui_vg(A.cd)+' s':''].filter(Boolean).join(' ');
+  return`<${bal} class="ad ${eu?'eu':''} ${mis?'mis':''}" ${chez?`data-i="${k}" data-b="${k}"`:'data-foc tabindex="0"'} style="--c:${ADN_T[A.t].c}"><span class="ad-i">${cx_img(k,-1).replace('class="buste','class="buste'+(vu?'':' ombre'))}<img class="ad-h" src="${adn_img(k)}" alt=""></span><span class="ad-t"><b>${eu?A.n:vu?ET[k].n:'Inconnu'}</b>${eu?`<span>${adn_txt(k)}</span>${etat?`<i>${etat}</i>`:''}`:`<span>${vu?'Cherche '+adn_bete(k)+' qui luit.':'Pas encore croisé.'}</span>`}</span></${bal}>`};
+ const col=t=>`<div class="titre-l">${ADN_T[t].pl} <i>${adn_de(t).filter(k=>META.adn[k]).length} sur ${adn_de(t).length}</i></div><p class="ad-d">${ADN_T[t].d}</p>`;
+ const dess=()=>`<div class="entete"><h2>ADN</h2><p class="ad-p">${chez?'Un bleu, un rouge, un jaune : choisis ce que Botor te pose.':'Ta collection. Botor, dans l’Antre, te pose un ADN de chaque couleur.'}</p></div>
+ <div class="corps2" style="grid-template-columns:1.9fr 1fr 1fr;gap:1.6rem">${TT.map(t=>`<div class="colp" data-cadre="panneau"><div class="defile">${col(t)}<div class="ad-l ${t}">${adn_de(t).map(carte).join('')}</div></div></div>`).join('')}</div>
+ <div class="pied"><button class="btn alt" data-i="ret">${chez?'Terminer':'Retour'}</button>${ui_aide([...(chez?[[ui_touche('clic'),'Poser']]:[]),[ui_touche('non'),'Retour']])}</div>`;
+ ecran('adn',dess(),(i,b)=>{if(i==='ret'){va();return}if(!chez)return;if(!META.adn[i]){sonj('refus');b.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:200});return}
+  adn_branche(i);sonj('choix');const y=[...ui.querySelectorAll('.defile')].map(e=>e.scrollTop);ui.querySelector('.panel').innerHTML=dess();ui_habille();peindre();ui_modeles();ui.querySelectorAll('.defile').forEach((e,j)=>{e.scrollTop=y[j]});ui_cible=null;const e=ui.querySelector(`[data-b="${i}"]`);if(e)ui_vise(e,true)},
+  {classe:'e-large',echap:va,premier:chez?(TT.map(t=>adn_mien(t)).filter(Boolean).map(k=>`[data-b="${k}"]`)[0]||'.ad.eu'):'.ad'});
 }
 const adn_carte=(k,i,dit)=>`<button class="card loot" data-i="${i}" style="--c:${ADN_T[ADN[k].t].c}"><i class="ico">${cx_img(k,-1)}<img class="ad-h" src="${adn_img(k)}" alt=""></i><small>${dit}</small><b>${ADN[k].n}</b><span>${adn_txt(k)}</span><em>${ET[k].n}</em></button>`;
-/* Deux ADN de la même couleur : celui qu'on porte à gauche, le nouveau à droite. Il s'ouvre seul : la garde évite qu'une ruée ou un coup choisisse */
-function ecranAdnChoix(a,b,cb){
- const T=ADN_T[ADN[a].t];
- ecran('moelle',`<h2>${T.n}</h2><p>Un seul à la fois. Lequel gardes-tu ? L’autre devient ${ADN_DOUBLE} pièces.</p><div class="cards">${adn_carte(a,0,'Tu le portes')}${adn_carte(b,1,'Nouveau')}</div>`,i=>{closeUI();cb(i==='1')},{style:{'--c':T.c},classe:'adnc',premier:'.card',sortie:520,garde:600});
+/* ----- Botor dans l'Antre -----
+ Il attend dès que ADN_PARTIES parties sont jouées, avant tout autre visiteur, et revient tant qu'on ne lui a pas parlé. Il explique, pose la Glande et offre une première dose.
+ Ensuite il a sa place à lui, à droite de la salle, à chaque retour : un lieu comme les autres (G.lieux, id « botor »), dont G.botor est le corps. On lui parle avec la touche, il pose un ADN de chaque couleur.
+ META.adnO : l'ADN est ouvert. META.dits.adn : la leçon est faite. META.dits.adn2 : il a dit qu'il pose les trois couleurs. META.dits.adn_n : un ADN trouvé qu'on ne lui a pas encore montré. */
+const ADN_G='M6 2h3c0 5 9 5 9 10s-9 5-9 10H6c0-6 9-7 9-10S6 8 6 2ZM18 2h-3c0 2-1 3-3 4l2 2c2-1 4-3 4-6ZM18 22h-3c0-2-1-3-3-4l2-2c2 1 4 3 4 6Z';
+function adn_installe(n){
+ const q=n||placeLieu('botor',[1037,429]);if(n)n.muet=true;else G.botor={k:'botor',x:q.x,y:q.y,r:20,antre:true,fini:!META.dits.adn_n};
+ G.lieux.push({id:'botor',n:'Botor',c:PNJ.botor.c,g:ADN_G,x:q.x,y:q.y,r:112,ouvert:true,neuf:false});
 }
-/* ----- La leçon de Botor -----
- Il attend dans l'Antre dès que ADN_PARTIES parties sont jouées, avant tout autre visiteur, et revient tant qu'on ne lui a pas parlé. Il explique, pose la Glande et offre une première dose.
- META.adnO : l'ADN est ouvert. META.dits.adn : la leçon est faite. Une sauvegarde qui a déjà des bleus garde tout ouvert ; elle a sa propre version de la scène. */
+/* Les corps à dessiner : le visiteur, et Botor chez lui */
+const pnjs=()=>[G.pnj,G.type==='antre'&&G.botor].filter(Boolean);
+function adn_botor(){
+ const suite=()=>{META.dits.adn_n=0;sauve();if(G.botor)G.botor.fini=true;ecranAdn(fermeUI,true)},dit=lignes=>dialogue({qui:'botor',nom:PNJ.botor.n,titre:'marchand clandestin',c:PNJ.botor.c,lignes},suite);
+ if(!META.dits.adn2){META.dits.adn2=1;dit(['Psst. J’ai arrangé un truc. Les rouges et les jaunes, tu les perds plus.','Tu ramasses, c’est à toi. Mais c’est moi qui pose : un bleu, un rouge, un jaune. Et tu m’as pas vu.']);return}
+ const i=causeDe('botor')-1;if(i>=0){META.dits['a_botor'+i]=1;dit(CAUSES.botor[i].l.map(s=>typeof s==='function'?s():s));return}
+ suite();
+}
 const ADN_DOSES=['archer','molosse','pleureuse','salamandre','mage','passeur','bombe','oeil','gorgone','ver'];
 const adn_du=()=>!!META&&!META.dits.adn&&META.essais>=ADN_PARTIES;
 const adn_doses=()=>ADN_DOSES.filter(k=>!META.adn[k]).slice(0,3);
 function adn_dits(){
- const toi=t=>({qui:'heros',t}),couleurs=['Un ADN <b>bleu</b> va dans la Glande : un pouvoir de bête, sur une touche. Même mort, tu le gardes.','Un <b>rouge</b> se réveille avec ton Éveil. Un <b>jaune</b> marche tout le temps. Un de chaque, pas plus, et ils meurent avec toi.'];
+ const toi=t=>({qui:'heros',t}),couleurs=['Un <b>bleu</b> va dans la Glande : un pouvoir de bête, sur une touche.','Un <b>rouge</b> se réveille avec ton Éveil. Un <b>jaune</b> marche tout le temps.','Une bête qui luit en porte un. Tu le ramasses, il est à toi pour toujours. Mais c’est moi qui pose : un de chaque.'];
  if(META.adnO)return['Psst. T’as de l’ADN plein les veines et personne t’a rien expliqué. Amateur.',...couleurs,toi('Un seul de chaque ? J’en portais plus que ça.'),'Avant. Ton sang a fini par se plaindre.',adn_doses().length?'Tiens. Un bleu qui te manque. Et tu m’as pas vu.':'Les bleus, tu les as tous. J’ai rien à te vendre. Donc tu m’as pas vu.'];
  return[`Psst. ${META.essais} descentes, et t’es toujours recousu. Tu m’intéresses.`,'Les bêtes d’en bas ont un truc dans le sang. L’ADN. Moi, je le vends. Toi, tu peux le prendre à la source.',toi('Et j’en fais quoi ?'),'Je t’ai posé une Glande pendant que tu dormais. De rien.',...couleurs,toi('Et c’est gratuit ?'),'La première dose, oui. Choisis. Et tu m’as pas vu.'];
 }
 function adn_apprend(n){
- const fin=k=>{const neuf=!META.adnO||k&&!adn_mien();META.adnO=1;META.dits.adn=1;if(k){META.adn[k]=1;if(neuf)META.adnB=k}sauve();n.fini=true;fermeUI();if(!k)return;
-  burst(P.x,P.y-24,ADN_T.bleu.c,26,230);fxj('niveau',{x:P.x,y:P.y,c:ADN_T.bleu.c});sonj('recompense');emet('adnPris',{k});G.banner={s:neuf?`${ADN[k].n}. Touche ${nomTouche('adn',MANETTE.active?'manette':'clavier')}, en combat`:`ADN bleu : ${ADN[k].n}. À brancher dans la pause`,t:3.6}};
+ const fin=k=>{const neuf=!META.adnO||k&&!adn_mien();META.adnO=1;META.dits.adn=META.dits.adn2=1;if(k){META.adn[k]=1;if(neuf)META.adnB=k}sauve();n.fini=true;adn_installe(n);fermeUI();if(!k)return;
+  burst(P.x,P.y-24,ADN_T.bleu.c,26,230);fxj('niveau',{x:P.x,y:P.y,c:ADN_T.bleu.c});sonj('recompense');emet('adnPris',{k});G.banner={s:neuf?`${ADN[k].n}. Touche ${nomTouche('adn',MANETTE.active?'manette':'clavier')}, en combat`:`ADN bleu : ${ADN[k].n}. Reparle à Botor pour le poser`,t:3.6}};
  dialogue({qui:n.k,nom:PNJ[n.k].n,titre:'marchand clandestin',c:PNJ[n.k].c,lignes:adn_dits()},()=>{const l=adn_doses();if(l.length)ecranAdnDose(l,fin);else fin(null)});
 }
 function ecranAdnDose(l,cb){
  ecran('moelle',`<h2>${META.adnO?'Un bleu de plus':'Première dose'}</h2><p>Un ADN bleu pour ta Glande. Touche <kbd>${ui_touche('adn')}</kbd> en combat. Les autres se prennent sur les bêtes.</p><div class="cards">${l.map((k,i)=>adn_carte(k,i,'Recharge : '+ui_vg(ADN[k].cd)+' s')).join('')}</div>`,i=>{if(l[i])cb(l[i])},{style:{'--c':ADN_T.bleu.c},classe:'adnc',premier:'.card',sortie:520});
 }
-/* Dans la pause : la Glande et ce qui coule dans le sang */
+/* Dans la pause : ce que Botor a posé */
 function adn_pause(){
- if(!adn_ouvert())return'';
- const k=adn_mien(),att=P.adnQ||[],l=[...Object.keys(P.adn||{}),...att],n=adn_de('bleu').filter(q=>META.adn[q]).length;
- return`<div class="titre-l">ADN <i>${n+l.length}</i></div>${k?`<div class="lg" data-foc tabindex="0" style="--c:${ADN_T.bleu.c}"><i class="ic-d"><img src="${adn_img(k)}" alt=""></i><div><span class="n">${ADN[k].n} <kbd>${ui_touche('adn')}</kbd></span>${adn_txt(k)}</div><span class="src">Glande</span></div>`:'<div class="vide">Ta Glande est vide. Chaque bête a 3 chances sur 10 de lâcher son ADN.</div>'}${l.map(q=>`<div class="lg" data-foc tabindex="0" style="--c:${ADN_T[ADN[q].t].c}"><i class="ic-d"><img src="${adn_img(q)}" alt=""></i><div><span class="n">${ADN[q].n}</span>${adn_txt(q)}</div><span class="src">${att.includes(q)?'À choisir':ADN[q].t==='rouge'?'Éveil':'Bonus'}</span></div>`).join('')}`;
+ if(!adn_ouvert())return'';const l=['bleu','rouge','jaune'].map(t=>adn_mien(t)).filter(Boolean);
+ return`<div class="titre-l">ADN <i>${ADN_K.filter(k=>META.adn[k]).length} sur ${ADN_K.length}</i></div>${l.map(q=>`<div class="lg" data-foc tabindex="0" style="--c:${ADN_T[ADN[q].t].c}"><i class="ic-d"><img src="${adn_img(q)}" alt=""></i><div><span class="n">${ADN[q].n}${ADN[q].t==='bleu'?` <kbd>${ui_touche('adn')}</kbd>`:''}</span>${adn_txt(q)}</div><span class="src">${{bleu:'Glande',rouge:'Éveil',jaune:'Bonus'}[ADN[q].t]}</span></div>`).join('')||'<div class="vide">Aucun ADN posé. Botor s’en charge, dans l’Antre.</div>'}`;
 }
 /* Dans le codex : la capacité de la bête et son ADN */
 function adn_codex(k){
- const A=ADN[k],p=POUVOIRS[k];if(!A)return'';const T=ADN_T[A.t],eu=A.t==='bleu'?META.adn[k]:adn_a(k);
+ const A=ADN[k],p=POUVOIRS[k];if(!A)return'';const T=ADN_T[A.t],eu=META.adn[k];
  return`<div class="cx-a"><p style="--c:${T.c}"><b>${p.n}</b>${p.d} <i>Un cercle de points à ses pieds prévient.</i></p>${adn_ouvert()?`<p style="--c:${T.c}"><img src="${adn_img(k)}" alt=""><span><b>${T.n} : ${A.n}</b>${eu?adn_txt(k):T.d}</span></p>`:''}</div>`;
 }
 
@@ -4725,8 +4742,8 @@ const ICONES_X={
  restes:()=>[['#d8304a','M6 48C20 57 44 57 58 48L63 61C46 57 18 57 1 62Z'],[IC_OS,ic_f('crane',32,32,.78)],['k',ic_f('orbites',32,33,.78)],['-k',ic_f('dents',32,31.500,.78),2.4],['#4a3842','M9 38C1 18 14 7 33 7C52 7 63 20 55 38L49 26L16 26Z'],['#ffffff','M12 25C8 18 6 14 0 11C8 9 14 10 18 12C17 5 15 1 11 -2C21 -2 28 3 31 9C34 3 40 -1 47 -2C44 3 43 7 44 11C50 8 57 9 63 12C57 15 54 19 52 25C42 17 22 17 12 25Z'],['-k','M15 30L27 41M18 38L24 32',2.4]],
  // Les croquis de l'Artiste : la feuille d'où sort la bête, l'arme sur sa tache, l'avis de recherche
  'obj:ar_pote':()=>[['#f3e2bd','M7 8L49 2L59 54L46 61L14 60Z'],['#c9ab7c','M59 54L46 61L45 50Z'],['a','M15 25L18 5L29 15L38 14L47 3L52 24C56 38 48 50 34 51C20 52 11 40 15 25Z'],['k','M22 26L31 30L23 33ZM45 25L37 30L45 32Z'],['#fff3dc','M22 39C29 43 39 43 46 38L44 45L40 41L37 47L33 43L29 47L26 42L23 45Z'],['-k','M20 13L22 20M46 11L45 18',2.4]],
- 'obj:ar_arme':()=>[['a','M31 8C38 1 48 6 47 15C56 14 61 24 54 31C62 38 56 50 46 48C45 59 32 62 27 53C18 60 6 53 10 42C0 38 1 25 11 23C9 11 22 4 31 8Z'],['b',ic_e(9,55,4)+ic_e(58,10,3.4)],...ic_epee(31,33,1.02,42),['#f6ead0',ic_p('M-9 -9L9 -9L9 9L-9 9Z',51,49,1,14)],['k',ic_e(47,45,2)+ic_e(51,49,2)+ic_e(55,53,2)]],
  'obj:ar_bandit':()=>[['#f3e2bd','M10 4L56 7L53 60L7 57Z'],['#54466e','M32 8C46 10 49 23 49 34L55 52L10 52L15 34C15 22 18 10 32 8Z'],['k','M20 25C26 18 38 18 44 25C46 34 42 42 32 43C22 42 18 34 20 25Z'],['#ff6a80','M21 28L31 31L30 35L23 34ZM43 28L33 31L34 35L41 34Z'],['-a','M15 44C26 51 38 51 49 44',5],['#ffd23e',ic_e(50,53,9)],['#fff0a8',ic_e(50,53,4.2)]],
+ 'obj:ar_arme':()=>[['a','M31 8C38 1 48 6 47 15C56 14 61 24 54 31C62 38 56 50 46 48C45 59 32 62 27 53C18 60 6 53 10 42C0 38 1 25 11 23C9 11 22 4 31 8Z'],['b',ic_e(9,55,4)+ic_e(58,10,3.4)],...ic_epee(31,33,1.02,42),['#f6ead0',ic_p('M-9 -9L9 -9L9 9L-9 9Z',51,49,1,14)],['k',ic_e(47,45,2)+ic_e(51,49,2)+ic_e(55,53,2)]],
  'reac:choc_thermique':()=>[['#ff6a1e',ic_f('flamme',17,35,.86,-6)],['#ffd98a',ic_f('ame',17,37,.8)],...ic_flocon(47,34,17,'-#9fe8ff',4),['l','M33 1L27 24L35 30L27 63L41 26L33 20L39 3Z']],
  'reac:contagion':()=>[['-#ffe23a','M19 24L30 18L31 28L46 18M20 26L25 38L32 35L42 50',4.4],['#7ddb3c',ic_f('goutte',16,20,.56)],['#7ddb3c',ic_f('goutte',51,15,.4)],['#7ddb3c',ic_f('goutte',46,51,.46)],['l',ic_e(13,25,3)+ic_e(49,18,2.2)+ic_e(44,54,2.6)]],
  'reac:miasme':()=>[['a',ic_f('nuage',32,27,1)],['k',ic_f('orbites',32,25,.66)],['#7ddb3c',ic_f('goutte',18,53,.26)+ic_f('goutte',46,54,.3)],['#ff6a1e',ic_f('flamme',32,52,.36)]],
@@ -4861,7 +4878,7 @@ const up_fonds={},up_fond=nom=>{const u=up_un('fonds',nom);return u?up_fonds[nom
 /* Un départ neuf est sec : une arme, aucun second souffle. Une sauvegarde d'avant la version 3 garde tout ce qu'elle a gagné, et ses quatre armes.
  Le second souffle offert d'autrefois, lui, n'existe plus pour personne : la sauvegarde retient seulement qu'elle l'avait (souffle:1). SOUFFLE_AVANT à true le lui rend. */
 const MT_CLE=SAUVE_NEUVE?'greffe_meta_neuf':'greffe_meta',MT_V=3,ARMES_AVANT=['epee','dague','arc','marteau'],SOUFFLE_AVANT=false;
-const mt_vide=()=>({v:MT_V,os:0,sang:0,chair:0,stig:{},face:{},actifs:[],serments:{},vus:{dons:{},boss:{},ennemis:{},armes:{dague:1,arc:1,marteau:1},reactions:{}},armes:['epee'],arme:'epee',souffle:0,elites:0,essais:0,morts:0,victoires:0,bossTues:0,record:0,temps:0,dits:{},der:null,corps:null,ouv:0,adn:{},adnB:null,adnO:0});
+const mt_vide=()=>({v:MT_V,os:0,sang:0,chair:0,stig:{},face:{},actifs:[],serments:{},vus:{dons:{},boss:{},ennemis:{},armes:{dague:1,arc:1,marteau:1},reactions:{}},armes:['epee'],arme:'epee',souffle:0,elites:0,essais:0,morts:0,victoires:0,bossTues:0,record:0,temps:0,dits:{},der:null,corps:null,ouv:0,adn:{},adnB:null,adnR:null,adnJ:null,adnO:0});
 /* Le cadavre relu dans la sauvegarde (ici, car charge_meta tourne avant partie.js) : rien d'inconnu n'entre, null si le corps n'a plus rien à rendre */
 function corpsPropre(q){
  if(!q||typeof q!=='object')return null;const n=(v,a,b)=>typeof v==='number'&&isFinite(v)?clamp(Math.floor(v),a,b):a,M={},m=q.membres||{},a=q.arme||{},d=q.don;
@@ -4883,7 +4900,7 @@ function mt_propre(o){
  for(const[i,n]of Object.entries(obj(o.dits)))m.dits[i]=num(n);
  if(Array.isArray(o.armes))for(const a of o.armes)if(WEAPONS.some(w=>w.id===a)&&!m.armes.includes(a))m.armes.push(a);
  if(m.armes.includes(o.arme))m.arme=o.arme;
-  for(const k of adn_de('bleu'))if(num(obj(o.adn)[k]))m.adn[k]=1;if(m.adn[o.adnB])m.adnB=o.adnB; // ADN bleus gagnés, et celui de la Glande (adn.js)
+  for(const k of ADN_K)if(num(obj(o.adn)[k]))m.adn[k]=1;for(const t in ADN_SLOT){const s=ADN_SLOT[t],k=o[s];if(typeof k==='string'&&m.adn[k]===1&&ADN[k].t===t)m[s]=k} // la collection, et les trois que Botor a posés (adn.js)
  m.adnO=num(o.adnO,0,1)||(Object.keys(m.adn).length?1:0); // ouvert par Botor ; qui a déjà un bleu garde tout ouvert
  if(o.der&&typeof o.der==='object')m.der=o.der;
  m.corps=corpsPropre(o.corps); // ton cadavre, qui attend la partie suivante (partie.js)
@@ -5153,7 +5170,7 @@ function newRun(o){
  prendFins();if(o==='go'){commence();return}
  debranche();P=creeP();const t=o&&o.titan||deuxTitans()[0],dev=debutant()?titansPeints():[],rg=k=>dev.includes(k)?0:1;P.pool=[t].concat(melange(TITAN_K.filter(k=>k!==t)).sort((a,b)=>rg(a)-rg(b)).slice(0,4));if(o&&o.autre&&!P.pool.includes(o.autre))P.pool[4]=o.autre;
  Object.assign(G,{floor:0,room:0,kills:0,t:0,stop:0,stopN:0,seed:Math.floor(rnd(1,9999)),lieux:[],invite:null,nappes:[],etres:[]});
- META.essais++;sauve();P.weapon={w:armeDe(META.arme),r:0};applique_meta();
+ META.essais++;sauve();P.weapon={w:armeDe(META.arme),r:0};applique_meta();adn_part();
  P.weapon.r=Math.min(4,Math.round(vStig('esquille',0)));P.gold=Math.round(vStig('paume',1));if(P.gold)passif('paume');if(P.weapon.r)passif('esquille');
  if(Math.random()*100<vStig('esquille',1)){const l=trempesDe();if(l.length){prendTrempe(pick(l).id);passif('esquille')}}
  if(RES_ON('l4')){greffer(pick(SLOTS).k,0);passif('l4')}
@@ -6352,7 +6369,7 @@ const PL_S={head:[[[298,208],[330,229],[360,237],[390,229],[422,208]]],armL:[[[2
 const PL_M=24,pl_boite=p=>{const l=PL_P[p],x=l.map(q=>q[0]),y=l.map(q=>q[1]),a=Math.max(0,Math.min(...x))-PL_M,b=Math.max(0,Math.min(...y))-PL_M;return[a,b,Math.min(720,Math.max(...x))-a+PL_M,Math.min(1350,Math.max(...y))-b+PL_M]};
 /* Chaque image porte trois formes : rouge la zone éclairée, vert le reflet vif, bleu la silhouette */
 (function(){const d=document.createElement('div');d.className='pl-source';d.style.display='none';document.body.append(d);const s=getComputedStyle(d);let n=2;
- for(const k of['corps','os']){const im=new Image();im.onload=()=>{const c=mkCv(720,1350),q=c.getContext('2d',{willReadFrequently:true});q.drawImage(im,0,0,720,1350);const t=q.getImageData(0,0,720,1350).data;PL[k]=[0,1,2].map(o=>{const m=mkCv(720,1350),z=m.getContext('2d'),v=z.createImageData(720,1350),u=v.data;for(let i=0;i<t.length;i+=4){u[i]=u[i+1]=u[i+2]=255;u[i+3]=t[i+o]}z.putImageData(v,0,0);return m});if(!--n){PL.pret=true;PL.suite.splice(0).forEach(f=>f())}};im.src=s.getPropertyValue('--'+k).trim().replace(/^url\(["']?|["']?\)$/g,'')}d.remove()})();
+ for(const k of['corps','os']){const im=new Image();im.onload=()=>{const c=mkCv(720,1350),q=c.getContext('2d',{willReadFrequently:true});q.drawImage(im,0,0,720,1350);const t=q.getImageData(0,0,720,1350).data;PL[k]=[0,1,2].map(o=>{const m=mkCv(720,1350),z=m.getContext('2d',{willReadFrequently:true}),v=z.createImageData(720,1350),u=v.data;for(let i=0;i<t.length;i+=4){u[i]=u[i+1]=u[i+2]=255;u[i+3]=t[i+o]}z.putImageData(v,0,0);return m});if(!--n){PL.pret=true;PL.suite.splice(0).forEach(f=>f())}};im.src=s.getPropertyValue('--'+k).trim().replace(/^url\(["']?|["']?\)$/g,'')}d.remove()})();
 const pl_quand=f=>PL.pret?f():PL.suite.push(f);
 const pl_chemin=(q,l)=>{q.beginPath();l.forEach((a,i)=>i?q.lineTo(a[0],a[1]):q.moveTo(a[0],a[1]));q.closePath()};
 /* Une forme d'une planche, coupée à la partie p (la coupe est rentrée de e), teintée en c */
@@ -6974,7 +6991,7 @@ function update(dt){
  if(G.plumes.length){for(const q of G.plumes)q.t-=dt;G.plumes=G.plumes.filter(q=>q.t>0)}
  // Apparitions : au-delà de quinze ennemis debout, les suivants attendent
  renforts(dm);if(G.objectif)objectifMaj(dm);
- if(G.spawns.length){let nb=G.enemies.length;for(const s of G.spawns){s.t-=dm;if(s.t<=0){if(nb>=MAXE){s.t=.15;continue}nb++;s.done=true;ecarteSceau(s);const e=mkEnemy(s.type,s.x,s.y,s.elite,s.affixe);if(s.chef)e.chef=true;if(s.rev){e.rev=true;e.hp*=.5;e.arm=0;e.cd=1}donnePouvoir(e);G.enemies.push(e);burst(s.x,s.y,s.rev?'#6fd8ff':'#c44',8);
+ if(G.spawns.length){let nb=G.enemies.length;for(const s of G.spawns){s.t-=dm;if(s.t<=0){if(nb>=MAXE){s.t=.15;continue}nb++;s.done=true;ecarteSceau(s);const e=mkEnemy(s.type,s.x,s.y,s.elite,s.affixe);if(s.chef)e.chef=true;if(s.rev){e.rev=true;e.hp*=.5;e.arm=0;e.cd=1}donnePouvoir(e);adn_tire(e);G.enemies.push(e);burst(s.x,s.y,s.rev?'#6fd8ff':'#c44',8);
   // Elle sort de terre sous une urne : l'urne vole en éclats
   if(typeof vi_obj!=='undefined')for(const o of vi_obj.slice())if(Math.hypot(o.x-s.x,o.y-s.y)<o.r+e.r+6)vi_casse(o,Math.atan2(o.y-s.y,o.x-s.x),1.1)}}
   G.spawns=G.spawns.filter(s=>!s.done)}
@@ -7051,7 +7068,7 @@ const INK='#08040c',U0=58;
 const FR={},SOLS=[];let aCharger=0;
 // Chaque planche est décodée une seule fois, puis chaque sprite est découpé dans sa propre petite toile au premier usage.
 for(const[l,a]of Object.entries(ATLAS)){const im=new Image(),pl={cv:null};aCharger++;
- im.onload=()=>{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d',{willReadFrequently:!!a.f}).drawImage(im,0,0);pl.cv=c;a.src=im.src='';if(!a.f)SOLS[+l.slice(3)]=c;aCharger--;if(G.mode==='ui'||G.mode==='title')peindre()};
+ im.onload=()=>{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d',{willReadFrequently:true}).drawImage(im,0,0);pl.cv=c;a.src=im.src='';if(!a.f)SOLS[+l.slice(3)]=c;aCharger--;if(G.mode==='ui'||G.mode==='title')peindre()};
  im.src=a.src;if(a.f)for(const[n,q]of Object.entries(a.f))FR[n]={pl,q,p:a.ppu,s:null}}
 function img(f){if(!f.s&&f.pl.cv){const[x,y,w,h]=f.q;f.s=document.createElement('canvas');f.s.width=w;f.s.height=h;f.s.getContext('2d').drawImage(f.pl.cv,x,y,w,h,0,0,w,h)}return f.s}
 const hx=c=>{if(c.length===4)c='#'+c[1]+c[1]+c[2]+c[2]+c[3]+c[3];return[1,3,5].map(i=>parseInt(c.slice(i,i+2),16))};
@@ -7931,7 +7948,7 @@ function fx_forme(e){
  const L=e.geste&&FX_ZG[e.geste],z=L&&L[q.n-1];if(z!==undefined&&L)return z||null;const l=ET[e.type]&&ET[e.type].ligne;return l&&(e.type!=='minotaure'||e.charge||e.geste==='reprise')?{l:[[0,l[0],l[1]]]}:null}
 /* Toutes les annonces ennemies de l'image, chacune avec son temps avant le coup (t) et son avancement (q). g : 0 disque, 1 cône, 2 couloir ; fin : une flèche, un seul trait */
 function fx_dangers(){
- const L=[];for(const z of G.zones)if(z.team==='e'&&z.age<z.delay)L.push({g:0,x:z.x,y:z.y,r:z.r,a:0,t:z.delay-z.age,q:clamp(z.age/z.delay,0,1)});
+ const L=[];for(const z of G.zones)if(z.team==='e'&&!z.forme&&z.age<z.delay)L.push({g:0,x:z.x,y:z.y,r:z.r,a:0,t:z.delay-z.age,q:clamp(z.age/z.delay,0,1)});
  for(const e of G.enemies){if(e.boss)continue;const f=e.fxF=fx_forme(e);if(!f)continue;const q=fx_part(e);if(f.c)L.push({g:1,x:e.x,y:e.y,r:f.c[0],h:f.c[1],a:e.la,t:e.wind,q});else for(const[d,l,w]of f.l)L.push({g:2,x:e.x,y:e.y,r:l,h:Math.max(w,10)*.62,a:e.la+d,t:e.wind,q,fin:w<10})}
  // Le tampon de la carte en tient vingt-quatre : au-delà, les plus proches du héros ; une flèche est trop fine pour en couvrir une autre
  const D=L.filter(d=>!d.fin);if(D.length>FX_NZ)D.sort((a,b)=>Math.hypot(a.x-P.x,a.y-P.y)-a.r-Math.hypot(b.x-P.x,b.y-P.y)+b.r);fx_nz=Math.min(FX_NZ,D.length);
@@ -8588,6 +8605,7 @@ void main(){vec4 c=texture(a,q);if(c.a<.004)discard;vec3 al=pow(c.rgb/c.a,vec3(2
 const SC=document.createElement('canvas');let hctx=null;
 const ENT='#version 300 es\nprecision highp float;precision highp sampler2D;out vec4 o;\n';
 function initRendu(){
+ RN.gen=(RN.gen||0)+1; // après une coupure, le contexte est le même objet mais ses textures n'existent plus : ce qui est gardé ailleurs compare RN.gen
  ctx=SC.getContext('2d');hctx=document.getElementById('h').getContext('2d');
  const g=RN.gl=cv.getContext('webgl2',{alpha:false,antialias:false,depth:false,powerPreference:'high-performance'});if(!g){M3.echec=true;return}
  RN.hdr=!!g.getExtension('EXT_color_buffer_float')||!!g.getExtension('EXT_color_buffer_half_float');g.getExtension('OES_texture_float_linear');RN.vao=g.createVertexArray();RN.P={};
@@ -8671,10 +8689,10 @@ function cachesSalle(im,s){
 }
 /* Masque du sol : rouge, dedans ; vert, cœur de la salle (tombe vers les bords) */
 function masqueSalle(s){
- const c=s._ms||(s._ms={});if(c.g===RN.gl&&c.t)return c.t;const g=RN.gl,[X,Y,L,H_]=s.monde,e=1/7,w=Math.ceil(L*e),h=Math.ceil(H_*e),trace=q=>{q.beginPath();s.sol.forEach(([x,y],i)=>q[i?'lineTo':'moveTo']((x-X)*e,(y-Y)*e));q.closePath()};
+ const c=s._ms||(s._ms={});if(c.g===RN.gen&&c.t)return c.t;const g=RN.gl,[X,Y,L,H_]=s.monde,e=1/7,w=Math.ceil(L*e),h=Math.ceil(H_*e),trace=q=>{q.beginPath();s.sol.forEach(([x,y],i)=>q[i?'lineTo':'moveTo']((x-X)*e,(y-Y)*e));q.closePath()};
  const a=mkCv(w,h),x=a.getContext('2d'),b=mkCv(w,h),y=b.getContext('2d');trace(y);y.fillStyle='#0f0';y.fill();y.globalCompositeOperation='destination-out';y.lineWidth=Math.min(130,H_*.16)*e;y.stroke();
  x.fillStyle='#000';x.fillRect(0,0,w,h);x.globalCompositeOperation='lighter';x.filter='blur(3px)';trace(x);x.fillStyle='#f00';x.fill();x.filter=`blur(${Math.round(Math.min(13,h*.09))}px)`;x.drawImage(b,0,0);x.drawImage(b,0,0);
- const t=texGL(g);g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,false);g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,g.RGBA,g.UNSIGNED_BYTE,a);c.g=g;c.t=t;return t;
+ const t=texGL(g);g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,false);g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,g.RGBA,g.UNSIGNED_BYTE,a);c.g=RN.gen;c.t=t;return t;
 }
 
 /* ===== Passage d'une salle à l'autre : 110 ms pour fermer, 200 ms pour ouvrir ===== */
@@ -8814,8 +8832,8 @@ function preparer(k,kh){
  for(const e of G.enemies.concat(morts))e._c=e.boss?prepBoss(e,k):prepEnnemi(e,k);
  for(const m of G.minions)m._c=monstre3(m,'rejeton',m.o===P?m.a+Math.PI/2:angTo(m,P),46,DT,46*k);
  if(G.shop)G.shop._c=monstre3(G.shop,'marchand',Math.PI/2+.12,66,DT,66*k);
- if(G.pnj&&!PNJ[G.pnj.k].peint)for(const n of corpsPnj(G.pnj)){const u=PNJ[n.k].u;n._c=monstre3(n,n.k,Math.PI/2+(n.k==='jeanjacques'?.1:clamp(angN(angTo(n,P)-Math.PI/2),-.5,.5)),u,DT,u*k)}
- lumiere(P._c,P.x,P.y,P);P._c.rim=[1.12,1.04,.86];if(RN.mort>0){const t=G.mort.tueur;if(t&&t._c){t._c.lu=[.75,.16,.18];t._c.rim=[1.2,.34,.32]}}for(const e of G.enemies.concat(morts,G.minions,G.shop?[G.shop]:[],G.pnj?corpsPnj(G.pnj):[]))lumiere(e._c,e.x,e.y,e);
+ for(const v of pnjs())if(!PNJ[v.k].peint)for(const n of corpsPnj(v)){const u=PNJ[n.k].u;n._c=monstre3(n,n.k,Math.PI/2+(n.k==='jeanjacques'?.1:clamp(angN(angTo(n,P)-Math.PI/2),-.5,.5)),u,DT,u*k)}
+ lumiere(P._c,P.x,P.y,P);P._c.rim=[1.12,1.04,.86];if(RN.mort>0){const t=G.mort.tueur;if(t&&t._c){t._c.lu=[.75,.16,.18];t._c.rim=[1.2,.34,.32]}}for(const e of G.enemies.concat(morts,G.minions,G.shop?[G.shop]:[],...pnjs().map(corpsPnj)))lumiere(e._c,e.x,e.y,e);
 }
 /* e : entité déjà préparée ; dessine le corps et ses effets */
 function perso(e,u,k){
@@ -9042,7 +9060,9 @@ function render(){
  RN.couvert=false;ctx.clearRect(0,0,W,H);
  prevoitPortes();
  const t=G.t,etiq=[],kh=k,pi=palI();{const J=RN.jour||0,m=(a,b)=>J>0?a.map((v,i)=>lerp(v,b[i],J)):a;M3.rim=m(RIMS[pi],[1,.84,.56]);M3.amb=m(AMBS[pi],[.96,.80,.62])}lumieresScene(t);
- const blancs=masqueBlanc(tn);preparer(k*CAM.z,kh);rendu3();
+ const blancs=masqueBlanc(tn);
+  // À la mort, la caméra s'approche : sans ce plafond, la planche 3D grossissait de moitié et changeait trois fois de taille en deux secondes (panne, boucle.js)
+  M3.toit=M3.leger||mortEnCours()?1.1:0;preparer(k*CAM.z,kh);rendu3();M3.toit=0;
  ctx.save();vue();scene(bossIdx(),t,etiq,k*CAM.z);ctx.restore();for(const[e,f]of blancs)e.flash=f;
  // Interface : toile à part, sans effets d'image
  const scn=ctx;ctx=hctx;ctx.setTransform(k,0,0,k,0,0);ctx.clearRect(0,0,W,H);
@@ -9136,6 +9156,7 @@ function lieuDit(l,t,etiq){
  const q=annonce(l),c=q.c||'#ffd98a',pr=l.pr=lerp(l.pr||0,G.invite===l?1:0,.16),x=l.x,y=l.y;RN.lumiere(x,y,70,230+90*pr,c,.75+.7*pr);if(l.id==='armes'&&SALLE.id==='h_antre')RN.lumiere(290,480,60,210,'#ffb679',1.5+.6*pr); // le râtelier est au mur, dans l'ombre
 
  for(const[r,s,w]of[[46,.5,2.5],[60,-.35,1.8]]){ctx.strokeStyle=c;ctx.globalAlpha=.45+.5*pr;ctx.lineWidth=w;for(let i=0;i<4;i++){const a=t*s+i*TAU/4;ctx.beginPath();ctx.ellipse(x,y,r*(1+.1*pr),r*.44*(1+.1*pr),0,a,a+1.1);ctx.stroke()}}ctx.globalAlpha=1;
+ if(l.id==='botor'){l.peint=true;l.haut=-62;return} // son corps tient lieu de médaillon
  const R=24+5*pr,Y=poseSceau(x,y-78,R,y);sceauDe(l,x,Y,R,q,Math.sin(t*2+x)*4,{plat:pr<.05});l.peint=true;l.haut=-Math.max(36,Y+R*1.24+20-y); // le HUD écrit le nom et la touche sous le cercle
 }
 /* Petit être allié : braise cernée d'encre, deux traînes */
@@ -9145,7 +9166,7 @@ function esprit(q,t){
 }
 /* Blanc d'impact : 40 ms d'horloge réelle, même pendant un arrêt sur image. La valeur du jeu est remise après le dessin. */
 const BLANC=.040;
-function masqueBlanc(tn){const l=[];for(const e of G.enemies.concat(P?[P]:[])){if(!(e.flash>0)){e._bl=0;continue}if(!e._bl)e._bl=tn;if(tn-e._bl>BLANC*1000){l.push([e,e.flash]);e.flash=0}}return l}
+function masqueBlanc(tn){const l=[];for(const e of G.enemies.concat(morts,P?[P]:[])){if(!(e.flash>0)){e._bl=0;continue}if(!e._bl)e._bl=tn;if(tn-e._bl>BLANC*1000){l.push([e,e.flash]);e.flash=0}}return l}
 /* Zones de l'écran couvertes par l'interface : un repère qui s'y trouve compte comme hors champ */
 // [x, y, largeur, hauteur] : corps greffé, vie et éveil, dons, compteurs et fil des salles, puis barre de boss, bandeau et conseil quand ils sont là (hud.js)
 const zonesHud=tout=>{const l=G.mode==='antre'?[[985,0,295,106]]:[[0,535,152,185],[150,600,300,120],[985,0,295,106]];if(P&&P.dons&&P.dons.length)l.push([0,84,72,456]);if(G.enemies.some(e=>e.boss))l.push([300,0,680,94]);const b=tout&&typeof HU!=='undefined'&&HU;if(b&&b.bn)l.push([280,56,720,112]);if(b&&b.cons)l.push([430,656,560,64]);if(b&&b.ob&&!b.ob.part)l.push([440,0,400,72]);return l};
@@ -9200,7 +9221,7 @@ function scene(fl,t,etiq,k){
  for(const c of G.chests){if(c.kind&&c.kind!=='armes'&&c.kind!=='arme'){if(!c.open)ents.push({y:c.y,d(){butin(c,t,etiq)}});continue}const c1=c.gold?'#ffc040':'#ff9a4a',pr=clamp(1-dist(P,c)/200,0,1),cY=poseSceau(c.x,c.y-66,20+2*pr,c.y);if(!c.open)RN.lumiere(c.x,c.y+16,70,210+30*pr,c1,(c.gold?1.35:1)+.12*Math.sin(t*4));
   ents.push({y:c.y,d(){ombre(c.x,c.y+4,52);if(c.locked)ctx.globalAlpha=.55;sp('o_coffre'+(c.gold?'G':'B')+((c.open||c.vu)&&!c.locked?'O':''),c.x,c.y+10,60,INK,c.open?.55:.12);ctx.globalAlpha=1;if(!c.open)sceauDe(c,c.x,cY,20+2*pr,{c:c1,k:'dmg'},Math.sin(t*3+c.x)*4)}});if(!c.open)etiq.push([c.n||'Arme',c.x,Math.max(c.y+46,cY+48),19,c.open?'#a89c90':c.gold?'#ffe27a':'#f4e6cc'])}
  for(const b of G.butins||[])ents.push({y:b.y,d(){butin(b,t,etiq)}});
-  for(const e of G.enemies)if(e.pouv&&e.hp>0&&!(e.sous>0))fa_sceau(e,e.x,e.y);
+  for(const e of G.enemies)if(e.hp>0&&!(e.sous>0)){if(e.pouv)fa_sceau(e,e.x,e.y);if(adn_porte(e))adn_lueur(e)}if(P.adnG)DEVANT.push(adn_prise);
   for(const q of G.adn||[])if(q.P===P)ents.push({y:q.y,d(){adn_sol(q)}});
  if(G.depouille)for(const m of G.depouille.membres)if(m._c&&!m.pris)ents.push({y:m.y,d(){ctx.globalAlpha=1-.68*(m._p||0);pose3(m._c,m.x,m.y,k);ctx.globalAlpha=1}}); // celui qu'on essaie s'efface du sol : il est déjà sur le héros
 
@@ -9208,7 +9229,7 @@ function scene(fl,t,etiq,k){
  for(const q of G.etres||[])if(q.hp>0)ents.push({y:q.y+1,d(){esprit(q,t)}});
  ents.push(...cp_debout(t),...vi_debout(t));
  if(G.shop){const s=G.shop;RN.lumiere(s.x,s.y+30,110,380,'#ffb050',1.35);ents.push({y:s.y,d(){sp('o_etal',s.x,s.y+4,62,INK,.14);pose3(s._c,s.x-6,s.y+26,k)}});etiq.push(['Marchand',s.x,s.y+72,22,'#ffd86a'])}
- if(G.pnj){const n=G.pnj,q=PNJ[n.k];RN.lumiere(n.x,n.y+10,90,n.fini?170:280,q.c,n.fini?.5:1.1);if(q.peint)ents.push({y:n.y,d(){q.peint(n,t)}});else for(const m of corpsPnj(n)){const s=m.ne===undefined?1:clamp((G.t-m.ne)/.18,0,1);if(s>0)ents.push({y:m.y,d(){ctx.save();ctx.globalAlpha*=s;pose3(m._c,m.x,m.y+8,k);ctx.restore()}})}etiq.push([q.n,n.x,n.y+42,22,n.fini?'#b8a898':q.c]);if(!n.fini)etiq.push(['!',n.x,n.y-(q.h?q.h:n.k==='botor'?136:n.k==='coco'?100:122)+Math.sin(t*4)*5,40,'#ffd23e','center',900,TITRE])}
+ for(const n of pnjs()){const q=PNJ[n.k];RN.lumiere(n.x,n.y+10,90,n.fini?170:280,q.c,n.fini?.5:1.1);if(q.peint)ents.push({y:n.y,d(){q.peint(n,t)}});else for(const m of corpsPnj(n)){const s=m.ne===undefined?1:clamp((G.t-m.ne)/.18,0,1);if(s>0)ents.push({y:m.y,d(){ctx.save();ctx.globalAlpha*=s;pose3(m._c,m.x,m.y+8,k);ctx.restore()}})}if(n!==G.botor&&!n.muet)etiq.push([q.n,n.x,n.y+42,22,n.fini?'#b8a898':q.c]);if(!n.fini)etiq.push(['!',n.x,n.y-(q.h?q.h:n.k==='botor'?136:n.k==='coco'?100:122)+Math.sin(t*4)*5,40,'#ffd23e','center',900,TITRE])}
  {const im=imagesSalle();for(const q of im.caches||[])ents.push({y:q.by,cache:q,d(){cache(q)}})}
  if(RN.mort>0)for(const q of G.mort.l.concat(G.mort.arme))if(q._c)ents.push({y:q.y,reste:true,d(){pose3(q._c,q.x,q.y,k)}});
  if(G.type==='boss'||G.terrain&&G.terrain.length)ents.push(...reliefDebout(t));ents.sort((a,b)=>a.y-b.y);
@@ -9335,13 +9356,15 @@ sur('salle',()=>{HU.tus.clear();HU.consR=0;HU.cons=null;if(!G.debut)HU.db=null},
 sur('arrache',()=>hud_apprend('vole'),'interface',95);
 
 /* ===== Assemblage ===== */
+/* Largeur du bandeau du bas : le texte du pari, et la pastille qu'il repousse, vont plus loin */
+const hud_bas=()=>P&&P.pari?860:620;
 function hud(k){
  mc_maj();if(G.mode==='ui'||G.mode==='title')return;if(G.mode==='antre'){hudAntre();return}
  if(!HU.cv||HU.cv.width!==cv.width||HU.cv.height!==cv.height){HU.cv=mkCv(cv.width,cv.height);HU.n=0}
  const o=ctx,d=DT;if(HU.n++%3===0){DT=d*3;ctx=HU.cv.getContext('2d');ctx.setTransform(k,0,0,k,0,0);ctx.clearRect(0,0,W,H);hudFixe(k);ctx=o;DT=d}
  // Quelqu'un sous les compteurs : ils s'effacent pour le laisser voir
  const sous=[P,...G.enemies].some(e=>{if(!e||e.dead)return false;const[a,b]=versEcran(e.x,e.y),l=(e.r||16)*CAM.z;return a+l>1052&&b>4&&b-l*3.4<88});HU.dA=clamp((HU.dA===undefined?1:HU.dA)+(sous?-1:1)*DT*5,.3,1);
- for(const[x,y,w,h]of[[0,84,132,452],[0,540,620,180],[1000,0,280,104],[250,0,740,96]]){if(x===1000)ctx.globalAlpha=HU.dA;ctx.drawImage(HU.cv,x*k,y*k,w*k,h*k,x,y,w,h);ctx.globalAlpha=1}
+ for(const[x,y,w,h]of[[0,84,132,452],[0,540,hud_bas(),180],[1000,0,280,104],[250,0,740,96]]){if(x===1000)ctx.globalAlpha=HU.dA;ctx.drawImage(HU.cv,x*k,y*k,w*k,h*k,x,y,w,h);ctx.globalAlpha=1}
  hudVif(k);
 }
 /* L'Antre : les noms des lieux, la touche du lieu à portée, l'os et le sang */
@@ -10006,6 +10029,8 @@ function gs_heros(e,u,L,a,dt,S,opt){
  const im=(d,p,q)=>{if(q>.002){const v=corps3(p);T[d]=mel(T[d],ap(W.chest,v[0]+d*epg,v[1],v[2]),Math.min(1,q))}};let prise=O[I.lm];
  if(k){prise*=1-Math.min(1,pre+post);if(k==='armL'||k==='armR'){const d=k==='armL'?1:-1;im(d,[d*.62,.3,1.72],pre);im(d,[d*.08,-.82,1.24],post);im(-d,[-d*.55,-.25,1.05],pre*.7)}
   if(k==='head')for(const d of[-1,1])im(d,[d*.6,.3,1.0],Math.max(pre,post));if(k==='torso')for(const d of[-1,1]){im(d,[d*.3,-.42,1.2],pre*(1-post));im(d,[d*.78,-.12,1.62],post)}if(k==='legs')for(const d of[-1,1])im(d,[d*.52,.36,.98],Math.max(pre,post*.8))}
+ // Il ramasse un ADN (adn.js) : la main libre se tend. Un coup ou une ruée passe devant
+ const mD=GS_GAUCHE[w.id]?-1:1,mQ=e===P&&!Z&&vif?adn_main()*(1-clamp(act,0,1))*(1-clamp(ru,0,1)):0;if(mQ>.002){im(mD,[mD*.12,-.92,1.44],mQ);prise*=1-mQ}
  if(ch>0)for(const d of[-1,1])im(d,[d*.4,-.2,.6],ch);if(Z)for(const d of[-1,1])im(d,Z.slice(d<0?15:18,d<0?18:21),zq);prise*=(1-ch)*(1-zq);
  // Arrêt sur image : l'arme mord, les mains tremblent dessus (temps réel : le jeu est figé)
  let fr=0;if(gs_touche&&C&&g.cq&&g.c.n===gs_touche.g&&G.stop>0&&!IMPACT.calme()){const q=performance.now()-gs_touche.t0,m=Math.max(40,gs_touche.ms);if(q<m){fr=Math.sin(q*.172)*g.cq.tr*Math.min(1.6,.6+gs_touche.f*.5)*(1-q/m);for(const d of[-1,1]){T[d][0]+=fr*.5;T[d][2]+=fr*(d<0?1:.6)}}}
@@ -10035,7 +10060,7 @@ function gs_heros(e,u,L,a,dt,S,opt){
  else pousse(pa||(w.id==='fouet'?'fouet0':w.t==='grappin'&&P.gr?'grappin0':w.id),mA);
  const Ro=[...eul(0,0,n.th+sp),0,0,vol];
  for(let i=0;i<9;i++)Ro[i]*=EC[i%3];if(ru>.02){for(const i of[1,4,7])Ro[i]*=1+.12*ru;for(const i of[0,3,6])Ro[i]*=1-.07*ru}
- const ec=(z,v,x=e.x,y=e.y)=>{const p=ap(z,v[0],v[1],v[2]);return[x+p[0]*u,y+e.r*.35-(p[1]*SE+p[2]*CE)*u]};n.bout=ec(Ro,ap(mM,w.id==='fouet'?.36:w.id==='arc'?.3:w.t==='orbite'?0:.68,0,.02));if(rappel)n.rap=ec(Ro,ap(mM,.2,0,0));
+ const ec=(z,v,x=e.x,y=e.y)=>{const p=ap(z,v[0],v[1],v[2]);return[x+p[0]*u,y+e.r*.35-(p[1]*SE+p[2]*CE)*u]};n.bout=ec(Ro,ap(mM,w.id==='fouet'?.36:w.id==='arc'?.3:w.t==='orbite'?0:.68,0,.02));if(rappel)n.rap=ec(Ro,ap(mM,.2,0,0));n.mG=mQ>.002?ec(Ro,paume(mD)):null;
  // Traînée : le trajet réel de la lame, recalculé finement entre deux images
  const F=FIL[w.id];const dtl=dt+(g.cq&&G.stop>0&&G.mode==='play'?DT*11.5:0);n.tl=(n.tl||[]).filter(q=>(q.t-=dtl)>0); // l'arrêt sur image ne retient pas la traînée
  if(F){const pred=(O,th,x,y,cote)=>{const z=[...eul(0,0,th+O[I.sp]),0,0,Math.max(0,O[I.vol])],H=main(O,cote),D=cote<0?gs_dir(O[I.wa],O[I.we]):gs_dir(O[I.va],O[I.ve]);return[ec(z,v3(H,D,F[0]),x,y),ec(z,v3(H,D,F[1]),x,y)]},cotes=pa?[-1,1]:gch?[1]:[-1],E=g.E||(g.E={});
@@ -12568,9 +12593,9 @@ function modelesEtage(f){
  const l=[],b=i=>{for(const k of['legs','torso','armL','armR','head'])l.push(i+k)};b(-1);b(Math.min(4,f));
  for(const s of ESCOUADES)if(s.et.includes(f%5))for(const t of s.av.concat(s.ar))l.push(MODELES.m['f'+f%5+'_'+t]?'f'+f%5+'_'+t:t,'x_'+t);
  if(P){for(const s of SLOTS)if(P.limbs[s.k])l.push(P.limbs[s.k].b+s.k);if(P.weapon)l.push('w_'+P.weapon.w.id)}
- if(G.pnj&&!PNJ[G.pnj.k].peint)l.push(...(PNJ[G.pnj.k].paire||[G.pnj.k]));if(f===0&&P&&!P.cpVu)l.push('chessqueen','one2k');if(G.shop)l.push('marchand');return l}
+ for(const n of pnjs())if(!PNJ[n.k].peint)l.push(...(PNJ[n.k].paire||[n.k]));if(f===0&&P&&!P.cpVu)l.push('chessqueen','one2k');if(G.shop)l.push('marchand');return l}
 function prevoitPeaux(){
- PX.n=performance.now(); if(PX.att.length)montePeau();const f=G.floor||0,cle=f+'/'+G.room+'/'+G.type+'/'+(SALLE&&SALLE.id)+etageBetes()+(P?1:0)+(G.pnj?G.pnj.k:'');if(cle===PX.cle)return;PX.cle=cle;PX.tp=null;
+ PX.n=performance.now(); if(PX.att.length)montePeau();const f=G.floor||0,cle=f+'/'+G.room+'/'+G.type+'/'+(SALLE&&SALLE.id)+etageBetes()+(P?1:0)+pnjs().map(n=>n.k);if(cle===PX.cle)return;PX.cle=cle;PX.tp=null;
  // devant le boss, l'étage suivant se prépare déjà
  const l=modelesEtage(f);if(G.type==='boss')l.push(...modelesEtage(f+1));const v=new Set(l.map(m=>MODELES.peaux[m]).filter(n=>n&&PEAUX[n]));
  for(const n of v)if(!PX.t[n])chargePeau(n);
@@ -12613,7 +12638,7 @@ function lie(n){const g=M3.g;let a=M3.va[n];if(a){g.bindVertexArray(a);return}
 /* Réserve une case. q = {S pixels par unité, b:[gauche,droite,haut,bas] en unités, m:[{n modèle, B os, gl}], Ro, fl, enc, ink, dis, om} */
 // Suréchantillonnage : la planche est dessinée plus grand que l'écran, puis réduite, pour des traits propres à 80 px de haut
 const SUR=1.6;
-function case3(q){if(!q.sur){q.sur=q.S<150?M3.sur||SUR:1;q.S*=q.sur}const w=Math.ceil((q.b[0]+q.b[1])*q.S)+4,h=Math.ceil((q.b[2]+q.b[3])*q.S)+4;if(M3.x+w>2048){M3.x=0;M3.y+=M3.h;M3.h=0}
+function case3(q){if(!q.sur){q.sur=q.S<150?Math.min(M3.sur||SUR,M3.toit||SUR):1;q.S*=q.sur}const w=Math.ceil((q.b[0]+q.b[1])*q.S)+4,h=Math.ceil((q.b[2]+q.b[3])*q.S)+4;if(M3.x+w>2048){M3.x=0;M3.y+=M3.h;M3.h=0}
  q.x=M3.x;q.y=M3.y;q.w=w;q.h=h;q.cx=q.x+q.b[0]*q.S+2;q.cy=q.y+q.b[2]*q.S+2;M3.x+=w;M3.h=Math.max(M3.h,h);M3.file.push(q);return q}
 /* Part des traits intérieurs, selon la taille d'une bête à l'écran (pixels par unité, avant suréchantillonnage) : entiers de près, ils maigrissent puis disparaissent à la distance de jeu.
  Le contour gras et les grandes masses de couleur restent. Le liseré coloré s'affine avec eux (l'encre n'en couvre plus la moitié) et s'efface sous un contour de couleur : élite ou attaque. Seules les cases marquées det sont concernées : le héros et les rencontres gardent leurs traits. M3.traits force une valeur (atelier, comparaison) */
@@ -12635,7 +12660,7 @@ function corpsPeints(F,H1){
 }
 function rendu3(){
  if(M3.pret&&M3.V)prevoitPeaux();
- const F=M3.file,g=M3.g,U=M3.U,W0=2048,H0=Math.min(M3.max,Math.ceil((M3.y+M3.h)/256)*256||256);if(M3.max&&F.length)M3.sur=clamp((M3.sur||SUR)*Math.sqrt(.85*M3.max/Math.max(1,M3.y+M3.h)),.8,SUR);M3.file=[];M3.x=M3.y=M3.h=0;   // planche presque pleine : on affine moins
+ const F=M3.file,g=M3.g,U=M3.U,W0=2048,H0=Math.min(M3.max,Math.ceil((M3.y+M3.h)/512)*512||512);if(M3.max&&F.length)M3.sur=clamp((M3.sur||SUR)*Math.sqrt(.85*M3.max/Math.max(1,M3.y+M3.h)),.8,SUR);M3.file=[];M3.x=M3.y=M3.h=0;   // planche presque pleine : on affine moins
  if(M3.pret&&g.isContextLost())M3.pret=false; // coupure de la carte graphique : l'écran de chargement prend le relais jusqu'au retour
  if(!M3.pret||!F.length)return;
  if(M3.cv.width!==W0||M3.cv.height<H0||M3.cv.height>H0*2){M3.cv.width=W0;M3.cv.height=H0}const H1=M3.cv.height;
@@ -13068,6 +13093,7 @@ function lumEtat(e,t,n,pr,v,jarre){
  let fl=e.flash>0?[1,.96,.88,.82]:null,enc=null,ink=0;const el=e.elite&&typeof AFFIXES!=='undefined'&&AFFIXES[e.affixe]?hx3(AFFIXES[e.affixe].c):null;
  if(e.elite)enc=el||[.8,.3,1];if(e.arm>0)enc=[1,.7,.12];if(e.team==='e'&&t==='rejeton')enc=[.9,.1,.16];if(e.rev)enc=[.1,.75,1];if(e.charm>0)enc=[1,.35,.75];ink=e.charm>0||e.rev?2.4:e.arm>0?2.6:e.elite?2.4:0;
  if(pr&&e.hp>0&&!(e.charm>0)){const o=v&&e.wind<.13,q=.5+.5*Math.sin(n.t*26);enc=o?[1,.94,.72]:[1,.16+.22*q,.08];ink=o?2.8:1.6+.3*q;if(!fl){const x=Math.max(0,1-n.tp/.12);fl=o?[1,.85,.6,.14]:[1,.34,.14,.05+.45*x]}}
+ if(!fl&&!pr&&e.hp>0&&adn_porte(e))fl=[...hx3(ADN_T[ADN[t].t].c),.15+.07*Math.sin(n.t*2.6)]; // il porte un ADN : le corps prend un peu de sa couleur
  // Il encaisse sans lâcher son attaque (e.tient, heure de fin) : un trait blanc doré, plus épais que le rouge de l'armé, claque puis rend la place
  const te=e.hp>0&&e.tient>G.t?clamp((e.tient-G.t)/.2,0,1):0;if(te){const k=Math.min(1,te*1.7),b=enc||[1,.9,.55];enc=[lerp(b[0],1.6,k),lerp(b[1],.87,k),lerp(b[2],.74,k)];ink=lerp(ink,5.6,k)}
  if(t==='bombe'&&!fl&&jarre>.25){fl=[1,.5,.12,(.5+.5*Math.sin(n.t*(9+jarre*26)))*.6*jarre];enc=[1,.3,.06];ink=2.6}
@@ -13336,13 +13362,26 @@ function ecranBotor(n){
  n.S.tete=()=>bloc('botor',`Marchand clandestin. Que du Légendaire. ${bourse()}`);shopScreen(n.S);
 }
 /* Bandit suspect : il se sert dès qu'on l'approche, puis attend qu'un boss tombe */
-function ecranVol(n){
- const av=P.weapon,nb=BUFFS.filter(b=>P.b[b.k]>(b.k==='crit'?5:0)).length;
+const pr_nb=()=>BUFFS.filter(b=>P.b[b.k]>(b.k==='crit'?5:0)).length;
+function volPari(n){
+ const av=P.weapon,nb=pr_nb();
  for(const b of BUFFS){const base=b.k==='crit'?5:0;P.b[b.k]=base+(P.b[b.k]-base)/2}
  for(const c in P.bo)P.bo[c]/=2;majPv();P.hp=Math.max(1,P.hp*.01);P.weapon={w:POURRI,r:0};appliqueTrempes();P.pari=true;const vole=P.objets[P.objets.length-1];if(vole){perdObjet(vole);P.vole=vole}
- burst(n.x,n.y-20,'#6a5a7a',40,260);snd(220,.35,'sawtooth',.09,-150);snd(900,.1,'square',.04,300,.2);G.pnj=null;
- const c=(ic,t,d)=>`<div class="card loot" style="--c:#ff4668;cursor:default"><i class="ico">${ic}</i><b>${t}</b><span>${d}</span></div>`;
- showUI(bloc('bandit','Il t’a fait les poches. Mais il a laissé un mot : <b>si tu bats un boss malgré ça</b>, il reviendra avec un membre de boss, une arme légendaire et un étal où tout est gratuit.')+`<div class="cards">${c(svgIc('steal','#ff4668'),'99 % de ta vie','Il te reste de quoi marcher. Le marchand à côté vend des potions.')}${c(toile('a_pourri',190,92),'Ton arme',`${av.w.n} (${RAR[av.r].n}) contre une ${POURRI.n.toLowerCase()}. Il n’a pas touché à tes pièces : le marchand peut t’en vendre une vraie.`)}${c(svgIc('luck','#ff4668'),'La moitié de tes bonus',(nb?`${nb>1?nb+' bonus divisés':'Un bonus divisé'} par deux.`:vole?'Tu n’en avais aucun.':'Tu n’en avais aucun. Il a l’air déçu.')+(vole?` Et il est parti avec ton objet : <b>${OBJET[vole].n}</b>. Il te le rendra s’il perd son pari.`:''))}</div><button class="btn" data-i="r">Relever le pari</button>`,closeUI);
+ burst(n.x,n.y-20,'#6a5a7a',40,260);snd(220,.35,'sawtooth',.09,-150);snd(900,.1,'square',.04,300,.2);G.pnj=null;return{av,nb,vole};
+}
+/* avant : le défi est seulement proposé, rien n'est encore pris */
+function cartesVol({av,nb,vole},avant){
+ const c=(ic,t,d)=>`<div class="card loot" style="--c:#ff4668;cursor:default"><i class="ico">${ic}</i><b>${t}</b><span>${d}</span></div>`,ob=vole?`<b>${OBJET[vole].n}</b>`:'';
+ return`<div class="cards">${c(svgIc('steal','#ff4668'),'99 % de ta vie',avant?'Il te laisse de quoi marcher. Soigne-toi avant le boss.':'Il te reste de quoi marcher. Le marchand à côté vend des potions.')}${c(toile('a_pourri',190,92),'Ton arme',`${av.w.n} (${RAR[av.r].n}) contre une ${POURRI.n.toLowerCase()}. ${avant?'Il ne touche pas à tes pièces : un':'Il n’a pas touché à tes pièces : le'} marchand peut t’en vendre une vraie.`)}${c(svgIc('luck','#ff4668'),'La moitié de tes bonus',avant?(nb?`${nb>1?nb+' bonus divisés':'Un bonus divisé'} par deux.`:'Tu n’en as aucun.')+(ob?` Il part aussi avec ton objet : ${ob}. Il te le rend si tu gagnes.`:''):(nb?`${nb>1?nb+' bonus divisés':'Un bonus divisé'} par deux.`:vole?'Tu n’en avais aucun.':'Tu n’en avais aucun. Il a l’air déçu.')+(ob?` Et il est parti avec ton objet : ${ob}. Il te le rendra s’il perd son pari.`:''))}</div>`;
+}
+function ecranVol(n){
+ const v=volPari(n);
+ showUI(bloc('bandit','Il t’a fait les poches. Mais il a laissé un mot : <b>si tu bats un boss malgré ça</b>, il reviendra avec un membre de boss, une arme légendaire et un étal où tout est gratuit.')+cartesVol(v)+`<button class="btn" data-i="r">Relever le pari</button>`,closeUI);
+}
+/* Le même pari, proposé : oui() et non() après la réponse */
+function ecranDefi(n,oui,non){
+ showUI(bloc('bandit','Il te prend tout ça maintenant. <b>Si tu bats un boss malgré ça</b>, il revient avec un membre de boss, une arme légendaire et un étal où tout est gratuit.','Psst… Un petit défi, ça te tente ?')+cartesVol({av:P.weapon,nb:pr_nb(),vole:P.objets[P.objets.length-1]},true)+`<div class="suite"><button class="btn" data-i="d">Relever le défi</button><button class="btn alt" data-i="r">Pas cette fois</button></div>`,i=>{
+  if(i!=='d'&&i!=='r')return;closeUI();if(i==='d'){volPari(n);oui()}else non()});
 }
 /* Pari gagné : greffe au hasard (emplacement libre d'abord), arme légendaire, puis son étal gratuit */
 function retourBandit(){
@@ -13385,18 +13424,20 @@ function entreAntre(){
  Object.assign(G,{floor:0,room:0,kills:0,stop:0,stopN:0,type:'antre',rec:null,enemies:[],projs:[],zones:[],beams:[],parts:[],texts:[],chests:[],butins:[],doors:[],pillars:[],timers:[],minions:[],swings:[],spawns:[],plumes:[],os:[],nappes:[],etres:[],cleared:true,wave:0,waves:0,fountain:null,shop:null,pnj:null,banner:null,invite:null,depouille:null,deadBoss:null,sortie:null,mort:null,debut:null});
  P.x=SALLE.entree.x;P.y=SALLE.entree.y;P.ang=-Math.PI/2;
  const ouv=lieuxOuverts();[G.lieux,G.lieuxClos]=[true,false].map(o=>LIEUX.filter(l=>ouv.includes(l.id)===o).map(l=>({...l,...placeLieu(l.id,l.ou),r:86,ouvert:o,neuf:lieuxNeufs.includes(l.id)})));
+ G.botor=null;if(adn_ouvert()&&!adn_du())adn_installe(); // Botor a sa place dès que sa leçon est faite (adn.js)
  // Deux portes, deux Titans : le premier don se choisit en partant
  const[a,b]=deuxTitans();G.doors=[a,b].map((t,i)=>({...creePorte(SALLE.portes[i]||SALLE.centre,'don',{titan:t}),n:'Partir avec '+TITANS[t].n,autre:i?a:b,depart:true}));
  fermeUI();G.mode='antre';emet('salle',{type:'antre'});
  // Botor et l'ADN passent avant les autres visiteurs (adn.js)
- const lecon=adn_du(),l=Object.keys(CAUSES).filter(k=>causeDe(k));if(lecon){const q=placeLieu('visiteur',[330,500]);G.pnj={k:'botor',x:q.x,y:q.y,r:20,armed:false,antre:true,lecon:true}}else if(l.length&&(META.ouv===undefined||META.ouv>1||META.victoires)&&Math.random()<(META.essais<3?1:.75)){const k=pick(l),q=placeLieu('visiteur',[330,500]);G.pnj={k,x:q.x,y:q.y,r:20,armed:false,antre:true}}
+ const lecon=adn_du(),l=Object.keys(CAUSES).filter(k=>causeDe(k)&&!(k==='botor'&&G.botor));if(lecon){const q=placeLieu('visiteur',[330,500]);G.pnj={k:'botor',x:q.x,y:q.y,r:20,armed:false,antre:true,lecon:true}}else if(l.length&&(META.ouv===undefined||META.ouv>1||META.victoires)&&Math.random()<(META.essais<3?1:.75)){const k=pick(l),q=placeLieu('visiteur',[330,500]);G.pnj={k,x:q.x,y:q.y,r:20,armed:false,antre:true}}
  const n=G.lieux.filter(l=>l.neuf);lieuxNeufs=[];
  if(n.length){G.banner={s:n.length>1?'De nouveaux lieux s’ouvrent':(n[0].id==='codex'?'Le ':n[0].id==='armes'?'Le ':'La ')+n[0].n.toLowerCase()+' t’attend',t:3};later(.5,()=>CAM.regarde(n[0].x,n[0].y-10,1.05,1.7))}
  else if(lecon&&!(typeof rt_A!=='undefined'&&rt_A&&rt_A.sc)){G.banner={s:'Botor veut te parler',t:3};later(.5,()=>{if(G.pnj&&G.pnj.lecon)CAM.regarde(G.pnj.x,G.pnj.y-10,1.05,1.7)})}
+ else if(G.botor&&META.dits.adn_n&&!(typeof rt_A!=='undefined'&&rt_A&&rt_A.sc))G.banner={s:'Botor peut te poser un nouvel ADN',t:3};
  else if(META.essais===0)G.banner={s:'L’Antre',t:2.2};
 }
 function ouvreLieu(l){
- sonj('ouvre');const jeu=f=>typeof f==='function';
+ sonj('ouvre');if(l.id==='botor'){adn_botor();return}const jeu=f=>typeof f==='function';
  if(l.id==='armes'){if(jeu(typeof ecranArmes==='function'&&ecranArmes)){ecranArmes(i=>{if(i==='r'||i==='non'||i===undefined){fermeUI();return}const w=typeof i==='string'&&isNaN(i)?WEAPONS.find(w=>w.id===i):WEAPONS[+i];if(w){if(!META.armes.includes(w.id))acheteArme(w.id);if(choisitArme(w.id))prendArme(w,0)}});return}repliArmes();return}
  if(l.id==='stigmates'){if(typeof ecranStigmates==='function')ecranStigmates();else repliStigmates();return}
  if(l.id==='serments'){if(typeof ecranSerments==='function')ecranSerments();else repliSerments();return}
@@ -13715,17 +13756,17 @@ Object.assign(PNJ,{
  Les croquis sont des OBJETS réservés (seul:'artiste') : pause, fin de partie, bandit et essais les traitent comme les autres.
    ar_pote    une bête de l'étage, en papier, se bat pour toi cinq secondes. Elle vit dans AR_L, jamais dans G.enemies : ni compte de salle, ni escorte, ni ADN
    ar_arme    une arme tirée au hasard se pose près de toi ; marcher dessus la prête quelques secondes. La tienne attend dans P.arW et revient toujours (ar_rend)
-   ar_bandit  le voleur surgit, tire, vole l'armure, la garde ou le coup d'un ennemi, te laisse des pièces et file
+  Le troisième, AR_DEFI, n'est pas un objet : l'Artiste dessine le Bandit suspect, qui propose son pari (ecranDefi, pnj.js). Il ne se bat pas et ne suit pas le héros.
  META.dits.ar_n compte les rencontres. Images : PORTRAITS artiste et artiste_pied. Voir docs/ARTISTE.md. */
 
 /* ----- Nom : provisoire, tout le jeu le lit ici ----- */
 const AR_NOM='L’Artiste',AR_TITRE='des Enfers',AR_C='#dc8a68',AR_PAPIER='#f6e6c8';
 
 /* ----- Réglages, en secondes. d : premier dessin de la salle, compté en combat ; t : recharge ; k : dégâts d'un coup, en part de pui()
- pote : R portée où il attire, att ennemis attirés à la fois. arme : rg rangs au-dessus de la tienne. bandit : des secondes sans attaquer pour sa victime, pa secondes sans nouvel assaut des autres
+ pote : R portée où il attire, att ennemis attirés à la fois. arme : rg rangs au-dessus de la tienne.
  AR_MAX : dessins par salle, [ordinaire, longue (tenir, chef, boss)] ----- */
 const AR_TRACE=.45,AR_EFFACE=.55,AR_ARRIVE=1.35;
-const AR_R={pote:{d:3,t:30,T:5,k:2.4,R:300,att:4},arme:{d:3,t:30,sol:8,T:10,rg:2},bandit:{d:3,t:28,k:8,des:2.5,pa:2.5,or:[2,4],part:.25}},AR_MAX=[2,3];
+const AR_R={pote:{d:3,t:30,T:5,k:2.4,R:300,att:4},arme:{d:3,t:30,sol:8,T:10,rg:2}},AR_MAX=[2,3];
 const ar_max=()=>AR_MAX[+(G.type==='boss'||!!G.objectif&&/^(tenir|chef)$/.test(G.objectif.id))];
 
 /* ----- Ce qu'il dit : provisoire. A : lui, T : le joueur ----- */
@@ -13738,11 +13779,11 @@ const AR_DITS={
   [AR_A('Je voulais te faire un cheval.'),AR_T('Et alors ?'),AR_A('J’ai compté les pattes après. Il y en a cinq. Il court très vite, remarque. Prends plutôt un de ceux-là.')],
   [AR_A('Attention où tu marches, l’encre est fraîche.'),AR_T('C’est mon ombre.'),AR_A('Justement. Elle penchait, je viens de la redresser.')],
  ],
- choix:'Un seul croquis. Les autres sèchent encore.',
+ choix:'Un seul croquis. Le reste sèche encore.',
 };
 const ar_scene=()=>{const n=META.dits.ar_n||0;return n?AR_DITS.suite[(n-1)%AR_DITS.suite.length]:AR_DITS.premiere};
 
-/* ----- Les trois croquis ----- */
+/* ----- Les deux croquis ----- */
 const ar_s=v=>`<b>${v}</b> s`;
 const AR_CROQUIS=[
  {id:'ar_pote',piece:'Croquis d’après nature',n:'Pote de papier',g:'M4 2h12l4 4v16H4ZM8 8l2 4h4l2-4 1 6-2 4H9l-2-4Z',
@@ -13751,18 +13792,27 @@ const AR_CROQUIS=[
  {id:'ar_arme',piece:'Nature morte',n:'Arme au hasard',g:'M3 21l9-9 2 2-9 9ZM13 11l7-8 1 4-6 6ZM9 9l6 6',
   d:`Une arme tirée au sort se dessine près de toi, <b>deux</b> rangs au-dessus de la tienne. Marche dessus : elle est à toi ${ar_s(AR_R.arme.T)}. La tienne revient ensuite. Une autre après ${ar_s(AR_R.arme.t)}.`,
   fx:{salle(c,_,o){o.k=AR_R.arme.d;o.nb=0},image(c,_,o){if(ar_pret(o,AR_R.arme,c.dt))ar_dessineArme(o)}}},
- {id:'ar_bandit',piece:'Portrait-robot',n:'Le Bandit suspect',g:'M12 2c5 1 7 5 7 9l3 11H2l3-11c0-4 2-8 7-9ZM7 12h10v4H7Z',
-  d:`Il surgit, tire <b>deux</b> fois, dépouille un ennemi et le bouscule vers toi. Les autres en oublient d’attaquer <b>${String(AR_R.bandit.pa).replace('.',',')}</b> s. Il laisse <b>${AR_R.bandit.or[0]} à ${AR_R.bandit.or[1]}</b> pièces, en général. Il repasse après ${ar_s(AR_R.bandit.t)}.`,
-  fx:{salle(c,_,o){o.k=AR_R.bandit.d;o.nb=0},image(c,_,o){if(ar_pret(o,AR_R.bandit,c.dt))ar_dessineBandit(o)}}},
 ];
 for(const b of AR_CROQUIS){const x={r:2,seul:'artiste',c:AR_C,...b};OBJETS.push(x);OBJET[x.id]=x}
+/* Le défi : joué sur place, une seule fois. Refusé, le Bandit s'efface et l'Artiste repropose ses croquis. Absent tant qu'un pari court déjà */
+const AR_DEFI={id:'ar_bandit',piece:'Portrait-robot',n:'Le Bandit suspect',g:'M12 2c5 1 7 5 7 9l3 11H2l3-11c0-4 2-8 7-9ZM7 12h10v4H7Z',
+ d:'Le pinceau dessine le Bandit, qui te propose un <b>défi</b> : il te dépouille, puis revient chargé de cadeaux si tu bats un boss malgré ça. Tu peux refuser.'};
+function ar_defi(n){
+ n.fini=true;n.don=G.t;P.vus.add('bandit');const s=n.x>SALLE.centre.x?-1:1,q=ar_place(n,s>0?.25:Math.PI-.25,120,20),e={ar:'bandit',k:'bandit',x:q.x,y:q.y,r:20,t:-.55,f:0,a:Math.PI/2,armed:false,de:n};
+ AR_L.push(e);return e;
+}
+function ar_defiVit(e){
+ if(!e.dit){e.dit=true;G.banner={s:PNJ.bandit.n+' est là',t:1.8};text(e.x,e.y-96,'Psst…',PNJ.bandit.c,19);sonj('apparition',{x:e.x})}
+ const d=dist(P,e);if(d>118||e.t>AR_TRACE+1.1)e.armed=e.armed||d>118||!e.vu;if(!(P.hp>0)||d>=100||!e.armed)return;e.armed=false;e.vu=true;
+ ecranDefi(e,()=>{G.pnj=e.de;const i=AR_L.indexOf(e);if(i>=0)AR_L.splice(i,1)},()=>{ar_finit(e);const n=e.de;if(G.pnj===n){n.fini=false;n.don=undefined;n.armed=false}});
+}
 /* L'horloge d'un croquis : elle n'avance qu'en combat, et la pastille la lit. Vrai quand il faut dessiner. o.nb compte les dessins de la salle : au dernier, elle s'arrête */
 function ar_pret(o,R,dt){
  P.arO=o;o.m=R.t;if(o.k===undefined)o.k=R.d;if(!enCombat()||!(P.hp>0))return false;o.k-=dt||0;if((o.nb||0)>=ar_max()){o.k=Math.max(o.k,R.t-.42);return false}if(o.k>0)return false;o.k=R.t;o.nb=(o.nb||0)+1;return true;
 }
 
 /* ===== Les dessins vivants =====
- AR_L : {ar:'pote'|'arme'|'bandit', x, y, t âge, f effacement (il coule dès que f>0)}. Tout avance sur l'événement « image » : la pause les fige. */
+ AR_L : {ar:'pote'|'arme'|'bandit', x, y, t âge (négatif : pas encore commencé), f effacement (il coule dès que f>0)}. Tout avance sur l'événement « image » : la pause les fige. */
 const AR_L=[];
 const ar_finit=e=>{if(!(e.f>0)){e.f=1e-4;e.wind=0;e.cib=null;sonj('lache',{x:e.x})}};
 const ar_vide=()=>{AR_L.length=0};
@@ -13770,7 +13820,7 @@ function ar_vit(dt){
  for(let i=AR_L.length;i--;){const e=AR_L[i];
   if(e.f>0){e.f+=dt/AR_EFFACE;if(e.f>=1)AR_L.splice(i,1);continue}
   e.t+=dt;if(e.t<AR_TRACE)continue;if(!e.la0){e.la0=true;burst(e.x,e.y-20,AR_C,12,170)}
-  if(e.ar==='pote')ar_potVit(e,dt);else if(e.ar==='arme')ar_armeVit(e);else ar_banditVit(e,dt)}
+  if(e.ar==='pote')ar_potVit(e,dt);else if(e.ar==='arme')ar_armeVit(e);else ar_defiVit(e)}
  const a=P&&P.arW;if(a){a.t-=dt;if(a.t<=0&&(!(P.atkT>0)||a.t<-.35)){const w=P.weapon.w;ar_rend();text(P.x,P.y-58,P.weapon.w.n,RAR[P.weapon.r].c,16);burst(P.x,P.y-18,AR_C,16,170);anneau(P.x,P.y,46,AR_C);sonj('lache',{x:P.x});G.arF={w,t:G.t}}}
 }
 sur('image',c=>ar_vit(c.dt||0),'artiste');
@@ -13853,47 +13903,6 @@ ecranForge=(f=>(...a)=>{ar_rend();return f(...a)})(ecranForge);
 ecranVol=(f=>(...a)=>{ar_rend();return f(...a)})(ecranVol);
 finPartie=(f=>(...a)=>{ar_rend();return f(...a)})(finPartie);
 
-/* ----- Le Bandit suspect ----- t compté après le tracé : deux tirs, le bond vers sa cible, le vol, la fuite.
- Il choisit celui qui te menace, tire une balle sur lui et une sur le suivant, puis le bouscule vers toi. Avant, ses balles repoussaient et sa victime restait sonnée loin du héros,
- qui perdait à la rattraper le temps que les tirs lui gagnaient */
-const AR_B={tirs:[.1,.28],bond:.48,vol:.66,fin:1.45};
-function ar_cible(){
- let b=null,m=-1e9;for(const e of foes('p')){if(e.sous>0||e.ghostT>0||!aEcran(e,-20))continue;const v=(e.boss?0:(e.arm>0?1.6:0)+(e.wind>0||e.dash?2:e.jeton?1.4:0)+(e.arP?-1.5:0))-dist(P,e)/170;if(v>m){m=v;b=e}}
- return b||nearest(P,foes('p'));
-}
-/* Sa seconde balle : l'ennemi le plus proche de q qu'elle atteint sans passer par c. Il arrive donc du côté où il y en a un, sinon c prend les deux */
-function ar_second(q,c){
- return nearest(q,foes('p').filter(f=>{if(f===c||f.sous>0)return false;const d=dist(q,f);if(d>=460||!navVue(q.x,q.y,f.x,f.y))return false;
-  const x=(f.x-q.x)/(d||1),y=(f.y-q.y)/(d||1),l=(c.x-q.x)*x+(c.y-q.y)*y;return l<0||l>d||Math.abs((c.x-q.x)*y-(c.y-q.y)*x)>c.r+12}));
-}
-function ar_dessineBandit(o){
- const c=ar_cible();if(!c)return null;const s=Math.random()<.5?-.9:.9,cote=s=>ar_place(c,angTo(c,P)+s,c.r+110,18);let q=cote(s);
- if(!ar_second(q,c)){const r=cote(-s);if(ar_second(r,c))q=r}
- const e={ar:'bandit',k:'bandit',x:q.x,y:q.y,r:18,t:0,f:0,c,a:angTo(q,c),n:0,vole:null};AR_L.push(e);passif(o.id);sonj('carte',{x:q.x});return e;
-}
-function ar_banditVit(e,dt){
- const s=e.t-AR_TRACE,B=AR_B;let c=e.c;if(!e.vole&&!(c&&c.hp>0&&G.enemies.includes(c)))c=e.c=nearest(e,foes('p').filter(f=>dist(e,f)<460));if(c&&c.hp>0&&!e.vole)e.a=angTo(e,c);
- while(e.n<B.tirs.length&&s>=B.tirs[e.n]){e.n++;const g=e.n>1&&ar_second(e,c)||c;if(g&&g.hp>0)e.a=angTo(e,g);if(g)tirD('ar_bandit',e.x+Math.cos(e.a)*22,e.y-10+Math.sin(e.a)*14,e.a,{v0:760,r:7,life:.8,dmg:AR_R.bandit.k*pui(),c:'#ffd27a',knock:0});e.eT=G.t;sonj('tir_poudre',{x:e.x})}
- if(!e.vole&&s>=B.bond&&c&&c.hp>0){const d=dist(e,c)-e.r-c.r-4,v=Math.min(900,Math.max(0,d)/Math.max(dt,B.vol-s,.03));e.x+=Math.cos(e.a)*Math.min(d,v*dt);e.y+=Math.sin(e.a)*Math.min(d,v*dt);contient(e,e.r)}
- if(!e.vole&&s>=B.vol)ar_vole(e,c);
- if(e.bous>0){e.bous-=dt;const m=dist(c,P)-c.r-P.r-34;if(c.hp>0&&m>0&&P.hp>0){const a=angTo(c,P),p=Math.min(m,760*dt);c.x+=Math.cos(a)*p;c.y+=Math.sin(a)*p;c.kx=c.ky=0;contient(c,c.r)}}
- if(e.vole&&s>B.vol+.26){const x=e.x,y=e.y;e.x+=Math.cos(e.fu)*330*dt;e.y+=Math.sin(e.fu)*330*dt;contient(e,e.r);e.a=Math.hypot(e.x-x,e.y-y)>.5?Math.atan2(e.y-y,e.x-x):e.a}
- if(s>=B.fin){if(e.part&&P.gold>0){P.gold--;text(e.x,e.y-74,'1 pièce pour lui','#ffe3b0',15)}ar_finit(e)}
-}
-/* Il fait les poches de sa cible, qui reste sonnée un instant puis n'attaque plus pendant R.des secondes (moitié moins pour une élite ou un chef). Un boss ne perd que des pièces.
- Les autres bêtes le regardent faire : celles qui n'ont pas commencé à frapper perdent leur jeton, et aucun n'est donné pendant R.pa. Sans cela le vol ne servait à rien, une autre bête prenait aussitôt la place de sa victime.
- etourdit(…, true) : ce vol n'use ni la coupure ni la résistance de l'ennemi, elles restent au joueur */
-const AR_BUTIN={archer:'Flèches empruntées',mage:'Masque emprunté',brute:'Massue empruntée',gorgone:'Regard emprunté',oeil:'Regard emprunté',minotaure:'Cornes empruntées',hoplite:'Bouclier emprunté'};
-function ar_vole(e,c){
- const[a,b]=AR_R.bandit.or;let dit='Poches vidées';e.vole='or';
- if(c&&c.hp>0&&!c.boss){
-  const fier=c.elite||c.chef,arme=c.wind>0;e.vole=c.arm>0?'armure':c.type==='hoplite'?'garde':arme?'coup':'arme';dit=e.vole==='armure'?'Armure empruntée':e.vole==='coup'?'Coup emprunté':AR_BUTIN[c.type]||'Griffes empruntées';
-  if(c.arm>0){c.arm-=fier?c.arm*.5:c.arm;if(c.arm<1)c.arm=0}etourdit(c,fier?.5:1.2,true);c.jeton=null;c.cd=Math.max(c.cd,AR_R.bandit.des*(fier?.5:1));c.kx=c.ky=0;if(!fier&&dist(c,P)<460&&navVue(c.x,c.y,P.x,P.y))e.bous=.42;sonj(e.vole==='garde'?'garde':'armure',{x:c.x});
-  JET.t=Math.max(JET.t,AR_R.bandit.pa);for(const f of foes('p'))if(f!==c&&!f.boss&&!(f.sous>0)&&!f.arP&&!occupe(f)&&dist(e,f)<520){f.jeton=null;f.arQ=G.t+1.2}
-  burst(c.x,c.y-c.r,'#ffd23e',14,210)}
- const X=c||e;text(X.x,X.y-X.r-46,dit,'#ffe3b0',18);gain(a+Math.floor(Math.random()*(b-a+1)),P.x,P.y-58);sonj('or',{x:e.x});e.part=Math.random()<AR_R.bandit.part;e.fu=angTo(P,e)+(Math.random()<.5?-1:1)*.5;
-}
-
 /* ===== La rencontre ===== */
 function ar_vient(){
  const i=Math.max(0,G.butins.length+G.chests.length-1),b=G.butins[0]||G.chests[i]||P,s=b.x>SALLE.centre.x?-1:1,q=placeVue('visiteur',null,{x:b.x+s*190,y:b.y-20},P);
@@ -13907,10 +13916,10 @@ function ar_parle(n){
  if(typeof dialogue==='function')dialogue({qui:'artiste',nom:AR_NOM,titre:AR_TITRE,c:AR_C,lignes:l},()=>ar_offre(n));else ar_offre(n);
 }
 function ar_offre(n){
- const it=OBJETS.filter(o=>o.seul==='artiste'),buste=typeof ui_portrait==='function'?ui_portrait('artiste'):'';
- showUI(`<div class="pnj">${buste}<div><h2>${AR_NOM}</h2><p class="dit">${AR_DITS.choix}</p><p>Choisis un croquis. Il te suit jusqu’à la fin de la partie.</p></div></div>
- <div class="cards cp" style="grid-template-columns:minmax(0,1fr);max-width:72rem;justify-self:start;margin-left:3.6rem">${it.map((o,i)=>`<button class="card loot objet" data-i="${i}" data-o="${o.id}" style="--c:${AR_C}">${typeof icoObjet==='function'?icoObjet(o.id):''}<small>${o.piece}</small><b>${o.n}</b><span>${o.d}</span></button>`).join('')}</div><button class="btn alt" data-i="r">Plus tard</button>`,i=>{
-  if(i==='r'){closeUI();return}const o=it[+i];if(!o||!prendObjet(o.id))return;sonj('choix');closeUI();burst(P.x,P.y-16,AR_C,34,260);anneau(P.x,P.y,90,AR_C);text(P.x,P.y-56,o.n,AR_C,21);n.fini=true;n.don=G.t},{genre:'pnj'});
+ const it=OBJETS.filter(o=>o.seul==='artiste').concat(P.pari?[]:AR_DEFI),buste=typeof ui_portrait==='function'?ui_portrait('artiste'):'';
+ showUI(`<div class="pnj">${buste}<div><h2>${AR_NOM}</h2><p class="dit">${AR_DITS.choix}</p><p>Choisis un croquis. ${P.pari?'Il te suit':'Le Pote et l’Arme te suivent'} jusqu’à la fin de la partie.</p></div></div>
+ <div class="cards cp" style="grid-template-columns:minmax(0,1fr);max-width:72rem;justify-self:start;margin-left:3.6rem">${it.map((o,i)=>`<button class="card loot objet" data-i="${i}" data-o="${o.id}" style="--c:${AR_C}">${typeof icoObjet!=='function'?'':o===AR_DEFI?`<i class="ico">${icoNom('obj:'+o.id)||svgD(o.g,AR_C)}</i>`:icoObjet(o.id)}<small>${o.piece}</small><b>${o.n}</b><span>${o.d}</span></button>`).join('')}</div><button class="btn alt" data-i="r">Plus tard</button>`,i=>{
+  if(i==='r'){closeUI();return}const o=it[+i];if(!o)return;if(o===AR_DEFI){sonj('choix');closeUI();ar_defi(n);return}if(!prendObjet(o.id))return;sonj('choix');closeUI();burst(P.x,P.y-16,AR_C,34,260);anneau(P.x,P.y,90,AR_C);text(P.x,P.y-56,o.n,AR_C,21);n.fini=true;n.don=G.t},{genre:'pnj'});
  const p=typeof ui==='object'&&ui&&ui.querySelector&&ui.querySelector('.panel');if(p&&p.style&&p.style.setProperty)p.style.setProperty('--h',AR_C);
 }
 Object.assign(PNJ,{artiste:{n:AR_NOM,titre:AR_TITRE,c:AR_C,u:72,h:142,dit:AR_DITS.choix,parle:ar_parle,peint:(n,t)=>ar_peint(n,t)}});
@@ -13959,23 +13968,22 @@ function ar_prepare(k){
  AR_K=k;const v=ar_3d&&G.pnj&&G.pnj.k==='artiste'&&G.pnj;
  if(v){const u=PNJ.artiste.u,q=v._c=monstre3(v,'artiste',Math.PI/2+clamp(angN(angTo(v,P)-Math.PI/2),-.5,.5),u,DT,u*k);if(q){lumiere(q,v.x,v.y,v);if(v.ne!==undefined&&G.t-v.ne<AR_ARRIVE)q.om=0}}
  for(const e of AR_L){if(e.im||e.ar==='arme')continue;
-  const q=e._c=e.ar==='pote'?prepEnnemi(e,k):monstre3(e,'bandit',e.a,PNJ.bandit.u,DT,PNJ.bandit.u*k);if(!q)continue;lumiere(q,e.x,e.y,e);q.fl=e.ar==='pote'?[1,.92,.74,.6]:[1,.92,.78,.26];q.om=0;if(!(e.f>0||e.t<AR_TRACE))q.enc=[1,.95,.84]}
+  const b=e.ar==='bandit',q=e._c=b?monstre3(e,'bandit',Math.PI/2+clamp(angN(angTo(e,P)-Math.PI/2),-.6,.6),PNJ.bandit.u,DT,PNJ.bandit.u*k):prepEnnemi(e,k);if(!q)continue;lumiere(q,e.x,e.y,e);q.fl=b?[1,.92,.78,.26]:[1,.92,.74,.6];q.om=0;if(!(e.f>0||e.t<AR_TRACE))q.enc=[1,.95,.84]}
 }
-const ar_pied=e=>e.y+(e.ar==='pote'?e.r*.35:8);
+const ar_pied=e=>e.y+(e.ar==='pote'?e.r*.35:8); // 8 : l'arme et le Bandit
 /* L'arme posée : son image, droite, qui flotte et se balance */
 function ar_srcArme(e){
  const f=FR['a_'+e.w.id],i=f&&f.pl.cv&&img(f);if(!i)return null;const L=92,H=70,z=Math.min(L/i.width,H/i.height),k=AR_K;return{im:i,c:[0,0,i.width,i.height],w:i.width*z*k,h:i.height*z*k,ax:i.width*z*k/2,ay:i.height*z*k/2,k};
 }
 function ar_vue(e,t){
+ if(e.t<0)return;
  const y=ar_pied(e);
  if(e.ar==='arme'){const s=ar_srcArme(e),h=y-34-3*Math.sin(t*3),c=RAR[e.rg].c;ombre(e.x,e.y+6,26);if(e.f>0){ar_coule(e,s,e.x,h,e.f);return}halo(e.x,h,52,c,.38);if(e.t<AR_TRACE){ar_trace('w',s,e.x,h,e.t/AR_TRACE);return}
   if(s){const reste=AR_TRACE+AR_R.arme.sol-e.t;ctx.save();if(reste<1.6&&Math.sin(t*22)<0)ctx.globalAlpha*=.45;ctx.translate(e.x,h);ctx.rotate(Math.sin(t*1.9)*.07);const z=1/s.k;for(const[r,a]of[[3.4,c]])for(let i=0;i<8;i++)ctx.drawImage(ar_ombreArme(e,s,a),(-s.ax)*z+Math.cos(i*TAU/8)*r,(-s.ay)*z+Math.sin(i*TAU/8)*r,s.w*z,s.h*z);ctx.drawImage(s.im,...s.c,-s.ax*z,-s.ay*z,s.w*z,s.h*z);ctx.restore()}return}
- const s=ar_src3(e._c),x=e.x+(e.sec>0?Math.sin(t*75)*3:0);if(e.f>0){ar_coule(e,s,e.x,y,e.f);return}ombre(e.x,e.y+(e.ar==='pote'?4:6),e.r*1.5);
+ const s=ar_src3(e._c),x=e.x+(e.sec>0?Math.sin(t*75)*3:0);if(e.f>0){ar_coule(e,s,e.x,y,e.f);return}ombre(e.x,e.y+4,e.r*1.5);
  if(e.t<AR_TRACE)ar_trace(e.ar[0],s,e.x,y,e.t/AR_TRACE);else{ar_decoupe(e,s,x,y,cp_mol(e.t,AR_TRACE,AR_TRACE+.18));pose3(e._c,x,y,AR_K)}
- // L'éclair de ses pistolets
- if(e.ar==='bandit'&&G.t-(e.eT||-9)<.09){const b=[e.x+Math.cos(e.a)*30,y-44+Math.sin(e.a)*18];halo(b[0],b[1],44,'#ffd27a',.8);eclat(b[0]+Math.cos(e.a)*12,b[1]+Math.sin(e.a)*12,e.a,30,8,'#ffd27a',.9);eclat(b[0]+Math.cos(e.a)*8,b[1]+Math.sin(e.a)*8,e.a,20,4.5,'#fffbe0')}
 }
-/* Papier découpé : un large bord crème cerné d'encre (sans ombre portée dans la case, q.om=0, sinon elle serait découpée aussi), pour qu'on trouve le pote et le Bandit d'un coup d'œil au milieu de six bêtes. Aucune annonce d'attaque n'a cette couleur */
+/* Papier découpé : un large bord crème cerné d'encre (sans ombre portée dans la case, q.om=0, sinon elle serait découpée aussi), pour qu'on trouve le pote d'un coup d'œil au milieu de six bêtes. Aucune annonce d'attaque n'a cette couleur */
 function ar_decoupe(e,s,x,y,v){
  if(!s||!(v>0))return;const z=1/s.k,L=Math.ceil(s.w),H=Math.ceil(s.h),q=ar_toile('d'+e.ar[0],L,H),X=x-s.ax*z,Y=y-s.ay*z;q.drawImage(s.im,...s.c,0,0,s.w,s.h);q.globalCompositeOperation='source-in';
  for(const[c,r,n]of[[INK,8.6,14],[AR_PAPIER,6.4,12]]){q.fillStyle=c;q.fillRect(0,0,L,H);for(let i=0;i<n;i++)ctx.drawImage(q.canvas,X+Math.cos(i*TAU/n)*r*v,Y+Math.sin(i*TAU/n)*r*v,L*z,H*z)}
@@ -13994,11 +14002,9 @@ function ar_sol(t){
  }
  const a=P&&P.arW;if(a&&P.hp>0)ar_anneau(P.x,P.y+P.r*.35,31,a.t/a.T,AR_C);
 }
-/* L'arme au sol et le Bandit passent devant la mêlée : on doit voir l'une pour aller la prendre, et l'autre ne reste qu'un instant. Le pote, un peu */
-const AR_DEVANT={arme:70,bandit:70,pote:22};
-/* Un « ? » sur chaque bête distraite par le vol : dessiné ici, car le jeu n'affiche qu'un mot à la fois sur les ennemis */
-const ar_quoi=()=>G.enemies.filter(f=>f.arQ>G.t&&f.hp>0&&!(f.wind>0)).map(f=>({y:f.y+4000,d(){const v=f.arQ-G.t;ctx.save();ctx.globalAlpha*=Math.min(1,v*4);ctx.translate(f.x,f.y-uDe(f)*ET[f.type].h*.9-6);ctx.rotate(Math.sin(v*9)*.12);const k=cp_mol(1.2-v,0,.16);ctx.scale(k,k);ctx.font='900 30px '+TITRE;ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=8;ctx.strokeStyle=INK;ctx.strokeText('?',0,0);ctx.fillStyle=AR_PAPIER;ctx.fillText('?',0,0);ctx.restore()}}));
-function ar_debout(t){return AR_L.map(e=>({y:e.y+AR_DEVANT[e.ar],d(){ctx.save();ar_vue(e,t);ctx.restore()}})).concat(ar_coeurs(t),AR_L.length?ar_quoi():[])}
+/* L'arme au sol passe devant la mêlée : on doit la voir pour aller la prendre. Le pote, un peu */
+const AR_DEVANT={arme:70,pote:22,bandit:0};
+function ar_debout(t){return AR_L.map(e=>({y:e.y+AR_DEVANT[e.ar],d(){ctx.save();ar_vue(e,t);ctx.restore()}})).concat(ar_coeurs(t))}
 cp_sol=(f=>t=>{f(t);ar_sol(t)})(cp_sol);cp_debout=(f=>t=>f(t).concat(ar_debout(t)))(cp_debout);
 /* Sa peau se charge dès l'étage où il viendra */
 if(typeof modelesEtage==='function')modelesEtage=(f=>e=>{const l=f(e);if(ar_3d&&(e===1&&P&&!P.arVu||G.pnj&&G.pnj.k==='artiste'))l.push('artiste');return l})(modelesEtage);
@@ -15817,10 +15823,34 @@ function step(dt){
  else if(G.mode==='antre'&&typeof majAntre==='function')majAntre(dt);
  if(G.mode!=='ui'){const d=G.mode==='slow'?dt*.4:dt;if(G.mode!=='title')vi_pas(d);fx(d)}
 }
+/* ===== La carte graphique décroche =====
+ Mémoire pleine, pilote relancé, sortie de veille : le navigateur perd les toiles et les montre toutes blanches, le plus souvent à la mort du héros, quand la caméra s'approche.
+ Tant qu'elles manquent, la toile est cachée, un mot le dit et le jeu attend : on ne meurt pas à l'aveugle. Au retour, on refait tout ce qui était gardé en image, puis on charge moins la carte.
+ Essai : outils/essais/panne.mjs (il fait vraiment planter la carte de son propre Chrome). */
+const PN={on:false,t:0,n:0,el:null};
+function pn_suit(){
+ const g=RN.gl;if(!g)return false;
+ if(g.isContextLost()||M3.g&&M3.g.isContextLost()||PN.on&&!M3.pret&&!M3.echec){
+  if(!PN.on){PN.on=true;PN.t=performance.now();PN.n++;cv.style.visibility='hidden';if(!PN.el){PN.el=document.createElement('div');PN.el.id='panne';document.body.append(PN.el)}PN.el.textContent='L’image revient…';PN.el.hidden=false}
+  if(performance.now()-PN.t>6000)PN.el.textContent='La carte graphique ne répond plus. Recharge la page (F5) : ta sauvegarde est gardée.';
+  return true}
+ if(PN.on){PN.on=false;pn_refait();cv.style.visibility='';PN.el.hidden=true}
+ return false;
+}
+/* Les toiles 2D reviennent vides elles aussi : tout ce qui se redessine est oublié, et se refera à la demande */
+function pn_refait(){
+ for(const m of[memo,UP.ic,UP.te,UP.nf,fd_cuits])m.clear();for(const o of[ic_toiles,ui_mods,HE_V,cp_pieces,rt_tetes,ar_tl,fx_TR])for(const k in o)delete o[k];
+ for(const k in FR)FR[k].s=null;for(const k in ICO){delete ICO[k];ATT.add(k.split('@')[0])}
+ fx_tracesPretes();HU.cv=null;MASQ.c=null;vi_H.g=vi_P.g=null;for(const e of AR_L)e.im=e.om=null;
+ M3.leger=true;RN.qualite=1;if(PN.n>1&&QUAL>.75){QUAL=.75;resize()}
+ for(const c of document.querySelectorAll('canvas.up')){delete c.dataset.fait;up_met(c)}peindre();
+}
+for(const e of['webglcontextlost','webglcontextrestored'])cv.addEventListener(e,pn_suit);
 let last=0;
 function frame(t){
  try{image(t)}finally{requestAnimationFrame(frame)}} // une erreur coûte une image, jamais la partie
 function image(t){
+ if(pn_suit()){last=t;return}
  const br=(t-last)/1000||0,dt=Math.min(.033,br);regule(br);planche3();last=t;step(dt);if(G.mode!=='title')majCam(dt);
  const a=performance.now();render();const b=performance.now();composer(dt);const c=performance.now();RN.ms.render+=(b-a-RN.ms.render)*.05;RN.ms.composer+=(c-b-RN.ms.composer)*.05;
  if(FXC)animeCartes(dt)}
