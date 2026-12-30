@@ -1,5 +1,26 @@
 # Nouveautés de Greffe
 
+## Version 0.11.0 : Le défi du Bandit
+
+30 décembre 2026
+
+Botor pose maintenant tous tes ADN, et L’Artiste peut dessiner le Bandit suspect pour qu’il te lance un défi.
+
+**L’ADN**
+- Un ennemi qui porte un ADN luit de sa couleur : tu sais lequel viser.
+- Un ADN ramassé est gagné pour toujours, qu’il soit bleu, rouge ou jaune. Un ADN déjà trouvé ne tombe plus.
+- C’est Botor, dans l’Antre, qui les pose : un bleu, un rouge et un jaune, au choix dans toute ta collection. Tu peux changer à chaque retour.
+- Ton héros tend la main pour prendre l’ADN.
+
+**Le Bandit suspect**
+- Quand L’Artiste le dessine, il ne se bat plus pour toi : il te propose un défi. Il te prend 99 % de ta vie, ton arme, la moitié de tes bonus et ton dernier objet.
+- Bats un boss malgré ça, et il revient avec un membre de boss, une arme légendaire et un étal où tout est gratuit.
+- Tu peux refuser : il ne prend rien, et tu choisis un autre croquis.
+
+**Corrigé**
+- L’écran ne devient plus tout blanc quand la carte graphique décroche, souvent à la mort du héros. Le jeu se met en pause, puis l’image revient.
+- Le texte « Pari du bandit », en bas de l’écran, n’est plus coupé.
+
 ## Version 0.10.0 : L’Artiste entre en scène
 
 30 décembre 2026
