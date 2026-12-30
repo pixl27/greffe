@@ -1,5 +1,27 @@
 # Nouveautés de Greffe
 
+## Version 0.8.0 : Huit chaînes à briser
+
+30 décembre 2026
+
+L’Antre se souvient de tes parties, chaque victoire libère un Titan, et les armes frappent plus fort à l’œil.
+
+**L’Antre change avec toi**
+- À ton retour, tu retrouves ta dernière partie : toi juste avant ta mort, avec tes greffes et ton arme, celui qui t’a tué, et la trace qu’il a laissée au sol.
+- Le dernier boss vaincu est là aussi, sans le membre que tu lui as pris. La tête de chaque boss battu finit sur une pique.
+- Les Titans discutent entre eux et te parlent. 157 nouvelles répliques, qui dépendent de ce que tu viens de vivre.
+
+**Huit chaînes à briser**
+- Chaque victoire libère un Titan, celui dont tu portais le plus de dons. Sa chaîne casse, il s’installe dans l’Antre et te rend une lettre de ton nom.
+- À la huitième victoire, l’histoire a une vraie fin. Tu peux continuer à jouer ensuite.
+- Tes victoires passées comptent : tes Titans se libèrent un par un, à chaque retour.
+
+**Les armes**
+- Vingt armes ont un nouveau geste et un nouvel impact : on voit le coup se préparer, toucher et peser.
+- Arbalète et pistolets reculent à chaque tir. L’ancre et le grappin s’arment loin dans le dos. L’éclat de l’égide n’est plus caché par le bouclier.
+- La trace de la lame de sang est devenue bordeaux : on ne la prend plus pour une attaque ennemie.
+- Les dégâts et le rythme des coups n’ont pas changé.
+
 ## Version 0.7.0 : Les Titans se souviennent
 
 30 décembre 2026
