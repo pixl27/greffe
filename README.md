@@ -7,7 +7,7 @@ Il te faut un **ordinateur**, **Chrome** ou **Edge**, et de quoi jouer : clavier
 
 ## ⬇ [Télécharger pour Windows (Greffe.exe)](https://github.com/pixl27/greffe/releases/latest/download/Greffe.exe)
 
-Le même jeu dans sa propre fenêtre, en plein écran, sans navigateur ni Internet. Un seul fichier de 50 Mo, pour Windows 10 et 11.
+Le même jeu dans sa propre fenêtre, en plein écran, sans navigateur ni Internet. Un seul fichier de 51 Mo, pour Windows 10 et 11.
 La première fois, Windows peut afficher « Windows a protégé votre ordinateur », parce que le jeu n'a pas de signature payante. Clique sur **Informations complémentaires**, puis **Exécuter quand même**.
 
 [![Le héros de dos, face à trois géants enchaînés au fond d’un gouffre](apercu.jpg)](https://pixl27.github.io/greffe/)
@@ -66,8 +66,8 @@ Dans les deux cas, dis ce que tu faisais, ce qui s'est passé, et si tu joues av
 - Le premier chargement peut prendre une à deux minutes si ta connexion est lente. Ensuite, le jeu reste gardé dans ton navigateur.
 - Ta progression est gardée dans ce navigateur, sur cet ordinateur. Elle disparaît si tu effaces les données du site.
 - La version Windows a sa propre progression, séparée de celle du navigateur. Elle reste quand tu remplaces `Greffe.exe` par une version plus récente.
-- Pour jouer sans Internet, télécharge le fichier `greffe-0.9.1.html` dans la [dernière publication](https://github.com/pixl27/greffe/releases/latest), puis ouvre-le dans Chrome ou Edge.
+- Pour jouer sans Internet, télécharge le fichier `greffe-0.10.0.html` dans la [dernière publication](https://github.com/pixl27/greffe/releases/latest), puis ouvre-le dans Chrome ou Edge.
 
-Version 0.9.1, 30 décembre 2026. [Voir les nouveautés](NOUVEAUTES.md).
+Version 0.10.0, 30 décembre 2026. [Voir les nouveautés](NOUVEAUTES.md).
 
 <sub>Polices Grenze et Alegreya Sans, sous licence SIL Open Font License 1.1.</sub>

@@ -1,5 +1,18 @@
 # Nouveautés de Greffe
 
+## Version 0.10.0 : L’Artiste entre en scène
+
+30 décembre 2026
+
+Un nouveau visiteur se dessine lui-même dans la salle : L’Artiste.
+
+**L’Artiste**
+- Il apparaît une fois par partie, à l’étage 2, après ton premier combat. Il te propose trois croquis, tu en gardes un pour toute la partie.
+- **Pote de papier :** il dessine une bête de l’étage. Pendant 5 secondes, elle se bat pour toi et les ennemis proches s’en prennent à elle.
+- **Arme au hasard :** une arme plus rare que la tienne se dessine près de toi. Marche dessus, elle est à toi 10 secondes, puis la tienne revient.
+- **Le Bandit suspect :** le Bandit surgit, tire deux fois, dépouille un ennemi et te laisse quelques pièces. Les autres en oublient d’attaquer un instant.
+- Son dessin revient tout seul pendant le combat, deux fois par salle au plus, trois dans les plus longues.
+
 ## Version 0.9.1 : L’ADN s’apprend
 
 30 décembre 2026
