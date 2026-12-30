@@ -1,5 +1,20 @@
 # Nouveautés de Greffe
 
+## Version 0.9.1 : L’ADN s’apprend
+
+30 décembre 2026
+
+L’ADN ne tombe plus dès la première partie : quelqu’un vient te l’apprendre.
+
+**L’ADN s’apprend**
+- Tes premières parties se jouent sans ADN. Après quatre descentes, Botor t’attend dans l’Antre : il t’explique comment ça marche, te pose une Glande et t’offre ta première dose, à choisir parmi trois.
+- Ta partie sauvegardée ne perd rien. Si tu as déjà des ADN bleus, tu les gardes, et Botor passe quand même te voir.
+- En combat, un conseil te rappelle la touche jusqu’à ce que tu l’aies prise en main.
+
+**Un rouge, un jaune, pas plus**
+- Tu ne portes plus qu’un seul ADN rouge et un seul ADN jaune à la fois. Quand tu en trouves un autre, tu choisis lequel garder une fois la salle vide. Celui que tu laisses devient 12 pièces.
+- Les ADN bleus ne changent pas : tu les collectionnes tous.
+
 ## Version 0.9.0 : L’ADN des monstres
 
 30 décembre 2026
