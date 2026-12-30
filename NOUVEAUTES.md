@@ -1,5 +1,26 @@
 # Nouveautés de Greffe
 
+## Version 0.9.0 : L’ADN des monstres
+
+30 décembre 2026
+
+Greffe a sa version Windows, six monstres de plus rôdent en bas, et les bêtes laissent parfois leur ADN.
+
+**Une vraie version Windows**
+- `Greffe.exe` : un seul fichier, sa propre fenêtre, plein écran dès l’ouverture. Ni navigateur, ni Internet.
+- F11 ou Alt + Entrée pour passer en fenêtre. Le choix est aussi dans les réglages, et le jeu s’en souvient.
+- « Quitter le jeu » est dans le menu du titre. En plein combat, la souris ne file plus sur ton second écran.
+- Sa progression est séparée de celle du navigateur.
+
+**Six nouveaux monstres**
+- Scarabée tombal, salamandre, scorpion des ronces, sporange, gargouille et passeur des âmes. Vingt espèces en tout, sans compter les boss.
+- Chaque espèce a maintenant une capacité spéciale. Un cercle de points aux pieds d’un monstre prévient qu’il l’a.
+
+**L’ADN des monstres**
+- Un monstre tué a trois chances sur dix de laisser son ADN. Vingt ADN à trouver.
+- Bleu : un pouvoir actif, touche X, ou stick gauche enfoncé à la manette. Tu le gardes d’une partie à l’autre, et tu choisis lequel brancher dans la pause.
+- Rouge : un bonus pendant l’Éveil. Jaune : un bonus permanent. Les deux durent le temps de la partie.
+
 ## Version 0.8.0 : Huit chaînes à briser
 
 30 décembre 2026

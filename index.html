@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://pixl27.github.io/greffe/">
 <meta property="og:title" content="Greffe : ils t’ont pris ton corps, prends le leur">
 <meta property="og:description" content="Un jeu d’action à jouer tout de suite dans ton navigateur, sur ordinateur. Rien à installer.">
-<meta property="og:image" content="https://pixl27.github.io/greffe/apercu.jpg?v=0.8.0">
+<meta property="og:image" content="https://pixl27.github.io/greffe/apercu.jpg?v=0.9.0">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -120,14 +120,16 @@ body[data-etat=telephone] .touches{display:none}
  <li>Esquiver (ruée) <b>Espace</b></li>
  <li>Parler, ouvrir, arracher un membre <b data-k="KeyG">G</b></li>
  <li>Pouvoirs greffés <b id="kMembres">Q E R F</b></li>
+ <li>Éveil, quand la jauge est pleine <b data-k="KeyC">C</b></li>
+ <li>Pouvoir d’ADN pris aux monstres <b data-k="KeyX">X</b></li>
  <li>Pause et réglages <b>Échap</b></li>
 </ul>
-<footer><span>Version 0.8.0, 30 décembre 2026</span><a href="https://github.com/pixl27/greffe/blob/main/NOUVEAUTES.md" target="_blank" rel="noopener">Nouveautés</a><a href="https://github.com/pixl27/greffe#donner-ton-avis" target="_blank" rel="noopener">Donner ton avis</a><span id="tNavigateur" hidden>Le jeu n’a jamais été essayé sur ce navigateur. En cas de souci, ouvre-le dans Chrome ou Edge.</span></footer>
+<footer><span>Version 0.9.0, 30 décembre 2026</span><a href="https://github.com/pixl27/greffe/releases/latest/download/Greffe.exe">Télécharger pour Windows (.exe)</a><a href="https://github.com/pixl27/greffe/blob/main/NOUVEAUTES.md" target="_blank" rel="noopener">Nouveautés</a><a href="https://github.com/pixl27/greffe#donner-ton-avis" target="_blank" rel="noopener">Donner ton avis</a><span id="tNavigateur" hidden>Le jeu n’a jamais été essayé sur ce navigateur. En cas de souci, ouvre-le dans Chrome ou Edge.</span></footer>
 </main>
 <script>
 (() => {
 'use strict';
-const FICHIER = 'jeu-0.8.0.html', TAILLE = 49564463, EMPREINTE = 'e22455f6c6a4208799a97e91fce65253d4cd265fb7e1d7ebe314fc7dcad5837b', RESERVE = 'greffe-jeu';
+const FICHIER = 'jeu-0.9.0.html', TAILLE = 50080934, EMPREINTE = 'd1da31c92e09a14a4bad2c784ef9c7529565b0e2566aab3eadac6a0a8fd3d12a', RESERVE = 'greffe-jeu';
 const $ = s => document.querySelector(s), svg = $('.logo'), attend = ms => new Promise(r => setTimeout(r, ms));
 const mo = n => (n / 1e6).toFixed(1).replace('.', ',') + ' Mo';
 let octets = null, recu = 0, poids = TAILLE, mesures = [], occupe = false;
@@ -197,7 +199,7 @@ async function charge() {
 
 /* Lettres affichées selon le clavier (ZQSD ou WASD) : le jeu lit la place des touches, pas la lettre. */
 const lettres = m => { const l = c => (m && m.get(c) || c.slice(3)).toUpperCase(); $('#kDir').textContent = m ? ['KeyW', 'KeyA', 'KeyS', 'KeyD'].map(l).join(' ') + ' ou flèches' : 'ZQSD, WASD ou flèches';
-  if (m) { $('#kMembres').textContent = ['KeyQ', 'KeyE', 'KeyR', 'KeyF'].map(l).join(' '); $('[data-k=KeyG]').textContent = l('KeyG'); } else $('#kMembres').textContent = 'A (ou Q) E R F'; };
+  if (m) { $('#kMembres').textContent = ['KeyQ', 'KeyE', 'KeyR', 'KeyF'].map(l).join(' '); for (const b of document.querySelectorAll('[data-k]')) b.textContent = l(b.dataset.k); } else $('#kMembres').textContent = 'A (ou Q) E R F'; };
 lettres(null); if (navigator.keyboard && navigator.keyboard.getLayoutMap) navigator.keyboard.getLayoutMap().then(m => m.size && lettres(m)).catch(() => {});
 if (!/Chrome\//.test(navigator.userAgent)) $('#tNavigateur').hidden = false;
 
