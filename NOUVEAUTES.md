@@ -1,5 +1,36 @@
 # Nouveautés de Greffe
 
+## Version 0.13.0 : Dans les cordes
+
+31 décembre 2026
+
+Deux nouveaux mini-boss t’attendent chez eux : un boxeur dans son ring, et quelqu’un qui te ressemble un peu trop.
+
+**Round 1, l’invaincu des fosses** (étages 1 à 3)
+- Il se bat dans un ring, devant une foule d’ombres. Quand son crochet te manque, il se découvre : c’est là qu’il faut frapper.
+- Envoie-le dans les cordes, elles te le renvoient. Bien reçu, il va au tapis et l’on compte jusqu’à trois.
+- À mi-vie, la cloche sonne. Round 2, les poings en feu.
+- Il donne un ADN rouge nouveau, le K.-O.
+
+**Miroir, celui qui te ressemble** (étages 3 à 5)
+- Il plonge dans l’une des cinq glaces de son palais. Une seule image est en couleur et te suit des yeux : brise la bonne, il en tombe sonné.
+- Son rayon rebondit sur les murs. Tout son trajet se montre au sol avant de partir.
+- Il sait envoyer ton double, avec ton arme et tes greffes. Tant qu’il est debout, tes touches sont inversées, dix secondes au plus.
+- Il donne un ADN bleu nouveau, le Reflet.
+
+**Des gestes plus fluides**
+- Près de mille enchaînements du héros, des bêtes et des boss sautaient ou glissaient. Il en reste une trentaine, petits.
+- Jean-Jacques tient enfin son marteau par le manche.
+
+**Réglé**
+- Un rival ne te fait plus attendre : sa couture s’ouvre en cinq secondes au plus.
+- Les flèches des zones de danger pointent vers l’endroit qui va être frappé.
+- Des ennemis entassés dans un coin ne s’enfoncent plus dans le mur.
+- Quand Centaurus te tue, on voit sa tête.
+
+**Sauvegardes**
+- Ta progression est gardée.
+
 ## Version 0.12.0 : Ils se souviennent de toi
 
 31 décembre 2026

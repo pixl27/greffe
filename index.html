@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://pixl27.github.io/greffe/">
 <meta property="og:title" content="Greffe : ils t’ont pris ton corps, prends le leur">
 <meta property="og:description" content="Un jeu d’action à jouer tout de suite dans ton navigateur, sur ordinateur. Rien à installer.">
-<meta property="og:image" content="https://pixl27.github.io/greffe/apercu.jpg?v=0.12.0">
+<meta property="og:image" content="https://pixl27.github.io/greffe/apercu.jpg?v=0.13.0">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -124,12 +124,12 @@ body[data-etat=telephone] .touches{display:none}
  <li>Pouvoir d’ADN pris aux monstres <b data-k="KeyX">X</b></li>
  <li>Pause et réglages <b>Échap</b></li>
 </ul>
-<footer><span>Version 0.12.0, 31 décembre 2026</span><a href="https://github.com/pixl27/greffe/releases/latest/download/Greffe.exe">Télécharger pour Windows (.exe)</a><a href="https://github.com/pixl27/greffe/blob/main/NOUVEAUTES.md" target="_blank" rel="noopener">Nouveautés</a><a href="https://github.com/pixl27/greffe#donner-ton-avis" target="_blank" rel="noopener">Donner ton avis</a><span id="tNavigateur" hidden>Le jeu n’a jamais été essayé sur ce navigateur. En cas de souci, ouvre-le dans Chrome ou Edge.</span></footer>
+<footer><span>Version 0.13.0, 31 décembre 2026</span><a href="https://github.com/pixl27/greffe/releases/latest/download/Greffe.exe">Télécharger pour Windows (.exe)</a><a href="https://github.com/pixl27/greffe/blob/main/NOUVEAUTES.md" target="_blank" rel="noopener">Nouveautés</a><a href="https://github.com/pixl27/greffe#donner-ton-avis" target="_blank" rel="noopener">Donner ton avis</a><span id="tNavigateur" hidden>Le jeu n’a jamais été essayé sur ce navigateur. En cas de souci, ouvre-le dans Chrome ou Edge.</span></footer>
 </main>
 <script>
 (() => {
 'use strict';
-const FICHIER = 'jeu-0.12.0.html', TAILLE = 51796189, EMPREINTE = 'e6d56530f4bfa7ebeded8b19f2f52e7d8bcc125ea37d56090a02588ed1e5099f', RESERVE = 'greffe-jeu';
+const FICHIER = 'jeu-0.13.0.html', TAILLE = 53807045, EMPREINTE = 'c2734e9ba97e5bbcb39d7e4e86d81c6765663f1bd6361e5ce7e09efd67e9edd4', RESERVE = 'greffe-jeu';
 const $ = s => document.querySelector(s), svg = $('.logo'), attend = ms => new Promise(r => setTimeout(r, ms));
 const mo = n => (n / 1e6).toFixed(1).replace('.', ',') + ' Mo';
 let octets = null, recu = 0, poids = TAILLE, mesures = [], occupe = false;
