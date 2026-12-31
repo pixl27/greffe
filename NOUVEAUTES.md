@@ -1,5 +1,41 @@
 # Nouveautés de Greffe
 
+## Version 0.14.0 : Le roi en carton
+
+31 décembre 2026
+
+**Jouer tout de suite, sans rien télécharger : https://pixl27.github.io/greffe/**
+
+Les cinq mini-boss sont au complet, et tout le jeu va plus vite.
+
+**Wukong, le roi en carton** (étages 2 à 4)
+- Il s’arrache une poignée de poils : ils sont quatre, un seul a la queue qui bouge. Touche celui-là, les autres partent en fumée.
+- Son bâton s’allonge jusqu’au mur, puis toute la ligne brûle.
+- Presque vaincu, il se change en toi : ton arme, tes greffes, tes gestes.
+- Il donne un ADN bleu nouveau, la Poignée de poils : trois copies de toi refont chacun de tes coups.
+
+**Spacemonaute, le passager du casque** (étages 4 et 5)
+- Quand il devient éthéré, tes armes passent au travers. Renvoie-lui un de ses tirs d’un coup d’arme : il reprend corps, sonné.
+- À mi-vie, la bête prend les commandes et son rayon balaie la salle.
+- Il donne un ADN bleu nouveau : à ton tour de ne plus rien sentir.
+
+**Plus rapide**
+- Salle vidée, tu cours. Les portes s’ouvrent dès le dernier ennemi tombé ; si tu oublies ta récompense, elle s’offre au seuil.
+- Les ennemis arrivent plus tôt, se rapprochent plus vite et tirent de plus près.
+- Les boss enchaînent deux ou trois attaques, puis se découvrent.
+
+**Plus dur, surtout à la fin**
+- Aux étages 4 et 5, un étourdissement ne coupe plus la première attaque d’un ennemi, et les tirs visent là où tu seras.
+- Dès l’étage 2, une charge ratée peut repartir. Courir tout droit ne suffit plus.
+- La vie des ennemis n’a pas changé.
+
+**Réglé**
+- Les tombes de Morkath pouvaient faire planter la partie.
+- Les zones de danger en ligne ont la longueur exacte du coup.
+
+**Sauvegardes**
+- Ta progression est gardée.
+
 ## Version 0.13.0 : Dans les cordes
 
 31 décembre 2026
