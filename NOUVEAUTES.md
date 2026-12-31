@@ -1,4 +1,17 @@
-# Nouveautés de Greffe
+# Nouveautés de Splice: The Fallen Gods
+
+## Version 0.15.0 : The Fallen Gods
+
+31 décembre 2026
+
+Le jeu change de nom : il s’appelle maintenant **Splice: The Fallen Gods**.
+
+- Nouveau logo sur l’écran-titre, et nouvelle icône pour la version Windows.
+- Le lien pour jouer reste le même.
+- Le programme Windows s’appelle maintenant `Splice.exe`. `Greffe.exe` est toujours proposé pour les anciens liens : c’est exactement le même programme.
+
+**Sauvegardes**
+- Ta progression est gardée, dans le navigateur comme sur Windows. Tu peux supprimer ton ancien `Greffe.exe`.
 
 ## Version 0.14.0 : Le roi en carton
 

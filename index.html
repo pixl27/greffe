@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Greffe</title>
-<meta name="description" content="Un jeu d’action à jouer tout de suite dans ton navigateur, sur ordinateur. Rien à installer.">
+<title>Splice: The Fallen Gods</title>
+<meta name="description" content="Ils t’ont pris ton corps, prends le leur. Un jeu d’action à jouer tout de suite dans ton navigateur, sur ordinateur.">
 <meta name="theme-color" content="#0b070b">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Greffe">
+<meta property="og:site_name" content="Splice: The Fallen Gods">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://pixl27.github.io/greffe/">
-<meta property="og:title" content="Greffe : ils t’ont pris ton corps, prends le leur">
-<meta property="og:description" content="Un jeu d’action à jouer tout de suite dans ton navigateur, sur ordinateur. Rien à installer.">
-<meta property="og:image" content="https://pixl27.github.io/greffe/apercu.jpg?v=0.14.0">
+<meta property="og:title" content="Splice: The Fallen Gods">
+<meta property="og:description" content="Ils t’ont pris ton corps, prends le leur. Un jeu d’action à jouer tout de suite dans ton navigateur, sur ordinateur.">
+<meta property="og:image" content="https://pixl27.github.io/greffe/apercu.jpg?v=0.15.0">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Le héros de Greffe, de dos, face à trois géants enchaînés au fond d’un gouffre">
+<meta property="og:image:alt" content="Le héros de Splice, de dos, face à trois géants enchaînés au fond d’un gouffre">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23efe5d6' d='M2 2h28v11L2 19z'/%3E%3Cpath fill='%23c9293e' d='M2 21l28-6v15H2z'/%3E%3Cpath stroke='%230a0609' stroke-width='5' stroke-linecap='round' d='M7 12l4 13M15 10l4 13M23 8l4 13'/%3E%3Cpath stroke='%23fff6e6' stroke-width='2.4' stroke-linecap='round' d='M7 12l4 13M15 10l4 13M23 8l4 13'/%3E%3C/svg%3E">
 <style>
@@ -28,7 +28,7 @@ html{font-size:max(8px,min(calc(100vw/128),calc(100vh/72)));background:#08040c;c
 body{margin:0;min-height:100vh;font:500 max(15px,1.9rem)/1.4 var(--corps);overflow-x:hidden}
 .fond{position:fixed;inset:0;z-index:-1;background:url(fond.webp) 100% 40%/cover}
 .fond::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,7,11,.88) 20%,rgba(11,7,11,.62) 44%,rgba(11,7,11,0) 62%),linear-gradient(0deg,rgba(11,7,11,.85),rgba(11,7,11,0) 24%)}
-main{min-height:100vh;display:flex;flex-direction:column;align-items:flex-start;padding:5.6vh 5.4rem 2.2rem}
+main{min-height:100vh;display:flex;flex-direction:column;align-items:flex-start;padding:4.6vh 5.4rem 2.2rem}
 .logo{display:block;width:47.6rem;max-width:100%;height:auto;overflow:visible;flex:none}
 .logo .haut,.logo .basL{transition:transform .5s cubic-bezier(.2,.9,.3,1)}
 .logo .haut{transform:translate(calc(var(--reste)*-9px),calc(var(--reste)*-7px))}
@@ -37,7 +37,7 @@ main{min-height:100vh;display:flex;flex-direction:column;align-items:flex-start;
 .logo .pt.fait{opacity:1;animation:pique .22s cubic-bezier(.2,.9,.3,1)}
 @keyframes pique{from{opacity:0;transform:translateY(-22px)}}
 .dit{margin:1.4vh 0 0 1rem;font-size:max(17px,2.1rem);color:#d8c8ba}
-section{width:66rem;max-width:100%;margin:9vh 0 0 1rem}
+section{width:66rem;max-width:100%;margin:6vh 0 0 1rem}
 section[hidden]{display:none}
 h1{margin:0;font:700 max(24px,3rem)/1.1 var(--titre);color:#fff4e6}
 section p{margin:.4rem 0 0;color:var(--os2);max-width:60rem;text-wrap:pretty}
@@ -82,10 +82,11 @@ body[data-etat=telephone] .touches{display:none}
 <body data-etat="charge">
 <div class="fond"></div>
 <main>
-<svg class="logo" viewBox="-14 0 690 210" role="img" aria-label="Greffe" style="--reste:1"><defs><clipPath id="lgH"><path d="M-40 -60H720V96L-40 153Z"/></clipPath><clipPath id="lgB"><path d="M-40 260H720V96L-40 153Z"/></clipPath><linearGradient id="lgO" x2="0" y2="1"><stop offset="0" stop-color="#fff6e6"/><stop offset="1" stop-color="#cdb79f"/></linearGradient><linearGradient id="lgC" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="190"><stop offset="0" stop-color="#ff6a58"/><stop offset="1" stop-color="#8c1830"/></linearGradient><pattern id="lgR" width="20" height="4.6" patternUnits="userSpaceOnUse"><path d="M0 2.300H20" stroke="#4a0c1c" stroke-width="1.500" opacity=".55"/></pattern></defs>
-<g class="haut"><g clip-path="url(#lgH)" transform="translate(-5 -2)" font-family="Grenze" font-weight="900" font-size="236" stroke-linejoin="round"><text x="0" y="182" textLength="652" lengthAdjust="spacingAndGlyphs" fill="none" stroke="#0a0609" stroke-width="16">GREFFE</text><text x="0" y="182" textLength="652" lengthAdjust="spacingAndGlyphs" fill="url(#lgO)">GREFFE</text></g></g>
-<g class="basL"><g clip-path="url(#lgB)" transform="translate(7 6)" font-family="Grenze" font-weight="900" font-size="236" stroke-linejoin="round"><text x="0" y="182" textLength="652" lengthAdjust="spacingAndGlyphs" fill="none" stroke="#0a0609" stroke-width="16">GREFFE</text><text x="0" y="182" textLength="652" lengthAdjust="spacingAndGlyphs" fill="url(#lgC)">GREFFE</text><text x="0" y="182" textLength="652" lengthAdjust="spacingAndGlyphs" fill="url(#lgR)">GREFFE</text></g></g>
-<g id="points"></g></svg>
+<svg class="logo" viewBox="-14 0 690 276" role="img" aria-label="Splice: The Fallen Gods" style="--reste:1"><defs><clipPath id="lgH"><path d="M-40 -60H720V96L-40 153Z"/></clipPath><clipPath id="lgB"><path d="M-40 260H720V96L-40 153Z"/></clipPath><linearGradient id="lgO" x2="0" y2="1"><stop offset="0" stop-color="#fff6e6"/><stop offset="1" stop-color="#cdb79f"/></linearGradient><linearGradient id="lgC" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="190"><stop offset="0" stop-color="#ff6a58"/><stop offset="1" stop-color="#8c1830"/></linearGradient><pattern id="lgR" width="20" height="4.6" patternUnits="userSpaceOnUse"><path d="M0 2.300H20" stroke="#4a0c1c" stroke-width="1.500" opacity=".55"/></pattern></defs>
+<g class="haut"><g clip-path="url(#lgH)" transform="translate(-5 -2)" font-family="Grenze" font-weight="900" font-size="236" stroke-linejoin="round"><text x="0" y="182" textLength="652" lengthAdjust="spacingAndGlyphs" letter-spacing="10" fill="none" stroke="#0a0609" stroke-width="16">SPLICE</text><text x="0" y="182" textLength="652" lengthAdjust="spacingAndGlyphs" letter-spacing="10" fill="url(#lgO)">SPLICE</text></g></g>
+<g class="basL"><g clip-path="url(#lgB)" transform="translate(7 6)" font-family="Grenze" font-weight="900" font-size="236" stroke-linejoin="round"><text x="0" y="182" textLength="652" lengthAdjust="spacingAndGlyphs" letter-spacing="10" fill="none" stroke="#0a0609" stroke-width="16">SPLICE</text><text x="0" y="182" textLength="652" lengthAdjust="spacingAndGlyphs" letter-spacing="10" fill="url(#lgC)">SPLICE</text><text x="0" y="182" textLength="652" lengthAdjust="spacingAndGlyphs" letter-spacing="10" fill="url(#lgR)">SPLICE</text></g></g>
+<g id="points"></g>
+<g class="sous" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M82 246H4M70 239l6 14M55 239l6 14M40 239l6 14M25 239l6 14M10 239l6 14M570 246H648M576 239l6 14M591 239l6 14M606 239l6 14M621 239l6 14M636 239l6 14" stroke="#0a0609" stroke-width="9"/><path d="M82 246H4M70 239l6 14M55 239l6 14M40 239l6 14M25 239l6 14M10 239l6 14M570 246H648M576 239l6 14M591 239l6 14M606 239l6 14M621 239l6 14M636 239l6 14" stroke="#d8344a" stroke-width="3.600"/><text x="327.750" y="263.400" text-anchor="middle" font-family="Grenze" font-weight="700" font-size="56" letter-spacing="3.500" stroke="#0a0609" stroke-width="11" fill="url(#lgO)" paint-order="stroke">THE FALLEN GODS</text></g></svg>
 <p class="dit">Ils t’ont pris ton corps. Prends le leur.</p>
 
 <section data-pour="charge">
@@ -124,12 +125,12 @@ body[data-etat=telephone] .touches{display:none}
  <li>Pouvoir d’ADN pris aux monstres <b data-k="KeyX">X</b></li>
  <li>Pause et réglages <b>Échap</b></li>
 </ul>
-<footer><span>Version 0.14.0, 31 décembre 2026</span><a href="https://github.com/pixl27/greffe/releases/latest/download/Greffe.exe">Télécharger pour Windows (.exe)</a><a href="https://github.com/pixl27/greffe/blob/main/NOUVEAUTES.md" target="_blank" rel="noopener">Nouveautés</a><a href="https://github.com/pixl27/greffe#donner-ton-avis" target="_blank" rel="noopener">Donner ton avis</a><span id="tNavigateur" hidden>Le jeu n’a jamais été essayé sur ce navigateur. En cas de souci, ouvre-le dans Chrome ou Edge.</span></footer>
+<footer><span>Version 0.15.0, 31 décembre 2026</span><a href="https://github.com/pixl27/greffe/releases/latest/download/Splice.exe">Télécharger pour Windows (.exe)</a><a href="https://github.com/pixl27/greffe/blob/main/NOUVEAUTES.md" target="_blank" rel="noopener">Nouveautés</a><a href="https://github.com/pixl27/greffe#donner-ton-avis" target="_blank" rel="noopener">Donner ton avis</a><span id="tNavigateur" hidden>Le jeu n’a jamais été essayé sur ce navigateur. En cas de souci, ouvre-le dans Chrome ou Edge.</span></footer>
 </main>
 <script>
 (() => {
 'use strict';
-const FICHIER = 'jeu-0.14.0.html', TAILLE = 55865329, EMPREINTE = '4d4a709399818c87113a73b2d621e51e3b9ff84ac7645060489a9fbd6ef9aa6b', RESERVE = 'greffe-jeu';
+const FICHIER = 'jeu-0.15.0.html', TAILLE = 55866251, EMPREINTE = 'de65fb595fc722cd0cf6a39d00609c3225dc0ac0f81171a5bb8b8541a1179e31', RESERVE = 'greffe-jeu';
 const $ = s => document.querySelector(s), svg = $('.logo'), attend = ms => new Promise(r => setTimeout(r, ms));
 const mo = n => (n / 1e6).toFixed(1).replace('.', ',') + ' Mo';
 let octets = null, recu = 0, poids = TAILLE, mesures = [], occupe = false;
@@ -206,7 +207,7 @@ if (!/Chrome\//.test(navigator.userAgent)) $('#tNavigateur').hidden = false;
 $('#bRetente').onclick = e => e.currentTarget.dataset.neuf ? location.reload() : charge();
 $('#bQuandMeme').onclick = charge;
 for (const b of document.querySelectorAll('.copie')) b.onclick = async () => { const u = location.href.split(/[?#]/)[0];
-  if (b.classList.contains('partage') && navigator.share) { try { await navigator.share({ title: 'Greffe', url: u }); } catch {} return; }
+  if (b.classList.contains('partage') && navigator.share) { try { await navigator.share({ title: 'Splice: The Fallen Gods', url: u }); } catch {} return; }
   try { await navigator.clipboard.writeText(u); b.textContent = 'Lien copié'; } catch { b.textContent = u; } };
 
 const v = document.createElement('canvas').getContext('webgl2'), tel = matchMedia('(pointer:coarse)').matches && !matchMedia('(any-pointer:fine)').matches;

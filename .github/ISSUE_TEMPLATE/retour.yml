@@ -39,6 +39,6 @@ body:
     attributes:
       label: Quelle version du jeu ?
       description: Elle est écrite en bas de la page de chargement.
-      value: "0.14.0"
+      value: "0.15.0"
     validations:
       required: false
