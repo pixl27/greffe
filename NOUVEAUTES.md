@@ -1,5 +1,21 @@
 # Nouveautés de Splice: The Fallen Gods
 
+## Version 0.16.0 : Un vrai dossier de jeu
+
+31 décembre 2026
+
+**Windows : un vrai dossier de jeu**
+- Le jeu Windows est maintenant un dossier complet : `Splice.exe`, et à côté ses textures, ses modèles 3D et ses polices. Télécharge `Splice-Windows.zip`, fais « Extraire tout », puis ouvre `Splice.exe`.
+- Ta progression Windows est gardée. Tu peux supprimer ton ancien `Greffe.exe` ou `Splice.exe`.
+
+**Décor noir et personnages invisibles**
+- Sur certains PC, la salle devenait noire et il ne restait que les noms des personnages. La cause la plus probable : une carte graphique à court de mémoire, et un jeu qui ne s’en rendait pas compte.
+- Le jeu le remarque maintenant, passe en images plus légères et recharge ce qui manque.
+- Nouveau réglage « Images : Pleines ou Légères », pour les petits PC.
+- Si une image manque encore, le jeu le dit. Un bouton « Copier le diagnostic », aussi dans les Réglages, donne un texte à m’envoyer : il décrit le navigateur, la carte graphique et l’écran, rien de personnel.
+
+[Voir le trailer](https://github.com/pixl27/greffe/releases/download/v0.15.0/splice-trailer.mp4)
+
 ## Version 0.15.0 : The Fallen Gods
 
 31 décembre 2026

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Greffe</title>
+<title>Splice: The Fallen Gods</title>
 <style>
 /* Styles des écrans (DOM). 1rem = 10 px pour une fenêtre de 1280×720 : tout suit la taille de la fenêtre. --t : réglage « taille des textes ».
  Matières : encre (fonds), cuir (plaques), chair (accent), os (texte), bronze (rares ferrures), fil (couture). Les cadres taillés sont dessinés par ui_cadre() dans interface.js. */
@@ -15,6 +15,7 @@ html,body{margin:0;height:100%;background:#08040c;color:var(--os);font-family:va
 canvas{display:block}#wrap>canvas{grid-area:1/1}#h{pointer-events:none}
 #c{cursor:crosshair}
 #panne{position:fixed;inset:0;z-index:99;display:grid;place-items:center;text-align:center;padding:0 12rem;background:#08040c;color:#f0c060;font:700 2.8rem/1.35 var(--titre)}#panne[hidden]{display:none}
+#alerte{position:fixed;left:50%;top:3rem;z-index:98;width:min(64rem,92vw);transform:translateX(-50%);padding:1.8rem 2.2rem 1.6rem;background:#1d1317;border:.2rem solid #8c3a3a;box-shadow:0 1rem 3rem rgba(0,0,0,.7);color:#e6d8c8;font:500 1.7rem/1.35 var(--corps);cursor:default}#alerte b{font:700 2.2rem/1.1 var(--titre);color:#fff2df}#alerte p{margin:.6rem 0 1.2rem}#alerte button{margin-right:1.2rem;padding:.7rem 1.6rem .8rem;border:.15rem solid #7a4a40;border-radius:.3rem;background:#3a1a1e;color:#fff2df;font:700 1.7rem/1 var(--corps);cursor:pointer}#alerte button:hover{background:#5a2228}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 button:disabled{cursor:default}
 button:focus,[tabindex]:focus{outline:none}
@@ -607,17 +608,19 @@ html:not(.calme) .cs.vise canvas{transform:scale(1.12)}html:not(.calme) .cs canv
 #ui.e-titre{background:linear-gradient(90deg,rgba(8,5,10,.78) 0,rgba(8,5,10,.52) 18vw,rgba(8,5,10,0) 40vw);align-items:stretch;justify-content:flex-start}
 #ui.e-titre.peint{background:#0a0609;--voile:linear-gradient(0deg,rgba(10,6,9,.6),rgba(10,6,9,0) 26%),linear-gradient(90deg,rgba(10,6,9,.86) 0,rgba(10,6,9,.62) 34%,rgba(10,6,9,.08) 66%)}
 .e-titre .panel{width:100vw;max-width:none;height:100vh;text-align:left}
-.logo{position:absolute;left:4.2vw;top:5.5vh;width:min(38vw,67.6vh);height:auto;overflow:visible}
+.logo{position:absolute;left:4.2vw;top:4.6vh;width:min(38vw,67.6vh);height:auto;overflow:visible}
 .logo .haut{animation:hautL .62s .1s cubic-bezier(.2,1.1,.3,1) both}
 .logo .basL{animation:basL .62s .1s cubic-bezier(.2,1.1,.3,1) both}
 @keyframes hautL{from{opacity:0;transform:translate(-70px,20px)}}
 @keyframes basL{from{opacity:0;transform:translate(70px,-20px)}}
 .logo .pt{animation:pique .14s both;animation-delay:calc(var(--i)*45ms + .62s)}
+.logo .sous{transform-box:fill-box;transform-origin:50% 50%;animation:sousL .26s 1.42s cubic-bezier(.2,1.1,.3,1) both}
+@keyframes sousL{from{opacity:0;transform:scale(1.4)}}
 .ti-menu{position:absolute;left:4.4vw;top:42vh;display:flex;flex-direction:column;align-items:flex-start;gap:.2rem;animation:entre-g .4s .5s both}
 .ti-menu .btn{font-size:3rem;padding:1.3rem 5.4rem 1.45rem 4rem;margin:0 0 1.4rem -.4rem}
 .ti-menu .lien{font-family:var(--titre);font-size:2.3rem;padding:.5rem 1rem .6rem;color:#d9cbbd}
 .ti-menu .lien.vise{color:#fff}
-.ti-dit{position:absolute;left:4.8vw;top:29vh;margin:0;max-width:54rem;font-size:calc(2.1rem*var(--t));color:#d8c8ba;animation:entre-g .4s .4s both}
+.ti-dit{position:absolute;left:4.8vw;top:33.4vh;margin:0;max-width:54rem;font-size:calc(2.1rem*var(--t));color:#d8c8ba;animation:entre-g .4s .4s both}
 .ti-pied{position:absolute;right:4rem;bottom:2.6rem;color:var(--os2);font-size:calc(1.6rem*var(--t))}
 
 html.calme #ui *,html.calme #ui,html.calme .fantome{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01s!important}html.calme .card::after{display:none!important}
@@ -687,6 +690,61 @@ const BUFFS=[
 const WRAR=[1,1.28,1.65,2.2,3.1];
 /* « de » devant un nom propre : de Gaïa, d’Érèbe, d’Océan. À utiliser partout où un nom variable suit « de ». */
 const deNom=n=>(/^[aeiouyhàâäæéèêëîïôöœùûü]/i.test(n)?'d’':'de ')+n;
+
+/* ---------- images.js ---------- */
+/* ===== Images : décodage sûr, mémoire comptée, diagnostic =====
+ Sur un petit PC, le navigateur refuse une image ou rend une toile plus petite que demandée, sans rien dire : la salle devenait noire et les personnages disparaissaient (31 décembre 2026).
+ Ici : toute grande image passe par im_lit (trois essais, taille bornée par la carte graphique) ; au premier refus le jeu passe en images légères ; s'il manque encore quelque chose, il le dit et propose un diagnostic à copier.
+ Rien ne part sur Internet : le diagnostic est seulement copié, et seulement si on clique. Essai : outils/essais/petit-pc.mjs */
+const VERSION_='0.16.0'; // publier.mjs refuse une version qui n'est pas écrite ici
+const IMG={eco:false,ko:[],pourquoi:[],sonde:0,oom:0,vu:false,t:0,el:null};
+try{IMG.eco=localStorage.getItem('greffe_eco')==='1'}catch(e){}
+if(typeof navigator==='object'&&navigator.deviceMemory&&navigator.deviceMemory<=4)IMG.eco=true;
+const im_max=()=>{const g=RN.gl;return Math.max(1024,g&&!g.isContextLost()&&g.getParameter(g.MAX_TEXTURE_SIZE)||4096)};
+function im_note(nom,e){if(IMG.ko.length<40)IMG.ko.push(nom+' : '+String(e&&e.message||e).slice(0,90));console.error('Image perdue : '+nom,e)}
+/* Images légères : salles et peaux réduites, planche 3D moins affinée. Se règle aussi à la main (Réglages, Images) */
+function im_regle(v){IMG.eco=v;try{if(v)localStorage.setItem('greffe_eco','1');else localStorage.removeItem('greffe_eco')}catch(e){}im_libere(true)}
+function im_eco(p){if(IMG.pourquoi.length<12)IMG.pourquoi.push(p);if(!IMG.eco)im_regle(true)}
+/* Rend à la carte graphique ce qui n'est pas à l'écran ; tout: la salle en cours aussi, elle se relit à la nouvelle taille en gardant l'ancienne image jusque-là */
+function im_libere(tout){
+ const g=RN.gl;if(!g||g.isContextLost())return;
+ for(const[k,q]of[...IMS]){if(q.id===SALLE.id){if(tout&&q.t.src)im_relit(q,SALLE);continue}for(const t of Object.values(q.t))g.deleteTexture(t);for(const b of Object.values(q.b))b.close&&b.close();IMS.delete(k)}}
+/* Relit une salle à la taille du moment, en gardant ses images actuelles jusqu'à l'arrivée des nouvelles */
+function im_relit(q,s){if(q.ancien||IMS.get(s.id)!==q)return;for(const b of Object.values(q.b))b.close&&b.close();q.b={};IMS.delete(s.id);const n=imagesSalle(s);for(const c of['t','gain','w','caches','plats','nVrai'])n[c]=q[c]}
+/* Une mémoire pleine ne se voit que si on la demande, et la question fait attendre la carte : on ne la pose qu'aux premiers envois et en images légères */
+function im_plein(g){if(!IMG.eco&&IMG.sonde>=9)return false;IMG.sonde++;for(let i=0;i<4;i++){const e=g.getError();if(!e)return false;if(e===g.OUT_OF_MEMORY)return true}return false}
+async function im_blob(u){
+ try{return await(await fetch(u)).blob()}catch(e){const m=/^data:([^;,]+);base64,/.exec(u.slice(0,60));if(!m)throw e;const b=atob(u.slice(m[0].length)),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:m[1]})}}
+/* Taille d'un WebP, lue dans son en-tête : la connaître avant de décoder permet de demander une image réduite */
+async function im_taille(b){
+ const d=new DataView(await b.slice(0,30).arrayBuffer());if(d.byteLength<30)return[0,0];const f=String.fromCharCode(d.getUint8(12),d.getUint8(13),d.getUint8(14),d.getUint8(15));
+ if(f==='VP8X')return[1+(d.getUint32(24,true)&0xffffff),1+(d.getUint32(26,true)>>>8)];if(f==='VP8L'){const v=d.getUint32(21,true);return[(v&16383)+1,(v>>>14&16383)+1]}
+ return f==='VP8 '?[d.getUint16(26,true)&16383,d.getUint16(28,true)&16383]:[0,0]}
+/* Décode u (image embarquée ou fichier). part : réduction en images légères. Premier refus : on libère de la place et on redemande moitié moins grand, puis par un autre chemin du navigateur */
+async function im_lit(u,opt,nom,part=1){
+ const b=await im_blob(u),[w,h]=await im_taille(b),M=im_max();let err;
+ for(let n=0;n<3;n++){
+  const k=w?Math.min(1,M/Math.max(w,h),IMG.eco?part:1,n?.5:1):1,o=k<1?{...opt,resizeWidth:Math.max(1,Math.floor(w*k)),resizeHeight:Math.max(1,Math.floor(h*k)),resizeQuality:'medium'}:opt;
+  try{if(n<2)return await createImageBitmap(b,o);const i=new Image(),a=URL.createObjectURL(b);try{i.src=a;await i.decode();return await createImageBitmap(i,o)}finally{URL.revokeObjectURL(a)}}
+  catch(e){err=e;if(!n){im_eco('image refusée, '+nom);await new Promise(r=>setTimeout(r,350))}}}
+ im_note(nom,err);throw err;
+}
+/* Une toile restée vide alors que le navigateur dit l'avoir peinte */
+function im_vide(c){const v=IMG.v||(IMG.v=mkCv(24,24)),q=v.getContext('2d',{willReadFrequently:true});q.clearRect(0,0,24,24);q.drawImage(c,0,0,24,24);const d=q.getImageData(0,0,24,24).data;for(let i=3;i<d.length;i+=4)if(d[i])return false;return true}
+
+/* ----- Ce que voit la personne quand il manque quelque chose ----- */
+function im_controle(t){
+ if(IMG.vu||t-IMG.t<1000)return;IMG.t=t;if(G.mode!=='play'&&G.mode!=='antre')return;const q=IMS.get(SALLE.id);if(!(q&&q.rate&&!q.t.src)&&IMG.ko.length<3)return;
+ IMG.vu=true;const d=IMG.el=document.createElement('div');d.id='alerte';d.innerHTML='<b>Des images du jeu ne s’affichent pas</b><p>Ce PC manque sans doute de mémoire. Ferme les autres onglets, puis recharge la page. Si ça continue, copie le diagnostic et envoie-le à la personne qui t’a donné le jeu.</p><button data-a="copie">Copier le diagnostic</button><button data-a="ferme">Fermer</button>';
+ for(const e of['mousedown','mouseup','pointerdown','click','contextmenu'])d.addEventListener(e,v=>{v.stopPropagation();if(e!=='click')return;const b=v.target.closest('button');if(!b)return;if(b.dataset.a==='ferme')d.remove();else im_copie().then(ok=>b.textContent=ok?'Diagnostic copié':'Copie refusée')});document.body.append(d);
+}
+function im_diag(){
+ const g=RN.gl,s=M3.g,x=g&&g.getExtension('WEBGL_debug_renderer_info'),q=IMS.get(SALLE&&SALLE.id),n=typeof navigator==='object'?navigator:{};
+ return['Splice '+VERSION_+(EXE?' (Windows)':''),'Navigateur : '+n.userAgent,`Mémoire : ${n.deviceMemory||'?'} Go, ${n.hardwareConcurrency||'?'} cœurs`,'Carte : '+(x?g.getParameter(x.UNMASKED_RENDERER_WEBGL):'?'),
+  `Limite d’image : ${g?g.getParameter(g.MAX_TEXTURE_SIZE):'?'}, HDR ${RN.hdr?'oui':'non'}`,`Écran : ${innerWidth}×${innerHeight} ×${devicePixelRatio}, scène ${cv.width}×${cv.height} (reçue ${g?g.drawingBufferWidth+'×'+g.drawingBufferHeight:'?'}), planche ${M3.cv?M3.cv.width+'×'+M3.cv.height:'?'} (reçue ${s?s.drawingBufferWidth+'×'+s.drawingBufferHeight:'?'})`,
+  `Coupures de la carte : ${PN.n}, images légères : ${IMG.eco?'oui':'non'}, mémoire pleine : ${IMG.oom}`,`Salle : ${SALLE&&SALLE.id}, ${q?`attend ${q.reste}, a ${Object.keys(q.t).join(' ')||'rien'}${q.rate?', ratée':''}`:'jamais demandée'}`,
+  'Pourquoi : '+(IMG.pourquoi.join(' ; ')||'rien'),'Images perdues : '+(IMG.ko.join(' ; ')||'aucune')].join('\n')}
+async function im_copie(){const t=im_diag();try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}a.remove();return ok}}
 
 /* ---------- crochets.js ---------- */
 /* ===== Crochets : le combat annonce ce qui se passe, les dons, stigmates, sons et effets s'y accrochent =====
@@ -5798,7 +5856,7 @@ function icoDonToile(id,px){
 const UP={ix:null,ic:new Map(),ca:{},te:new Map(),nf:new Map(),tr:null},up_un=(type,nom)=>typeof UIP!=='undefined'&&UIP&&UIP[type]&&UIP[type][nom]||null;
 /* Adresse légère d'une image embarquée */
 function up_blob(u){const m=/^data:([^;,]+);base64,/.exec(u.slice(0,60));if(m)try{const b=atob(u.slice(m[0].length)),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return URL.createObjectURL(new Blob([a],{type:m[1]}))}catch(e){}return u}
-function up_charge(src,ok,ko){const o={i:new Image(),ok:false};o.i.src=up_blob(src);o.i.decode().then(()=>{o.ok=true;if(ok)ok(o)},()=>{if(ko)ko()});return o}
+function up_charge(src,ok,ko){const o={i:new Image(),ok:false};o.i.src=up_blob(src);o.i.decode().then(()=>{o.ok=true;if(ok)ok(o)},e=>{im_note('interface',e);if(ko)ko()});return o}
 /* Une mémoire bornée : les plus anciennes entrées partent les premières */
 const up_garde=(m,k,v,n)=>{if(m.size>=n)for(const q of m.keys()){m.delete(q);if(m.size<n*.7)break}m.set(k,v);return v};
 
@@ -7603,15 +7661,15 @@ function ui_abandon(){const hub=P&&P.hub;closeUI();if(hub){titleScreen();return}
 const RG=[['vol','Volume général'],['mus','Musique'],['eff','Effets sonores'],['sec','Secousses de l’écran']];
 function ecranReglages(retour){
  const va=retour||(()=>ui_retour()),T=typeof ACTIONS!=='undefined'?ACTIONS:[],m=typeof MANETTE!=='undefined',
-  OP={fx:['Densité des effets',[['Pleine',1],['Réduite',.5]],ui_dens],calme:['Mouvement réduit',[['Non',false],['Oui',true]],ui_calme],txt:['Taille des textes',[['Normale',1],['Grande',1.12],['Très grande',1.22]],()=>REGL.txt],...(EXE?{aff:['Affichage',[['Plein écran',true],['Fenêtre',false]],()=>EXE.plein]}:{})},rang=k=>Math.max(0,OP[k][1].findIndex(q=>q[1]===OP[k][2]())),option=k=>`<button data-r="${k}" data-i="r:${k}"><span>${OP[k][0]}</span><span style="color:var(--os)">${OP[k][1][rang(k)][0]}</span><span></span></button>`;
+  OP={fx:['Densité des effets',[['Pleine',1],['Réduite',.5]],ui_dens],calme:['Mouvement réduit',[['Non',false],['Oui',true]],ui_calme],img:['Images',[['Pleines',false],['Légères, pour un petit PC',true]],()=>IMG.eco],txt:['Taille des textes',[['Normale',1],['Grande',1.12],['Très grande',1.22]],()=>REGL.txt],...(EXE?{aff:['Affichage',[['Plein écran',true],['Fenêtre',false]],()=>EXE.plein]}:{})},rang=k=>Math.max(0,OP[k][1].findIndex(q=>q[1]===OP[k][2]())),option=k=>`<button data-r="${k}" data-i="r:${k}"><span>${OP[k][0]}</span><span style="color:var(--os)">${OP[k][1][rang(k)][0]}</span><span></span></button>`;
  const ligne=([k,n])=>`<button data-r="${k}" data-i="r:${k}"><span>${n}</span><span class="jauge"><i style="--v:${REGL[k]}"></i></span><span class="val">${Math.round(REGL[k]*100)} %</span></button>`;
  const dess=()=>`<div class="entete"><h2>Réglages</h2></div><div class="corps2" style="grid-template-columns:62rem 1fr;gap:1.8rem"><div class="colp" data-cadre="panneau"><div class="regl"><div class="titre-l" style="display:flex;padding:0">Son et image</div>${RG.map(ligne).join('')}${Object.keys(OP).map(option).join('')}${m?`<button data-i="vib"><span>Manette</span><span style="color:var(--os)">Boutons, sticks, vibrations</span><span></span></button>`:''}</div></div>
  <div class="colp" data-cadre="panneau"><div class="defile"><div class="titre-l">Touches <i>${T.length?m&&MANETTE.active?'choisis une action, puis appuie sur un bouton':'choisis une action, puis appuie sur une touche':'non modifiables pour l’instant'}</i></div><div class="touches">${(T.length?T.map(a=>[a.k,a.n]):[['attaque','Attaque'],['special','Coup spécial'],['ruee','Ruée'],['eveil','Éveil'],...SLOTS.slice(0,4).map(s=>[s.k,s.n]),['pause','Pause']]).map(([k,n])=>`<button data-i="${T.length?'t:'+k:'rien'}"><span>${n}</span><kbd>${ui_touche(k)||'aucune'}</kbd></button>`).join('')}</div>${T.length?'<button class="lien" data-i="defaut" style="margin-top:1rem">Remettre les touches d’origine</button>':''}</div></div></div>
- <div class="pied"><button class="btn" data-i="ret">Retour</button>${ui_aide([[ui_touche('regler'),'Régler'],[ui_touche('non'),'Retour']])}</div>`;
+ <div class="pied"><button class="btn" data-i="ret">Retour</button><button class="lien" data-i="diag">Copier le diagnostic</button>${ui_aide([[ui_touche('regler'),'Régler'],[ui_touche('non'),'Retour']])}</div>`;
  const refait=f=>{const y=(ui.querySelector('.defile')||{}).scrollTop;ui.querySelector('.panel').innerHTML=dess();ui_habille();ui.querySelector('.defile').scrollTop=y;ui_cible=null;const e=ui.querySelector(f);if(e)ui_vise(e,true)};
- const bouge=(k,s)=>{if(OP[k]){const l=OP[k][1],v=l[(rang(k)+s+l.length)%l.length][1];if(k==='aff')exe_dit((EXE.plein=v)?'plein':'fenetre');else regle(k,v);refait(`[data-r="${k}"]`)}else{regle(k,Math.round(clamp(REGL[k]+s*.1,0,1)*10)/10);const b=ui.querySelector(`[data-r="${k}"]`);b.querySelector('.jauge i').style.setProperty('--v',REGL[k]);b.querySelector('.val').textContent=Math.round(REGL[k]*100)+' %'}sonj('clic')};
+ const bouge=(k,s)=>{if(OP[k]){const l=OP[k][1],v=l[(rang(k)+s+l.length)%l.length][1];if(k==='aff')exe_dit((EXE.plein=v)?'plein':'fenetre');else if(k==='img')im_regle(v);else regle(k,v);refait(`[data-r="${k}"]`)}else{regle(k,Math.round(clamp(REGL[k]+s*.1,0,1)*10)/10);const b=ui.querySelector(`[data-r="${k}"]`);b.querySelector('.jauge i').style.setProperty('--v',REGL[k]);b.querySelector('.val').textContent=Math.round(REGL[k]*100)+' %'}sonj('clic')};
  const cote=d=>{const k=ui_cible&&ui_cible.dataset.r;if(!k)return false;bouge(k,d);return true};
- ecran('reglages',dess(),(i,b)=>{if(i==='ret')va();else if(OP[i.slice(2)]&&i.startsWith('r:'))bouge(i.slice(2),1);else if(i==='vib')mn_ecran(()=>{ecranReglages(retour);ui_vise(ui.querySelector('[data-i="vib"]'),true)});else if(i==='defaut'){touchesParDefaut();refait('[data-i="defaut"]')}else if(i.startsWith('t:')){b.classList.add('att');b.querySelector('kbd').textContent='…';const att=()=>{if(b.isConnected)refait(`[data-i="${i}"]`)};capteTouche(i.slice(2),att)}},
+ ecran('reglages',dess(),(i,b)=>{if(i==='ret')va();else if(i==='diag')im_copie().then(ok=>b.textContent=ok?'Diagnostic copié':'Copie refusée');else if(OP[i.slice(2)]&&i.startsWith('r:'))bouge(i.slice(2),1);else if(i==='vib')mn_ecran(()=>{ecranReglages(retour);ui_vise(ui.querySelector('[data-i="vib"]'),true)});else if(i==='defaut'){touchesParDefaut();refait('[data-i="defaut"]')}else if(i.startsWith('t:')){b.classList.add('att');b.querySelector('kbd').textContent='…';const att=()=>{if(b.isConnected)refait(`[data-i="${i}"]`)};capteTouche(i.slice(2),att)}},
   {classe:'e-large',echap:va,premier:'[data-r]',touche:c=>c==='ArrowLeft'||c==='KeyA'?cote(-1):c==='ArrowRight'||c==='KeyD'?cote(1):false,clic:e=>{const j=e.target.closest('[data-r]');if(!j||OP[j.dataset.r])return false;const r=j.querySelector('.jauge').getBoundingClientRect();if(e.clientX>r.left-12&&e.clientX<r.right+12){const k=j.dataset.r;REGL[k]=Math.round(clamp((e.clientX-r.left)/r.width,0,1)*10)/10;bouge(k,0)}return true}});
 }
 
@@ -7730,12 +7788,13 @@ function ecranEtage(n,nom,sous){
 /* ===== Écran titre ===== */
 /* Le mot est tranché en biais, puis recousu un peu de travers. */
 function ui_logo(){
- const y=x=>150-x*.075,c=ui_sutures([[8,y(8)],[646,y(646)]],38,17,.28).split('M').slice(1),T='<text x="0" y="182" font-family="Grenze" font-weight="900" font-size="236" textLength="652" lengthAdjust="spacingAndGlyphs"';
+ const y=x=>150-x*.075,c=ui_sutures([[8,y(8)],[646,y(646)]],38,17,.28).split('M').slice(1),T='<text x="0" y="182" font-family="Grenze" font-weight="900" font-size="236" textLength="652" lengthAdjust="spacingAndGlyphs" letter-spacing="10"';
  let gr='';for(let i=0;i<46;i++)gr+=`M-10 ${20+i*4.6}H680`;
- return`<svg class="logo" viewBox="-14 0 690 210" role="img" aria-label="Greffe"><defs><clipPath id="lgH"><path d="M-40 -60H720V${y(720)}L-40 ${y(-40)}Z"/></clipPath><clipPath id="lgB"><path d="M-40 260H720V${y(720)}L-40 ${y(-40)}Z"/></clipPath><linearGradient id="lgO" x2="0" y2="1"><stop offset="0" stop-color="#fff6e6"/><stop offset="1" stop-color="#cdb79f"/></linearGradient><linearGradient id="lgC" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="190"><stop offset="0" stop-color="#ff6a58"/><stop offset="1" stop-color="#8c1830"/></linearGradient><clipPath id="lgT">${T}>GREFFE</text></clipPath></defs>
- <g class="haut"><g clip-path="url(#lgH)" transform="translate(-5 -2)">${T} fill="none" stroke="#0a0609" stroke-width="16" stroke-linejoin="round">GREFFE</text>${T} fill="url(#lgO)">GREFFE</text></g></g>
- <g class="basL"><g clip-path="url(#lgB)" transform="translate(7 6)">${T} fill="none" stroke="#0a0609" stroke-width="16" stroke-linejoin="round">GREFFE</text>${T} fill="url(#lgC)">GREFFE</text><g clip-path="url(#lgT)"><path d="${gr}" stroke="#4a0c1c" stroke-width="1.500" opacity=".55"/></g></g></g>
- ${c.map((s,i)=>`<g class="pt" style="--i:${i}"><path d="M${s}" stroke="#0a0609" stroke-width="13" stroke-linecap="round"/><path d="M${s}" stroke="#f0dcc4" stroke-width="5.500" stroke-linecap="round"/></g>`).join('')}</svg>`}
+ return`<svg class="logo" viewBox="-14 0 690 276" role="img" aria-label="Splice: The Fallen Gods"><defs><clipPath id="lgH"><path d="M-40 -60H720V${y(720)}L-40 ${y(-40)}Z"/></clipPath><clipPath id="lgB"><path d="M-40 260H720V${y(720)}L-40 ${y(-40)}Z"/></clipPath><linearGradient id="lgO" x2="0" y2="1"><stop offset="0" stop-color="#fff6e6"/><stop offset="1" stop-color="#cdb79f"/></linearGradient><linearGradient id="lgC" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="190"><stop offset="0" stop-color="#ff6a58"/><stop offset="1" stop-color="#8c1830"/></linearGradient><clipPath id="lgT">${T}>SPLICE</text></clipPath></defs>
+ <g class="haut"><g clip-path="url(#lgH)" transform="translate(-5 -2)">${T} fill="none" stroke="#0a0609" stroke-width="16" stroke-linejoin="round">SPLICE</text>${T} fill="url(#lgO)">SPLICE</text></g></g>
+ <g class="basL"><g clip-path="url(#lgB)" transform="translate(7 6)">${T} fill="none" stroke="#0a0609" stroke-width="16" stroke-linejoin="round">SPLICE</text>${T} fill="url(#lgC)">SPLICE</text><g clip-path="url(#lgT)"><path d="${gr}" stroke="#4a0c1c" stroke-width="1.500" opacity=".55"/></g></g></g>
+ ${c.map((s,i)=>`<g class="pt" style="--i:${i}"><path d="M${s}" stroke="#0a0609" stroke-width="13" stroke-linecap="round"/><path d="M${s}" stroke="#f0dcc4" stroke-width="5.500" stroke-linecap="round"/></g>`).join('')}
+ <g class="sous" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M82 246H4M70 239l6 14M55 239l6 14M40 239l6 14M25 239l6 14M10 239l6 14M570 246H648M576 239l6 14M591 239l6 14M606 239l6 14M621 239l6 14M636 239l6 14" stroke="#0a0609" stroke-width="9"/><path d="M82 246H4M70 239l6 14M55 239l6 14M40 239l6 14M25 239l6 14M10 239l6 14M570 246H648M576 239l6 14M591 239l6 14M606 239l6 14M621 239l6 14M636 239l6 14" stroke="#d8344a" stroke-width="3.600"/><text x="327.750" y="263.400" text-anchor="middle" font-family="Grenze" font-weight="700" font-size="56" letter-spacing="3.500" stroke="#0a0609" stroke-width="11" fill="url(#lgO)" paint-order="stroke">THE FALLEN GODS</text></g></svg>`}
 /* L'image peinte du titre, vivante sans être redessinée. Quatre couches calculées une seule fois, au premier affichage :
  l'image, le héros et sa corniche (détourés en fondu, ils glissent un peu plus que le fond), la lueur des fissures (les pixels orangés du Titan, nets puis flous), la brume.
  Ensuite le navigateur ne fait que les déplacer et varier leur opacité ; seules les braises se dessinent à chaque image, sur une petite toile. */
@@ -8077,8 +8136,12 @@ function bordZone(z){
 const INK='#08040c',U0=58;
 const FR={},SOLS=[];let aCharger=0;
 // Chaque planche est décodée une seule fois, puis chaque sprite est découpé dans sa propre petite toile au premier usage.
-for(const[l,a]of Object.entries(ATLAS)){const im=new Image(),pl={cv:null};aCharger++;
- im.onload=()=>{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d',{willReadFrequently:true}).drawImage(im,0,0);pl.cv=c;a.src=im.src='';if(!a.f)SOLS[+l.slice(3)]=c;aCharger--;if(G.mode==='ui'||G.mode==='title')peindre()};
+for(const[l,a]of Object.entries(ATLAS)){const im=new Image(),pl={cv:null};aCharger++;const src=a.src,
+ toile=(i,w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d',{willReadFrequently:true}).drawImage(i,0,0,w,h);return c},
+ fini=c=>{im.onload=im.onerror=null;if(c){pl.cv=c;if(!a.f)SOLS[+l.slice(3)]=c}a.src=im.src='';aCharger--;if(G.mode==='ui'||G.mode==='title')peindre()},
+ // refusée, ou « chargée » mais restée vide : second chemin, puis on continue sans elle plutôt que d'attendre pour toujours
+ secours=async()=>{try{const b=await im_lit(src,{},'planche '+l),[w,h]=await im_taille(await im_blob(src)),c=toile(b,w,h);b.close();fini(c)}catch(e){fini(null)}};
+ im.onerror=secours;im.onload=()=>{const c=toile(im,im.naturalWidth,im.naturalHeight);if(im_vide(c))secours();else fini(c)};
  im.src=a.src;if(a.f)for(const[n,q]of Object.entries(a.f))FR[n]={pl,q,p:a.ppu,s:null}}
 function img(f){if(!f.s&&f.pl.cv){const[x,y,w,h]=f.q;f.s=document.createElement('canvas');f.s.width=w;f.s.height=h;f.s.getContext('2d').drawImage(f.pl.cv,x,y,w,h,0,0,w,h)}return f.s}
 const hx=c=>{if(c.length===4)c='#'+c[1]+c[1]+c[2]+c[2]+c[3]+c[3];return[1,3,5].map(i=>parseInt(c.slice(i,i+2),16))};
@@ -9645,14 +9708,14 @@ function tailleRendu(w,h){
 }
 
 /* ===== Images des salles =====
- Décodées hors du fil principal, envoyées à la carte graphique une par image, quatre salles gardées. srcN : normales, srcA : premier plan. */
+ Décodées hors du fil principal, envoyées à la carte graphique une par image, quatre salles gardées (deux en images légères). srcN : normales, srcA : premier plan. */
 const IMS=new Map();
 function imagesSalle(s=SALLE){
  let q=IMS.get(s.id);if(q){q.vu=performance.now();return q}
  q={id:s.id,b:{},t:{},gain:1,reste:0,vu:performance.now(),ancien:!!s.ancien};IMS.set(s.id,q);
  if(s.ancien)q.reste=1;else for(const c of['src','srcN','srcA'])if(s[c]){q.reste++;
-  fetch(s[c]).then(r=>r.blob()).then(b=>createImageBitmap(b,{premultiplyAlpha:c==='srcA'?'premultiply':'none',colorSpaceConversion:'none'})).then(b=>{q.b[c]=b},e=>{console.error('image de salle '+s.id+' '+c,e);q.reste--;if(c==='src')q.rate=true})}
- if(IMS.size>4){let v=null;for(const o of IMS.values())if(o!==q&&o.id!==SALLE.id&&(!v||o.vu<v.vu))v=o;if(v){for(const t of Object.values(v.t))RN.gl&&RN.gl.deleteTexture(t);for(const b of Object.values(v.b))b.close&&b.close();IMS.delete(v.id)}}
+  im_lit(s[c],{premultiplyAlpha:c==='srcA'?'premultiply':'none',colorSpaceConversion:'none'},'salle '+s.id+' '+c,.6).then(b=>{if(IMS.get(s.id)===q)q.b[c]=b;else b.close()},()=>{q.reste--;if(c==='src')q.rate=true})}
+ if(IMS.size>(IMG.eco?2:4)){let v=null;for(const o of IMS.values())if(o!==q&&o.id!==SALLE.id&&(!v||o.vu<v.vu))v=o;if(v){for(const t of Object.values(v.t))RN.gl&&RN.gl.deleteTexture(t);for(const b of Object.values(v.b))b.close&&b.close();IMS.delete(v.id)}}
  return q;
 }
 const sallePrete=(s=SALLE)=>{const q=IMS.get(s.id);return!!q&&(q.reste<=0||q.rate)};
@@ -9661,13 +9724,14 @@ function sonde(src,s){const w=64,h=44,c=mkCv(w,h),x=c.getContext('2d',{willReadF
  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const wx=X+(s.flip?1-(i+.5)/w:(i+.5)/w)*L,wy=Y+(j+.5)/h*H_;if(!dedansDe(s.sol,wx,wy))continue;const o=(j*w+i)*4;l+=.2126*Math.pow(d[o]/255,2.2)+.7152*Math.pow(d[o+1]/255,2.2)+.0722*Math.pow(d[o+2]/255,2.2);b+=d[o+1];n++}return n?{l:l/n,v:b/n}:{l:.12,v:128}}
 /* Envoie au plus « max » images à la carte graphique ; rend vrai s'il reste du travail */
 function televerse(q,s,max=1){
- const g=RN.gl;if(!g||!q)return false;const M=g.getParameter(g.MAX_TEXTURE_SIZE);
- const pose=(im,w,h)=>{const t=texGL(g,0,0,false,g.LINEAR,g.LINEAR_MIPMAP_LINEAR);g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,false);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,g.RGBA,g.UNSIGNED_BYTE,im);g.generateMipmap(g.TEXTURE_2D);return t};
+ const g=RN.gl;if(!g||!q)return false;const M=im_max();
+ const pose=(im,w,h)=>{const t=texGL(g,0,0,false,g.LINEAR,g.LINEAR_MIPMAP_LINEAR);g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,false);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,g.RGBA,g.UNSIGNED_BYTE,im);g.generateMipmap(g.TEXTURE_2D);if(im_plein(g))q.plein=true;return t};
  const relief=(t,w,h,genre)=>{const c=cibleGL(g,w,h,false),p=RN.P.normale;g.bindVertexArray(RN.vao);g.disable(g.BLEND);g.useProgram(p.p);g.viewport(0,0,w,h);g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,t);g.uniform1i(p.u.a,0);g.uniform2f(p.u.px,1/w,1/h);g.uniform1f(p.u.genre,genre);g.drawArrays(g.TRIANGLES,0,3);g.deleteFramebuffer(c.f);return c.t};
  if(q.ancien){if(q.reste&&SOLS[s.etage]){const im=SOLS[s.etage];q.t.src=pose(im);q.gain=clamp(.115/sonde(im,s).l,.35,3);q.t.srcN=relief(q.t.src,im.width,im.height,0);q.reste=0}return q.reste>0}
- for(const c of['src','srcN','srcA'])if(q.b[c]&&max>0){const b=q.b[c];max--;delete q.b[c];if(b.width>M||b.height>M){console.error('image trop grande : '+s.id);q.reste--;continue}
+ for(const c of['src','srcN','srcA'])if(q.b[c]&&max>0){const b=q.b[c];max--;delete q.b[c];if(b.width>M||b.height>M){im_note('salle '+s.id+' '+c,'trop grande');q.reste--;continue}
   if(c==='srcN'){q.caches=cachesSalle(b,s);q.plats=vi_plats(b,s);const t=pose(b);if(q.t.srcN)g.deleteTexture(q.t.srcN);q.t.srcN=relief(t,b.width,b.height,s.normales==='camera'||!s.normales&&sonde(b,s).v>172?2:1);g.deleteTexture(t);q.nVrai=true}
-  else{q.t[c]=pose(b);if(c==='src'){q.w=b.width;q.gain=s.gain||clamp(.115/sonde(b,s).l,.5,3);if(!s.srcN)q.t.srcN=relief(q.t.src,b.width,b.height,0)}}b.close();q.reste--}
+  else{if(q.t[c])g.deleteTexture(q.t[c]);q.t[c]=pose(b);if(c==='src'){q.w=b.width;q.gain=s.gain||clamp(.115/sonde(b,s).l,.5,3);if(!s.srcN)q.t.srcN=relief(q.t.src,b.width,b.height,0)}}b.close();q.reste--}
+ if(q.plein){q.plein=false;const e=IMG.eco;if(IMG.oom++<3)im_eco('mémoire de la carte pleine, salle '+s.id);if(!e&&IMG.eco)im_relit(q,s)}
  return q.reste>0;
 }
 /* Caches de profondeur : la silhouette de chaque obstacle peint dans le décor (SALLE.blocs), tirée de la carte de normales (tout ce qui n'est pas plat, colonne par colonne).
@@ -10073,7 +10137,7 @@ function render(){
  const t=G.t,etiq=[],kh=k,pi=palI();{const J=RN.jour||0,m=(a,b)=>J>0?a.map((v,i)=>lerp(v,b[i],J)):a;M3.rim=m(RIMS[pi],[1,.84,.56]);M3.amb=m(AMBS[pi],[.96,.80,.62])}lumieresScene(t);
  const blancs=masqueBlanc(tn);
   // À la mort, la caméra s'approche : sans ce plafond, la planche 3D grossissait de moitié et changeait trois fois de taille en deux secondes (panne, boucle.js)
-  M3.toit=M3.leger||mortEnCours()?1.1:0;preparer(k*CAM.z,kh);rendu3();M3.toit=0;
+  M3.toit=M3.leger||IMG.eco||mortEnCours()?1.1:0;preparer(k*CAM.z,kh);rendu3();M3.toit=0;
  ctx.save();vue();scene(bossIdx(),t,etiq,k*CAM.z);ctx.restore();for(const[e,f]of blancs)e.flash=f;
  // Interface : toile à part, sans effets d'image
  const scn=ctx;ctx=hctx;ctx.setTransform(k,0,0,k,0,0);ctx.clearRect(0,0,W,H);
@@ -13667,9 +13731,8 @@ const peauxLa=()=>typeof PEAUX==='object'&&MODELES.peaux&&MODELES.uv!==undefined
 /* Décode une image hors du fil principal, puis attend son tour : une seule monte sur la carte graphique par image de jeu */
 async function chargePeau(nom){
  const e=PX.t[nom]={nom,tx:null,im:null,mo:0,vu:performance.now()},opt={premultiplyAlpha:'none',colorSpaceConversion:'none'};
- try{let b;try{b=await(await fetch(PEAUX[nom])).blob()}catch{b=new Blob([Uint8Array.from(atob(PEAUX[nom].split(',')[1]),c=>c.charCodeAt(0))],{type:'image/webp'})}
-  e.im=await createImageBitmap(b,opt);if(PX.t[nom]!==e){e.im.close();return}PX.att.push(e);
-  setTimeout(()=>{const i=PX.att.indexOf(e);if(i>=0&&M3.pret){PX.att.splice(i,1);PX.att.unshift(e);montePeau()}},400)}catch(x){e.ko=true;console.error('Peau illisible : '+nom,x)}
+ try{e.im=await im_lit(PEAUX[nom],opt,'peau '+nom,.5);if(PX.t[nom]!==e){e.im.close();return}PX.att.push(e);
+  setTimeout(()=>{const i=PX.att.indexOf(e);if(i>=0&&M3.pret){PX.att.splice(i,1);PX.att.unshift(e);montePeau()}},400)}catch(x){e.ko=true}
 }
 function montePeau(){
  const e=PX.att.shift();if(!e||!e.im)return;const g=M3.g,n=e.im.width;e.tx=g.createTexture();g.activeTexture(g.TEXTURE1);g.bindTexture(g.TEXTURE_2D,e.tx);
@@ -13702,7 +13765,7 @@ function teintePeau(n){
  let b=PX.bete[n];if(b===undefined){const t=n.replace(/^(x|f\d)_/,'');b=PX.bete[n]=ET[t]&&!(/^f\d_/.test(n)&&MODELES.peaux[n]===n)?t:''}
  if(!b)return PX.zero;const T=PX.tp||(PX.tp={}),et=etageBetes();return T[b]||(T[b]=[...hx3(gammeBete(et,b,'lum')[0]),(TEINTE_ESP[et][b]||{}).f||TEINTE_F])}
 async function init3(){
- if(!M3.geo){const b=Uint8Array.from(atob(MODBIN),c=>c.charCodeAt(0));M3.geo=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()}
+ if(!M3.geo){const b=/\.bin$/.test(MODBIN)?await(await fetch(MODBIN)).blob():new Blob([Uint8Array.from(atob(MODBIN),c=>c.charCodeAt(0))]);M3.geo=await new Response(b.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()}
  mv_doigts();const c=M3.cv=typeof OffscreenCanvas!=='undefined'&&OffscreenCanvas.prototype.transferToImageBitmap?new OffscreenCanvas(1024,1024):document.createElement('canvas');
  const g=M3.g=c.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true,depth:true});if(!g){M3.echec=true;return}
  c.addEventListener('webglcontextlost',e=>{e.preventDefault();M3.pret=false});c.addEventListener('webglcontextrestored',()=>init3());
@@ -13717,7 +13780,7 @@ async function init3(){
  M3.va={};M3.eb=g.createBuffer();g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,M3.eb);g.bufferData(g.ELEMENT_ARRAY_BUFFER,new Uint8Array(M3.geo,MODELES.nv*20,fin3-MODELES.nv*20),g.STATIC_DRAW);M3.vb=vb;
  const tx=g.createTexture(),n=MODELES.mats.length,px=new Uint8Array(n*16);MODELES.mats.forEach((m,j)=>{for(let i=0;i<4;i++)px.set([...m[i],i===3?m[4]:255],j*16+i*4)});
  g.bindTexture(g.TEXTURE_2D,tx);g.pixelStorei(g.UNPACK_ALIGNMENT,1);g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,4,n,0,g.RGBA,g.UNSIGNED_BYTE,px);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.NEAREST);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.NEAREST);g.uniform1i(U.pal,0);
- g.enable(g.DEPTH_TEST);g.enable(g.CULL_FACE);g.clearColor(0,0,0,0);M3.max=Math.min(8192,g.getParameter(g.MAX_TEXTURE_SIZE));M3.pret=true;
+ g.enable(g.DEPTH_TEST);g.enable(g.CULL_FACE);g.clearColor(0,0,0,0);M3.max=Math.min(8192,g.getParameter(g.MAX_TEXTURE_SIZE)||4096);M3.pret=true;
  if(G.mode==='ui'||G.mode==='title')peindre();
 }
 /* Liaisons des sommets d'un modèle, faites une fois puis rappelées d'un seul appel */
@@ -13752,10 +13815,12 @@ function corpsPeints(F,H1){
 }
 function rendu3(){
  if(M3.pret&&M3.V)prevoitPeaux();
- const F=M3.file,g=M3.g,U=M3.U,W0=2048,H0=Math.min(M3.max,Math.ceil((M3.y+M3.h)/512)*512||512);if(M3.max&&F.length)M3.sur=clamp((M3.sur||SUR)*Math.sqrt(.85*M3.max/Math.max(1,M3.y+M3.h)),.8,SUR);M3.file=[];M3.x=M3.y=M3.h=0;   // planche presque pleine : on affine moins
+ const F=M3.file,g=M3.g,U=M3.U,W0=2048,H0=Math.min(M3.max,Math.ceil((M3.y+M3.h)/512)*512||512);if(M3.max&&F.length)M3.sur=clamp((M3.sur||SUR)*Math.sqrt(.85*M3.max/Math.max(1,M3.y+M3.h)),IMG.eco?.5:.8,SUR);M3.file=[];M3.x=M3.y=M3.h=0;   // planche presque pleine : on affine moins
  if(M3.pret&&g.isContextLost())M3.pret=false; // coupure de la carte graphique : l'écran de chargement prend le relais jusqu'au retour
  if(!M3.pret||!F.length)return;
- if(M3.cv.width!==W0||M3.cv.height<H0||M3.cv.height>H0*2){M3.cv.width=W0;M3.cv.height=H0}const H1=M3.cv.height;
+ if(M3.cv.width!==W0||M3.cv.height<H0||M3.cv.height>H0*2){M3.cv.width=W0;M3.cv.height=H0}
+ // mémoire courte : la toile reçue peut être plus petite que demandée. Sans ce contrôle, chaque personnage prenait la case d'un autre ou disparaissait
+ const HB=g.drawingBufferHeight;if(HB>0&&HB<M3.cv.height){M3.cv.height=HB;M3.max=Math.max(512,HB);M3.vaste=true;im_eco('planche 3D réduite à '+HB)}const H1=M3.cv.height;
  g.viewport(0,0,W0,H1);g.disable(g.SCISSOR_TEST);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);g.enable(g.SCISSOR_TEST);g.uniform2f(U.T,W0,H1);g.uniform1f(U.t,G.t%100);
  if(M3.V)corpsPeints(F,H1);let der=null; // dernier modèle envoyé
  for(const q of F){
@@ -15313,7 +15378,7 @@ const mb_planche=async k=>mb_feuille(k)||(MB_FEU[k]?MB_FEU[k].p:null);
 function mb_sprite(k,nom,x,y,l,h){const i=mb_feuille(k),p=PLANCHE[k][nom];if(i&&p)ctx.drawImage(i,p[0],p[1],p[2],p[3],x,y,l,h)}
 if(typeof imagesSalle==='function'){
 imagesSalle=(f=>(s=SALLE)=>{
- if(!s.lieu||IMS.has(s.id)||typeof document!=='object')return f(s);const q=f({id:s.id}),b=s.base,L=s.lieu,lit=c=>fetch(b[c]).then(r=>r.blob()).then(z=>createImageBitmap(z,{premultiplyAlpha:c==='srcA'?'premultiply':'none',colorSpaceConversion:'none'}));q.reste=['src','srcN','srcA'].filter(c=>b[c]).length;
+ if(!s.lieu||IMS.has(s.id)||typeof document!=='object')return f(s);const q=f({id:s.id}),b=s.base,L=s.lieu,lit=c=>im_lit(b[c],{premultiplyAlpha:c==='srcA'?'premultiply':'none',colorSpaceConversion:'none'},'lieu '+s.id+' '+c,.6);q.reste=['src','srcN','srcA'].filter(c=>b[c]).length;
  if(b.srcA)lit('srcA').then(z=>{q.b.srcA=z},()=>{q.reste--});
  Promise.all([lit('src'),b.srcN?lit('srcN'):null,mb_planche(L.k)]).then(async([c,n,p])=>{
   const[X,Y,l]=s.monde,toile=(z,rel)=>{const v=mkCv(z.width,z.height),g=v.getContext('2d'),e=z.width/l;g.drawImage(z,0,0);g.save();g.setTransform(e,0,0,e,-X*e,-Y*e);if(p)MB_PEINT[L.k](g,L,p,rel);g.restore();
@@ -18831,10 +18896,12 @@ const CRANS=[1,.86,.75,.64,.55];
 function regule(dt){
  if(G.mode!=='play'||document.hidden||dt>.1||RN.passe){lent=Math.min(lent,.0167);return}
  lent+=(dt-lent)*.014;if((repos-=dt)>0||lent<.0182)return;const i=CRANS.indexOf(QUAL);if(i<CRANS.length-1){QUAL=CRANS[i+1];if(i>=1)RN.qualite=1;lent=.0167;repos=1.5;resize()}}
-function resize(){const s=Math.min(innerWidth/W,innerHeight/H),d=Math.min(2,devicePixelRatio||1),k=Math.min(2,s*d)*QUAL;cv.style.width=W*s+'px';cv.style.height=H*s+'px';const hc=hctx.canvas;hc.style.width=W*s+'px';hc.style.height=H*s+'px';for(const c of[cv,SC,hc]){c.width=Math.max(1,Math.round(W*k));c.height=Math.max(1,Math.round(H*k))}}
+function resize(){const s=Math.min(innerWidth/W,innerHeight/H),d=Math.min(2,devicePixelRatio||1),k=Math.min(2,s*d)*QUAL;cv.style.width=W*s+'px';cv.style.height=H*s+'px';const hc=hctx.canvas;hc.style.width=W*s+'px';hc.style.height=H*s+'px';for(const c of[cv,SC,hc]){c.width=Math.max(1,Math.round(W*k));c.height=Math.max(1,Math.round(H*k))}
+ // toile reçue plus petite que demandée : un cran de moins, plutôt qu'une image coupée
+ const g=RN.gl,i=CRANS.indexOf(QUAL);if(g&&!g.isContextLost()&&g.drawingBufferHeight>0&&g.drawingBufferHeight<cv.height&&i<CRANS.length-1){im_eco('toile réduite à '+g.drawingBufferWidth+'×'+g.drawingBufferHeight);QUAL=CRANS[i+1];resize()}}
 addEventListener('resize',resize);
 // La planche des monstres 3D doit grandir avec l'écran : à 1440p, quinze ennemis débordent des 4096 px prévus et les derniers dessinés (portrait compris) disparaissent
-function planche3(){if(M3.pret&&M3.max<8192&&!M3.vaste){M3.vaste=true;M3.max=Math.min(8192,M3.g.getParameter(M3.g.MAX_TEXTURE_SIZE))}}
+function planche3(){if(M3.pret&&M3.max<8192&&!M3.vaste){M3.vaste=true;M3.max=Math.min(8192,M3.g.getParameter(M3.g.MAX_TEXTURE_SIZE)||4096)}}
 function step(dt){
  if(passageFerme())return; // l'ancienne salle est encore à l'écran : le jeu attend, noir compris
  if(G.stop>0&&G.mode==='play'){G.stop-=dt;dt*=.06}else dt=vi_ralenti(dt); // le ralenti du dernier ennemi suit l'arrêt sur image
@@ -18871,7 +18938,7 @@ function frame(t){
  try{image(t)}finally{requestAnimationFrame(frame)}} // une erreur coûte une image, jamais la partie
 function image(t){
  if(pn_suit()){last=t;return}
- const br=(t-last)/1000||0,dt=Math.min(.033,br);regule(br);planche3();last=t;step(dt);if(G.mode!=='title')majCam(dt);
+ const br=(t-last)/1000||0,dt=Math.min(.033,br);regule(br);planche3();im_controle(t);last=t;step(dt);if(G.mode!=='title')majCam(dt);
  const a=performance.now();render();const b=performance.now();composer(dt);const c=performance.now();RN.ms.render+=(b-a-RN.ms.render)*.05;RN.ms.composer+=(c-b-RN.ms.composer)*.05;
  if(FXC)animeCartes(dt)}
 initRendu();init3().catch(e=>{console.error(e);M3.echec=true});resize();titleScreen();requestAnimationFrame(frame);
