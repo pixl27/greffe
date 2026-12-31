@@ -1,5 +1,33 @@
 # Nouveautés de Greffe
 
+## Version 0.12.0 : Ils se souviennent de toi
+
+31 décembre 2026
+
+Tes ennemis se souviennent de toi, un premier mini-boss garde sa salle, et tout va plus vite.
+
+**Les rivaux**
+- À partir de ta deuxième mort, la bête qui t’a tué peut t’arracher un bras, une tête, une arme, et se le coudre. Elle prend aussi un nom.
+- Elle revient plus tard, avec ton morceau, et elle s’en sert contre toi. Chaque fois qu’elle le fait, sa couture s’ouvre : c’est là qu’il faut frapper.
+- Sa porte se reconnaît à son visage cousu dessus. Tu peux en prendre une autre.
+- Vaincue, elle parle encore. Achève-la, ou laisse-lui son nom : elle te devra une vie.
+- Gorak a aussi quelque chose de nouveau à te demander.
+
+**Centaurus, premier mini-boss**
+- Il tient une salle à lui seul, aux deux premiers étages. Quand ses lames se dressent, chaque coup donné de près te revient. S’il charge dans un mur, il reste sonné.
+- Il donne un ADN rouge nouveau, la Cotte de lames, et double la récompense de la porte.
+
+**Un jeu plus rapide**
+- Tu cours et tu rues 10 % plus vite, et tu repars plus tôt après un combo.
+- Un clic donné un peu trop tôt n’est plus perdu.
+- Les vagues s’enchaînent sans temps mort, et les boss attaquent plus souvent.
+
+**Les prises d’armes**
+- Les mains se ferment vraiment sur le manche des 33 armes. Morkath tient enfin sa faux, et Voltar aussi.
+
+**Sauvegardes**
+- Ta progression est gardée.
+
 ## Version 0.11.1 : Les morts gardent leurs couleurs
 
 30 décembre 2026
