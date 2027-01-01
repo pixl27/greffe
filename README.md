@@ -7,7 +7,7 @@ Il te faut un **ordinateur**, **Chrome** ou **Edge**, et de quoi jouer : clavier
 
 ## ⬇ [Télécharger pour Windows](https://github.com/pixl27/greffe/releases/latest/download/Splice-Windows.zip)
 
-Le même jeu dans sa propre fenêtre, en plein écran, sans navigateur ni Internet. 49 Mo, pour Windows 10 et 11. C’est aussi la version à prendre si le jeu rame ou s’affiche mal dans ton navigateur.
+Le même jeu dans sa propre fenêtre, en plein écran, sans navigateur ni Internet. 50 Mo, pour Windows 10 et 11. C’est aussi la version à prendre si le jeu rame ou s’affiche mal dans ton navigateur.
 
 1. Fais un clic droit sur `Splice-Windows.zip`, puis **Extraire tout**.
 2. Ouvre `Splice.exe` dans le dossier extrait. Garde-le à côté du dossier `data`, qui contient le jeu.
@@ -79,6 +79,6 @@ Dans les deux cas, dis ce que tu faisais, ce qui s'est passé, et si tu joues av
 - La version Windows a sa propre progression, séparée de celle du navigateur. Elle reste quand tu remplaces le dossier par une version plus récente, y compris si tu avais `Greffe.exe` ou `Splice.exe` tout seul.
 - Pour jouer sans Internet, télécharge le fichier dont le nom commence par `splice-` dans la [dernière publication](https://github.com/pixl27/greffe/releases/latest), puis ouvre-le dans Chrome ou Edge.
 
-Version 0.19.2, 1 janvier 2027. [Voir les nouveautés](NOUVEAUTES.md).
+Version 0.20.0, 2 janvier 2027. [Voir les nouveautés](NOUVEAUTES.md).
 
 <sub>Polices Grenze et Alegreya Sans, sous licence SIL Open Font License 1.1.</sub>

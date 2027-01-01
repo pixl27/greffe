@@ -1,5 +1,47 @@
 # Nouveautés de Splice: The Fallen Gods
 
+## Version 0.20.0 : Le réveil des dons
+
+2 janvier 2027
+
+Les dons des Titans deviennent spectaculaires. 40 effets en 3D, chacun avec ses objets à lui. *English below.*
+
+**Les Éveils**
+- Prométhée : un aigle de charbon et de feu se dresse derrière toi et plonge dans ta poitrine.
+- Typhon : cinq têtes de serpent percent le sol et hurlent au ciel.
+- Océan : une queue de baleine frappe trois fois, et la mer roule en cercle.
+- Léthé : une statue voilée ouvre les bras et souffle l’hiver.
+- Gaïa : une fleur carnivore géante s’ouvre autour de toi.
+- Érèbe : un œil colossal s’ouvre, regarde, et se ferme.
+- Némésis : un glaive reste suspendu, puis tombe sur chaque ennemi.
+- Cronos : trois rouages géants se bloquent net. Le temps aussi.
+
+**Les ruées**
+- Chaque Titan a maintenant la sienne.
+- Corrigé : la ruée de Léthé dessinait une toile d’araignée. C’est maintenant une banquise qui se brise sous tes pas.
+
+**Les attaques**
+- Un croissant de feu, une main de foudre, une lame de mer, une main de cristal, des épines qui s’accumulent, une tête de molosse, un sceau d’or et son couperet, un éclat de cadran.
+
+**Les coups spéciaux**
+- Un volcan, des masses de foudre, un cheval de vagues, des lances de glace, une cage de ronces, des dagues d’ombre, une balance, un métronome.
+
+**Les greffes**
+- Un boulet de feu, une échine de foudre, des geysers, des sarcophages de glace, une pousse géante et ses racines, une main d’ombre, des tables de loi, un sablier.
+
+**Ce qui ne change pas**
+- Dégâts, portée et durée des dons sont les mêmes. Ta progression est gardée.
+- La suite arrive : dons jumeaux et légendaires, puis l’apparition des Titans.
+
+---
+
+**English**
+- The Titans’ boons are getting their own spectacular 3D effects. 40 of them: all 8 Awakenings, attacks, dashes, specials and grafts.
+- A burning eagle, five howling serpents, a whale’s tail, a veiled statue, a giant carnivorous flower, a colossal eye, a hanging sword, three jammed gears: each Titan now has an Awakening you can recognise at once.
+- Attacks, specials and grafts too: a crescent of fire, a biting shadow hound, a volcano, a horse made of waves, ice sarcophagi, geysers, a giant shadow hand, a turning hourglass and more.
+- Fixed: Lethe’s dash was drawing a spider web. It is now an ice floe breaking under your feet.
+- Damage, reach and duration are unchanged. Your progress is kept. Duo and legendary boons come next, then the Titans’ entrances.
+
 ## Version 0.19.2 : Le bras du héros
 
 1er janvier 2027
