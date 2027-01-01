@@ -1,5 +1,21 @@
 # Nouveautés de Splice: The Fallen Gods
 
+## Version 0.19.1 : Le jeu se lance de nouveau
+
+1er janvier 2027
+
+**Corrigé**
+- Le jeu se lance de nouveau dans le navigateur. La page d’entrée restait bloquée sur « Connexion… connexion coupée, reprise… » chez tous ceux qui n’avaient pas encore le jeu en mémoire, depuis la 0.18.0. Ta connexion n’y était pour rien, désolé.
+- Si tu vois encore l’ancienne page, recharge-la avec Ctrl + F5.
+- Le reste du jeu est celui de la 0.19.0 : nouvelles arènes, nouveau héros, quatre boss réanimés. Ta progression est gardée.
+
+---
+
+**English**
+- The game launches in the browser again. Since 0.18.0 the entry page was stuck on “Connecting… connection lost, resuming…” for anyone who did not already have the game stored. Your connection was not at fault, sorry.
+- If you still see the old page, reload it with Ctrl + F5.
+- Everything else is 0.19.0: new arenas, new hero, four bosses with new animations. Your progress is kept.
+
 ## Version 0.19.0 : Bronze noir
 
 1er janvier 2027

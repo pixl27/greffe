@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://pixl27.github.io/greffe/">
 <meta property="og:title" content="Splice: The Fallen Gods">
 <meta property="og:description" content="Ils t’ont pris ton corps, prends le leur. Un jeu d’action à jouer tout de suite dans ton navigateur, sur ordinateur.">
-<meta property="og:image" content="https://pixl27.github.io/greffe/apercu.jpg?v=0.19.0">
+<meta property="og:image" content="https://pixl27.github.io/greffe/apercu.jpg?v=0.19.1">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -125,12 +125,12 @@ body[data-etat=telephone] .touches{display:none}
  <li data-en="DNA power taken from monsters">Pouvoir d’ADN pris aux monstres <b data-k="KeyX">X</b></li>
  <li data-en="Pause and settings">Pause et réglages <b data-en="Esc">Échap</b></li>
 </ul>
-<footer><span data-en="Version 0.19.0">Version 0.19.0, 1 janvier 2027</span><a href="https://github.com/pixl27/greffe/releases/latest/download/Splice-Windows.zip" data-en="Download for Windows">Télécharger pour Windows</a><a href="https://github.com/pixl27/greffe/blob/main/NOUVEAUTES.md" target="_blank" rel="noopener" data-en="What’s new">Nouveautés</a><a href="https://github.com/pixl27/greffe#donner-ton-avis" target="_blank" rel="noopener" data-en="Give feedback">Donner ton avis</a><span id="tNavigateur" hidden data-en="The game has never been tried in this browser. If something goes wrong, open it in Chrome or Edge.">Le jeu n’a jamais été essayé sur ce navigateur. En cas de souci, ouvre-le dans Chrome ou Edge.</span></footer>
+<footer><span data-en="Version 0.19.1">Version 0.19.1, 1 janvier 2027</span><a href="https://github.com/pixl27/greffe/releases/latest/download/Splice-Windows.zip" data-en="Download for Windows">Télécharger pour Windows</a><a href="https://github.com/pixl27/greffe/blob/main/NOUVEAUTES.md" target="_blank" rel="noopener" data-en="What’s new">Nouveautés</a><a href="https://github.com/pixl27/greffe#donner-ton-avis" target="_blank" rel="noopener" data-en="Give feedback">Donner ton avis</a><span id="tNavigateur" hidden data-en="The game has never been tried in this browser. If something goes wrong, open it in Chrome or Edge.">Le jeu n’a jamais été essayé sur ce navigateur. En cas de souci, ouvre-le dans Chrome ou Edge.</span></footer>
 </main>
 <script>
 (() => {
 'use strict';
-const FICHIER = 'jeu-0.19.0.html', TAILLE = 66170975, EMPREINTE = 'd54f8d3eb2a027d9215fcc4ef7a99a1ab974918a889874ac218e4d8f73a61d79', RESERVE = 'greffe-jeu';
+const FICHIER = 'jeu-0.19.1.html', TAILLE = 66170975, EMPREINTE = 'dc2863f22fe48cfbda3aa5119514c5a50b69b0f0ae72047f6e675b5fc249d2d4', RESERVE = 'greffe-jeu';
 const $ = s => document.querySelector(s), svg = $('.logo'), attend = ms => new Promise(r => setTimeout(r, ms));
 const mo = n => t((n / 1e6).toFixed(1).replace('.', ',') + ' Mo', (n / 1e6).toFixed(1) + ' MB');
 const ANGLAIS = (() => { let c = null, vieux = false; try { c = localStorage.getItem('greffe_langue'); vieux = ['greffe_meta', 'greffe_best', 'greffe_reglages'].some(k => localStorage.getItem(k) !== null); } catch {} return c === 'en' || c !== 'fr' && !vieux && !/^fr\b/i.test(navigator.language || 'fr'); })();
@@ -145,12 +145,12 @@ $('#points').innerHTML = Array.from({ length: POINTS }, (_, i) => { const x = 24
 
 function etat(e) { document.body.dataset.etat = e; for (const s of document.querySelectorAll('section[data-pour]')) s.hidden = s.dataset.pour !== e; if (e !== 'charge') { const b = $(`section[data-pour=${e}] .btn`); if (b) b.focus({ preventScroll: true }); } }
 function avance() {
-  const p = Math.min(1, recu / TAILLE), t = performance.now();
-  mesures.push([t, recu]); while (mesures.length > 2 && t - mesures[0][0] > 6000) mesures.shift();
-  const v = (recu - mesures[0][1]) / Math.max(1, t - mesures[0][0]), s = v > 0 ? (TAILLE - recu) / v / 1000 : 0;
+  const p = Math.min(1, recu / TAILLE), ici = performance.now(); // jamais « t » ici : c’est la fonction de traduction
+  mesures.push([ici, recu]); while (mesures.length > 2 && ici - mesures[0][0] > 6000) mesures.shift();
+  const v = (recu - mesures[0][1]) / Math.max(1, ici - mesures[0][0]), s = v > 0 ? (TAILLE - recu) / v / 1000 : 0;
   $('.plaie i').style.setProperty('--p', p * 100 + '%'); $('.plaie').setAttribute('aria-valuenow', Math.floor(p * 100));
   $('#tMo').textContent = mo(p * poids) + t(' sur ', ' of ') + mo(poids);
-  $('#tTemps').textContent = p < 1 && t - mesures[0][0] > 1500 && s > 3 ? t('encore ', 'about ') + (s < 55 ? Math.ceil(s / 5) * 5 + ' s' : Math.max(1, Math.round(s / 60)) + ' min') + t(' environ', ' left') : '';
+  $('#tTemps').textContent = p < 1 && ici - mesures[0][0] > 1500 && s > 3 ? t('encore ', 'about ') + (s < 55 ? Math.ceil(s / 5) * 5 + ' s' : Math.max(1, Math.round(s / 60)) + ' min') + t(' environ', ' left') : '';
   svg.style.setProperty('--reste', 1 - p); [...$('#points').children].forEach((g, i) => g.classList.toggle('fait', i < Math.round(p * POINTS)));
 }
 
@@ -166,7 +166,7 @@ async function morceau() {
     const flux = r.body.getReader();
     for (;;) { const { done, value } = await flux.read(); if (done) break; veille();
       if (recu + value.length > TAILLE) throw Object.assign(Error('fichier plus long que prévu'), { abime: true });
-      octets.set(value, recu); recu += value.length; avance(); }
+      octets.set(value, recu); recu += value.length; try { avance(); } catch (e) { console.error(e); } } // un affichage raté ne doit pas passer pour une coupure
     if (recu < TAILLE) throw Error('coupé avant la fin');
   } finally { clearTimeout(garde); }
 }
