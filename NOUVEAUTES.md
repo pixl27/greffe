@@ -1,5 +1,33 @@
 # Nouveautés de Splice: The Fallen Gods
 
+## Version 0.17.0 : Celui qui plie le monde
+
+1er janvier 2027
+
+Un sixième mini-boss te regarde combattre, puis replie le monde.
+
+**XYZ, celui qui plie le monde** (tous les étages)
+- Il se tient au bord d’une salle pendant que tu te bats. Une fois la récompense prise, il aplatit le monde : la salle suivante se joue en 2D, comme un jeu de plateforme.
+- Ensuite, deux portes : le marchand, ou lui. Après le marchand, il ne reste que lui.
+- Il a quatre barres de vie, et le monde change à chacune : 2D, 3D, 2D, 3D.
+- Ce qu’il lance de loin est minuscule, et grandit en arrivant. En 3D, abrite-toi derrière un pilier.
+- En 3D, il peut devenir une image pendant 5 secondes : rien ne le touche. Quand il reprend son épaisseur, il reste à découvert. Frappe à ce moment-là.
+- Il donne un ADN bleu nouveau, Feuille : à ton tour d’être plat et intouchable pendant 5 secondes, et tu frappes toujours.
+
+**Le monde en 2D**
+- Ton héros, les monstres et XYZ y sont en pixel art.
+- Haut ou Espace pour sauter, deux fois de suite si tu veux. Maj pour la ruée. Bas pour descendre d’une pierre.
+- À la manette, le bouton de ruée fait sauter au sol, et ruer en l’air.
+
+**À me dire**
+- Est-ce que XYZ est trop dur, surtout aux étages 4 et 5 ? Est-ce que le jeu ralentit dans ses salles ?
+
+**Version Windows**
+- Elle reste en 0.16.0 pour l’instant, sans XYZ. Pour l’affronter, joue dans ton navigateur.
+
+**Sauvegardes**
+- Ta progression est gardée.
+
 ## Version 0.16.0 : Un vrai dossier de jeu
 
 31 décembre 2026

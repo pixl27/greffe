@@ -75,6 +75,6 @@ Dans les deux cas, dis ce que tu faisais, ce qui s'est passé, et si tu joues av
 - La version Windows a sa propre progression, séparée de celle du navigateur. Elle reste quand tu remplaces le dossier par une version plus récente, y compris si tu avais `Greffe.exe` ou `Splice.exe` tout seul.
 - Pour jouer sans Internet, télécharge le fichier dont le nom commence par `splice-` dans la [dernière publication](https://github.com/pixl27/greffe/releases/latest), puis ouvre-le dans Chrome ou Edge.
 
-Version 0.16.0, 31 décembre 2026. [Voir les nouveautés](NOUVEAUTES.md).
+Version 0.17.0, 1 janvier 2027. [Voir les nouveautés](NOUVEAUTES.md).
 
 <sub>Polices Grenze et Alegreya Sans, sous licence SIL Open Font License 1.1.</sub>
