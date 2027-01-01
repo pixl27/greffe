@@ -1,5 +1,25 @@
 # Nouveautés de Splice: The Fallen Gods
 
+## Version 0.19.2 : Le bras du héros
+
+1er janvier 2027
+
+**Le héros**
+- Son bras n’a plus l’air cassé. Quand il tient une arme basse, le coude part en arrière et la main reste le long du corps, de face comme de côté. Cela vaut pour les 33 armes.
+- L’épée se voit mieux quand il court vers la gauche.
+- La ruée est une fente basse, lame devant. Avant, il plongeait à plat ventre.
+- Le rythme, la portée et les dégâts n’ont pas changé.
+
+Les effets des dons sont en train d’être refaits, un par un. Ils arrivent dans les prochaines versions.
+
+---
+
+**English**
+- The hero’s arm no longer looks broken: when a weapon hangs low, the elbow goes back and the hand stays by his side. This applies to all 33 weapons.
+- The sword shows better when he runs to the left.
+- The dash is now a low lunge, blade first, instead of a belly dive.
+- Speed, reach and damage are unchanged. New boon effects are on their way.
+
 ## Version 0.19.1 : Le jeu se lance de nouveau
 
 1er janvier 2027

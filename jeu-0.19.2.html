@@ -4064,7 +4064,7 @@ lg_pose(lg_depart());
  Sur un petit PC, le navigateur refuse une image ou rend une toile plus petite que demandée, sans rien dire : la salle devenait noire et les personnages disparaissaient (31 décembre 2026).
  Ici : toute grande image passe par im_lit (trois essais, taille bornée par la carte graphique) ; au premier refus le jeu passe en images légères ; s'il manque encore quelque chose, il le dit et propose un diagnostic à copier.
  Rien ne part sur Internet : le diagnostic est seulement copié, et seulement si on clique. Essai : outils/essais/petit-pc.mjs */
-const VERSION_='0.19.0'; // publier.mjs refuse une version qui n'est pas écrite ici
+const VERSION_='0.19.2'; // publier.mjs refuse une version qui n'est pas écrite ici
 const IMG={eco:false,ko:[],pourquoi:[],sonde:0,oom:0,vu:false,t:0,el:null};
 try{IMG.eco=localStorage.getItem('greffe_eco')==='1'}catch(e){}
 if(typeof navigator==='object'&&navigator.deviceMemory&&navigator.deviceMemory<=4)IMG.eco=true;
@@ -14947,7 +14947,10 @@ function gs_jambes(W,A,n,md,R,hz){
 /* Coude : tourné vers le dehors et le bas, il suit la direction du bras sans jamais basculer d'un côté à l'autre.
  (rotation minimale depuis une direction de référence ; le seul point de bascule est derrière la nuque : aucun geste n'y envoie la main) */
 function gs_coude(d,D,a){
- const c=Math.cos(a),s=Math.sin(a),x=(D[0]*c+D[1]*s)*d,y=-D[0]*s+D[1]*c,z=D[2],A=.37,B=-.798,C=-.476,X=.69,Y=.579,Z=-.434,k=1/Math.max(.06,1+A*x+B*y+C*z),u=B*z-C*y,v=C*x-A*z,w=A*y-B*x,p=v*Z-w*Y,q=w*X-u*Z,r=u*Y-v*X,ex=(X+p+(v*r-w*q)*k)*d,ey=Y+q+(w*p-u*r)*k,ez=Z+r+(u*q-v*p)*k;return[ex*c-ey*s,ex*s+ey*c,ez]}
+ const c=Math.cos(a),s=Math.sin(a),x=(D[0]*c+D[1]*s)*d,y=-D[0]*s+D[1]*c,z=D[2],A=.37,B=-.798,C=-.476,X=.69,Y=.579,Z=-.434,k=1/Math.max(.06,1+A*x+B*y+C*z),u=B*z-C*y,v=C*x-A*z,w=A*y-B*x,p=v*Z-w*Y,q=w*X-u*Z,r=u*Y-v*X;let ex=X+p+(v*r-w*q)*k,ey=Y+q+(w*p-u*r)*k,ez=Z+r+(u*q-v*p)*k;
+ // Bras qui pend : le coude part en arrière, pas sur le côté (sinon, de face, l'avant-bras rentre vers le bassin comme un bras cassé)
+ const bas=.9*liss(clamp((-z-.3)/.5,0,1));if(bas>0){const m=.18*x+y,bx=.18-m*x,by=1-m*y,bz=-m*z,an=bas*Math.atan2((y*ez-z*ey)*bx+(z*ex-x*ez)*by+(x*ey-y*ex)*bz,ex*bx+ey*by+ez*bz),C1=Math.cos(an),S1=Math.sin(an),nx=ex*C1+(y*ez-z*ey)*S1,ny=ey*C1+(z*ex-x*ez)*S1;ez=ez*C1+(x*ey-y*ex)*S1;ex=nx;ey=ny}
+ ex*=d;return[ex*c-ey*s,ex*s+ey*c,ez]}
 /* D'un point à un autre en tournant autour de l'épaule h, par le dehors : en ligne droite, la main qui revient de derrière pour saisir la poignée la traverserait, et le bras se retournerait en une image.
  Réservé aux gardes marquées « tourne » : pour une hampe, la ligne droite passe déjà au large et le détour fait un à-coup */
 function gs_autour(h,a,b,p){const A=v3(a,h,-1),B=v3(b,h,-1),x=Math.hypot(...A)||1,y=Math.hypot(...B)||1,c=dot3(A,B)/x/y,w=1.4*(1-c)*(1-c)*p*(1-p),D=[A[0]/x*(1-p)+B[0]/y*p+.9*w,A[1]/x*(1-p)+B[1]/y*p-.3*w,A[2]/x*(1-p)+B[2]/y*p-.3*w];return v3(h,D,(x+(y-x)*p)/(Math.hypot(...D)||1))}
@@ -15034,7 +15037,7 @@ function gs_heros(e,u,L,a,dt,S,opt){
  const Z=gs_tombe(e,g,dt),zq=Z?Z[0]:0,re=Math.sin(n.t*2.3),av=-n.ly,im0=(1-mv)*(1-act),mr=mv*(1-ru),mo=Math.min(1,n.mort/.6),ch=Z?0:liss(mo*2.2),v2=n.sp*n.sp||1,dir=n.lx*-n.ly/(v2+2.4)*1.62;
  const lev=L.legs===4?.12+.05*Math.sin(n.t*2.1):L.legs===2?.05+.02*Math.sin(n.t*1.8):0; /* Morkath flotte ; Nyx garde ses deux pieds au sol, les pattes le hissent un peu */
  const vit=(1-mv)*(1-ru)*(1-ch)*(Z?0:1); /* le souffle : buste et lame se décalent d'un quart de temps, tout ne s'arrête jamais ensemble */
-  const hxL=(av>0?gs_sat(av*.08,.4)*al.av:gs_sat(av*.075,.16))*mr*(1-.7*act)+al.hx+ru*1.0,hyL=-gs_sat(n.lx*.05,.2)*mr+al.hy+.022*Math.sin(n.t*1.15)*im0,hzL=dir*mr*(1-.45*act)+al.hz,cxL=.05*mr+al.cx-rcy*.46+ru*.12+re*.016*im0+.036*Math.cos(n.t*2.3)*vit,czL=al.cz+.02*Math.sin(n.t*2.3)*vit,dzL=al.dz+(re*.013-.012)*im0-ru*.16-ch*.5;
+  const hxL=(av>0?gs_sat(av*.08,.4)*al.av:gs_sat(av*.075,.16))*mr*(1-.7*act)*(1-ru)+al.hx*(1-ru)+ru*.66,hyL=-gs_sat(n.lx*.05,.2)*mr+al.hy+.022*Math.sin(n.t*1.15)*im0,hzL=dir*mr*(1-.45*act)+al.hz,cxL=.05*mr+al.cx-rcy*.46+ru*.2+re*.016*im0+.036*Math.cos(n.t*2.3)*vit,czL=al.cz+.02*Math.sin(n.t*2.3)*vit,dzL=al.dz+(re*.013-.012)*im0-ru*.16-ch*.5;
  let hz=O[I.hz]+hzL,hx=O[I.hx]+hxL+ch*.35,hy=O[I.hy]+hyL,cz=O[I.cz]+czL,cx=O[I.cx]+cxL+ch*.3,cy=O[I.cy]+al.cy+rcx*.4,dz=O[I.dz]+dzL,tete=-rcy*.34;const sp=O[I.sp],vol=Math.max(0,O[I.vol]);
  if(k==='armL'||k==='armR'){const d=k==='armL'?1:-1;cz+=d*(.55*pre-.6*post);hx+=-.14*pre+.24*post;dz-=.06*pre+.08*post}
  if(k==='head'){cx+=-.42*pre+.34*post;tete+=-.35*pre+.3*post;dz-=.06*post}
@@ -15176,11 +15179,11 @@ function gs_pattes(W,A,n,md,k,pre,Z,zq,hx){
  z : au calme ; epaule : la seule fantaisie, lame à plat sur l'épaule ; r : garde de combat, à deux mains, qui dure 0,6 s après un coup ; c : en course, la pointe devant --- */
 GS_GARDES.epee={tourne:1,
  r:{b:[18,7,0,-.17,.03,0],c:[22,10,0],m:[-16,.42,1.02],w:[4,20,-40],p:[1,-.12],l:[24,.42,1.0]},
- z:{b:[10,-3,1.5,-.02,.0,-.035],c:[6,-4,-1.5],t:[-1],m:[-56,.4,.94],w:[16,-44,-30],p:[0,-.12],l:[62,.36,.93]},pdz:[[-.07,-.08],[.07,.12]],
+ z:{b:[10,-3,1.5,-.02,.0,-.035],c:[6,-4,-1.5],t:[-1],m:[-76,.47,.7],w:[6,-41,-30],p:[0,-.12],l:[74,.42,.8]},pdz:[[-.07,-.08],[.07,.12]],
  epaule:{b:[4,-4,2,.01,0,-.04],c:[0,-7,-2],m:[-50,.38,1.14],w:[22,121,-10]},
- c:{b:[0,0,0,.035],c:[0,3,0],m:[-62,.4,.9],w:[-16,-22,-30],l:[48,.36,1.02],p:[0,-.12]},
- d:{b:[-6,0],c:[-14,0,0],m:[-26,.72,1.74],w:[4,56,0],l:[150,.56,1.2],p:[0,-.12]},pd:[[-.17,.34],[.21,-.34]],bal:.25,balG:.9,foule:.35,
- face:GS_DOS};
+ c:{b:[0,0,0,.035],c:[0,3,0],m:[-74,.54,.84],w:[-12,-18,-30],l:[48,.36,1.02],p:[0,-.12]},
+ d:{b:[-6,0],c:[-10,0,0],m:[-52,.66,1.28],w:[2,34,-20],l:[150,.56,1.2],p:[0,-.12]},pd:[[-.17,.34],[.21,-.34]],bal:.25,balG:.9,foule:.35,
+ face:[...GS_DOS,[-90,34,10,4,26,.1,1],[-90,30,8,0,18,.06,2]]};
 GS_GESTES.epee=[
  // Taille de droite à gauche : armé court, serré contre l'épaule ; puis le bras s'ouvre en entier, la jambe arrière s'étire dans l'axe du coup, et il tient la pose
  {k:[[.45,{b:[-20,0,-3,-.16,-.06,0],c:[-50,-2,-6],t:[-2],m:[-72,.4,1.45],w:[-82,58,-24],l:[20,.46,1.2],p:[0,-.12]}],
