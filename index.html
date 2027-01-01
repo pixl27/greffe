@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://pixl27.github.io/greffe/">
 <meta property="og:title" content="Splice: The Fallen Gods">
 <meta property="og:description" content="Ils t’ont pris ton corps, prends le leur. Un jeu d’action à jouer tout de suite dans ton navigateur, sur ordinateur.">
-<meta property="og:image" content="https://pixl27.github.io/greffe/apercu.jpg?v=0.17.0">
+<meta property="og:image" content="https://pixl27.github.io/greffe/apercu.jpg?v=0.18.0">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -87,52 +87,55 @@ body[data-etat=telephone] .touches{display:none}
 <g class="basL"><g clip-path="url(#lgB)" transform="translate(7 6)" font-family="Grenze" font-weight="900" font-size="236" stroke-linejoin="round"><text x="0" y="182" textLength="652" lengthAdjust="spacingAndGlyphs" letter-spacing="10" fill="none" stroke="#0a0609" stroke-width="16">SPLICE</text><text x="0" y="182" textLength="652" lengthAdjust="spacingAndGlyphs" letter-spacing="10" fill="url(#lgC)">SPLICE</text><text x="0" y="182" textLength="652" lengthAdjust="spacingAndGlyphs" letter-spacing="10" fill="url(#lgR)">SPLICE</text></g></g>
 <g id="points"></g>
 <g class="sous" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M82 246H4M70 239l6 14M55 239l6 14M40 239l6 14M25 239l6 14M10 239l6 14M570 246H648M576 239l6 14M591 239l6 14M606 239l6 14M621 239l6 14M636 239l6 14" stroke="#0a0609" stroke-width="9"/><path d="M82 246H4M70 239l6 14M55 239l6 14M40 239l6 14M25 239l6 14M10 239l6 14M570 246H648M576 239l6 14M591 239l6 14M606 239l6 14M621 239l6 14M636 239l6 14" stroke="#d8344a" stroke-width="3.600"/><text x="327.750" y="263.400" text-anchor="middle" font-family="Grenze" font-weight="700" font-size="56" letter-spacing="3.500" stroke="#0a0609" stroke-width="11" fill="url(#lgO)" paint-order="stroke">THE FALLEN GODS</text></g></svg>
-<p class="dit">Ils t’ont pris ton corps. Prends le leur.</p>
+<p class="dit" data-en="They took your body. Take theirs.">Ils t’ont pris ton corps. Prends le leur.</p>
 
 <section data-pour="charge">
- <h1 id="tTitre">Le jeu se charge</h1>
+ <h1 id="tTitre" data-en="Loading the game">Le jeu se charge</h1>
  <div class="plaie" role="progressbar" aria-labelledby="tTitre" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i style="--p:0%"></i></div>
- <div class="chiffres"><b id="tMo">Connexion…</b><span id="tTemps"></span></div>
- <p>Il se lance tout seul dès que c’est prêt. Tu peux aussi jouer à la manette.</p>
+ <div class="chiffres"><b id="tMo" data-en="Connecting…">Connexion…</b><span id="tTemps"></span></div>
+ <p data-en="It starts on its own as soon as it’s ready. You can also play with a controller.">Il se lance tout seul dès que c’est prêt. Tu peux aussi jouer à la manette.</p>
 </section>
 <section data-pour="echec" hidden>
- <h1>Le chargement s’est arrêté</h1>
+ <h1 data-en="Loading stopped">Le chargement s’est arrêté</h1>
  <p id="tEchec"></p>
- <button class="btn" id="bRetente">Réessayer</button>
+ <button class="btn" id="bRetente" data-en="Try again">Réessayer</button>
 </section>
 <section data-pour="sans3d" hidden>
- <h1>Ton navigateur ne peut pas afficher le jeu</h1>
- <p>Il lui manque WebGL2, qui sert à dessiner la 3D. Ouvre ce lien dans <b>Chrome</b> ou <b>Edge</b> à jour, sur un ordinateur. Si c’est déjà le cas, active l’accélération graphique dans les réglages du navigateur, puis relance-le.</p>
- <button class="btn copie">Copier le lien</button>
+ <h1 data-en="Your browser can’t run the game">Ton navigateur ne peut pas afficher le jeu</h1>
+ <p data-en="It lacks WebGL2, which draws the 3D. Open this link in an up-to-date <b>Chrome</b> or <b>Edge</b>, on a computer. If that’s already the case, turn on graphics acceleration in the browser settings, then restart it.">Il lui manque WebGL2, qui sert à dessiner la 3D. Ouvre ce lien dans <b>Chrome</b> ou <b>Edge</b> à jour, sur un ordinateur. Si c’est déjà le cas, active l’accélération graphique dans les réglages du navigateur, puis relance-le.</p>
+ <button class="btn copie" data-en="Copy the link">Copier le lien</button>
 </section>
 <section data-pour="telephone" hidden>
- <h1>Ce jeu se joue sur ordinateur</h1>
- <p>Il faut un clavier et une souris, ou une manette. Garde le lien de côté, puis ouvre-le dans <b>Chrome</b> ou <b>Edge</b> sur ton ordinateur : le jeu se lance tout de suite, sans rien installer.</p>
- <button class="btn copie partage">M’envoyer le lien</button>
- <button class="lien" id="bQuandMeme">J’ai une manette, ou un clavier et une souris : lancer quand même</button>
+ <h1 data-en="This game is played on a computer">Ce jeu se joue sur ordinateur</h1>
+ <p data-en="You need a keyboard and mouse, or a controller. Keep the link, then open it in <b>Chrome</b> or <b>Edge</b> on your computer: the game starts right away, with nothing to install.">Il faut un clavier et une souris, ou une manette. Garde le lien de côté, puis ouvre-le dans <b>Chrome</b> ou <b>Edge</b> sur ton ordinateur : le jeu se lance tout de suite, sans rien installer.</p>
+ <button class="btn copie partage" data-en="Send myself the link">M’envoyer le lien</button>
+ <button class="lien" id="bQuandMeme" data-en="I have a controller, or a keyboard and mouse: start anyway">J’ai une manette, ou un clavier et une souris : lancer quand même</button>
 </section>
-<noscript><section><h1>JavaScript est coupé</h1><p>Le jeu en a besoin. Réactive-le pour cette page, puis recharge-la.</p></section><style>section[data-pour]{display:none}</style></noscript>
+<noscript><section><h1>JavaScript est coupé</h1><p>Le jeu en a besoin. Réactive-le pour cette page, puis recharge-la.</p><p lang="en">JavaScript is off. The game needs it: turn it on for this page, then reload.</p></section><style>section[data-pour]{display:none}</style></noscript>
 
 <ul class="touches">
- <li>Se déplacer <b id="kDir">Flèches</b></li>
- <li>Viser <b>Souris</b></li>
- <li>Attaquer <b>Clic gauche</b></li>
- <li>Coup spécial <b>Clic droit</b></li>
- <li>Esquiver (ruée) <b>Espace</b></li>
- <li>Parler, ouvrir, arracher un membre <b data-k="KeyG">G</b></li>
- <li>Pouvoirs greffés <b id="kMembres">Q E R F</b></li>
- <li>Éveil, quand la jauge est pleine <b data-k="KeyC">C</b></li>
- <li>Pouvoir d’ADN pris aux monstres <b data-k="KeyX">X</b></li>
- <li>Pause et réglages <b>Échap</b></li>
+ <li data-en="Move">Se déplacer <b id="kDir">Flèches</b></li>
+ <li data-en="Aim">Viser <b data-en="Mouse">Souris</b></li>
+ <li data-en="Attack">Attaquer <b data-en="Left click">Clic gauche</b></li>
+ <li data-en="Special">Coup spécial <b data-en="Right click">Clic droit</b></li>
+ <li data-en="Dodge (dash)">Esquiver (ruée) <b data-en="Space">Espace</b></li>
+ <li data-en="Talk, open, tear off a limb">Parler, ouvrir, arracher un membre <b data-k="KeyG">G</b></li>
+ <li data-en="Spliced powers">Pouvoirs greffés <b id="kMembres">Q E R F</b></li>
+ <li data-en="Awakening, when the gauge is full">Éveil, quand la jauge est pleine <b data-k="KeyC">C</b></li>
+ <li data-en="DNA power taken from monsters">Pouvoir d’ADN pris aux monstres <b data-k="KeyX">X</b></li>
+ <li data-en="Pause and settings">Pause et réglages <b data-en="Esc">Échap</b></li>
 </ul>
-<footer><span>Version 0.17.0, 1 janvier 2027</span><a href="https://github.com/pixl27/greffe/releases/latest/download/Splice-Windows.zip">Télécharger pour Windows</a><a href="https://github.com/pixl27/greffe/blob/main/NOUVEAUTES.md" target="_blank" rel="noopener">Nouveautés</a><a href="https://github.com/pixl27/greffe#donner-ton-avis" target="_blank" rel="noopener">Donner ton avis</a><span id="tNavigateur" hidden>Le jeu n’a jamais été essayé sur ce navigateur. En cas de souci, ouvre-le dans Chrome ou Edge.</span></footer>
+<footer><span data-en="Version 0.18.0">Version 0.18.0, 1 janvier 2027</span><a href="https://github.com/pixl27/greffe/releases/latest/download/Splice-Windows.zip" data-en="Download for Windows">Télécharger pour Windows</a><a href="https://github.com/pixl27/greffe/blob/main/NOUVEAUTES.md" target="_blank" rel="noopener" data-en="What’s new">Nouveautés</a><a href="https://github.com/pixl27/greffe#donner-ton-avis" target="_blank" rel="noopener" data-en="Give feedback">Donner ton avis</a><span id="tNavigateur" hidden data-en="The game has never been tried in this browser. If something goes wrong, open it in Chrome or Edge.">Le jeu n’a jamais été essayé sur ce navigateur. En cas de souci, ouvre-le dans Chrome ou Edge.</span></footer>
 </main>
 <script>
 (() => {
 'use strict';
-const FICHIER = 'jeu-0.17.0.html', TAILLE = 58771865, EMPREINTE = 'd5556ee67397dfcd4c1692a57cd12207dec0e9bf61322c8d1e6256f03efd24e9', RESERVE = 'greffe-jeu';
+const FICHIER = 'jeu-0.18.0.html', TAILLE = 59439910, EMPREINTE = '65a56fd04854f547d8773cc7043246f6621ec788f59ab938a0ab7e5514184932', RESERVE = 'greffe-jeu';
 const $ = s => document.querySelector(s), svg = $('.logo'), attend = ms => new Promise(r => setTimeout(r, ms));
-const mo = n => (n / 1e6).toFixed(1).replace('.', ',') + ' Mo';
+const mo = n => t((n / 1e6).toFixed(1).replace('.', ',') + ' Mo', (n / 1e6).toFixed(1) + ' MB');
+const ANGLAIS = (() => { let c = null, vieux = false; try { c = localStorage.getItem('greffe_langue'); vieux = ['greffe_meta', 'greffe_best', 'greffe_reglages'].some(k => localStorage.getItem(k) !== null); } catch {} return c === 'en' || c !== 'fr' && !vieux && !/^fr\b/i.test(navigator.language || 'fr'); })();
+const t = (fr, en) => ANGLAIS ? en : fr;
+if (ANGLAIS) { document.documentElement.lang = 'en'; for (const e of document.querySelectorAll('[data-en]')) if (e.tagName === 'LI') e.firstChild.data = e.dataset.en + ' '; else e.innerHTML = e.dataset.en; }
 let octets = null, recu = 0, poids = TAILLE, mesures = [], occupe = false;
 
 /* Les points de suture du titre : ils apparaissent avec la progression */
@@ -146,8 +149,8 @@ function avance() {
   mesures.push([t, recu]); while (mesures.length > 2 && t - mesures[0][0] > 6000) mesures.shift();
   const v = (recu - mesures[0][1]) / Math.max(1, t - mesures[0][0]), s = v > 0 ? (TAILLE - recu) / v / 1000 : 0;
   $('.plaie i').style.setProperty('--p', p * 100 + '%'); $('.plaie').setAttribute('aria-valuenow', Math.floor(p * 100));
-  $('#tMo').textContent = mo(p * poids) + ' sur ' + mo(poids);
-  $('#tTemps').textContent = p < 1 && t - mesures[0][0] > 1500 && s > 3 ? 'encore ' + (s < 55 ? Math.ceil(s / 5) * 5 + ' s' : Math.max(1, Math.round(s / 60)) + ' min') + ' environ' : '';
+  $('#tMo').textContent = mo(p * poids) + t(' sur ', ' of ') + mo(poids);
+  $('#tTemps').textContent = p < 1 && t - mesures[0][0] > 1500 && s > 3 ? t('encore ', 'about ') + (s < 55 ? Math.ceil(s / 5) * 5 + ' s' : Math.max(1, Math.round(s / 60)) + ' min') + t(' environ', ' left') : '';
   svg.style.setProperty('--reste', 1 - p); [...$('#points').children].forEach((g, i) => g.classList.toggle('fait', i < Math.round(p * POINTS)));
 }
 
@@ -184,23 +187,23 @@ async function charge() {
       if (!octets) { octets = new Uint8Array(TAILLE); recu = 0; }
       for (let essai = 0; ; essai++) { const avant = recu;
         try { await morceau(); break; }
-        catch (e) { if (e.abime || e.statut === 404) throw e; if (recu > avant) essai = 0; if (essai >= 3) throw e; $('#tTemps').textContent = 'connexion coupée, reprise…'; await attend(1000 * 2 ** essai); } }
+        catch (e) { if (e.abime || e.statut === 404) throw e; if (recu > avant) essai = 0; if (essai >= 3) throw e; $('#tTemps').textContent = t('connexion coupée, reprise…', 'connection lost, resuming…'); await attend(1000 * 2 ** essai); } }
       if (!await bon(octets)) throw Object.assign(Error('empreinte différente'), { abime: true });
       o = octets; await garde(o);
-    } else { recu = TAILLE; poids = TAILLE; avance(); $('#tMo').textContent = 'Déjà téléchargé'; }
-    $('#tTitre').textContent = 'C’est prêt'; $('#tTemps').textContent = ''; await attend(450); lance(o);
+    } else { recu = TAILLE; poids = TAILLE; avance(); $('#tMo').textContent = t('Déjà téléchargé', 'Already downloaded'); }
+    $('#tTitre').textContent = t('C’est prêt', 'Ready'); $('#tTemps').textContent = ''; await attend(450); lance(o);
   } catch (e) {
     const rate = e.abime || e.statut === 404; if (rate) { octets = null; recu = 0; }
-    $('#tEchec').innerHTML = rate ? 'Une nouvelle version est sans doute en train d’arriver. Attends une minute, puis réessaie.'
-      : recu ? `La connexion a coupé après <b>${mo(recu / TAILLE * poids)} sur ${mo(poids)}</b>. Ce qui est déjà là est gardé : le chargement reprendra au même endroit.`
-      : 'Impossible de joindre le site. Vérifie ta connexion à Internet, puis réessaie.';
+    $('#tEchec').innerHTML = rate ? t('Une nouvelle version est sans doute en train d’arriver. Attends une minute, puis réessaie.', 'A new version is probably on its way. Wait a minute, then try again.')
+      : recu ? t(`La connexion a coupé après <b>${mo(recu / TAILLE * poids)} sur ${mo(poids)}</b>. Ce qui est déjà là est gardé : le chargement reprendra au même endroit.`, `The connection dropped after <b>${mo(recu / TAILLE * poids)} of ${mo(poids)}</b>. What you already have is kept: loading will resume where it stopped.`)
+      : t('Impossible de joindre le site. Vérifie ta connexion à Internet, puis réessaie.', 'Can’t reach the site. Check your Internet connection, then try again.');
     $('#bRetente').dataset.neuf = rate ? '1' : ''; etat('echec');
   } finally { occupe = false; }
 }
 
 /* Lettres affichées selon le clavier (ZQSD ou WASD) : le jeu lit la place des touches, pas la lettre. */
-const lettres = m => { const l = c => (m && m.get(c) || c.slice(3)).toUpperCase(); $('#kDir').textContent = m ? ['KeyW', 'KeyA', 'KeyS', 'KeyD'].map(l).join(' ') + ' ou flèches' : 'ZQSD, WASD ou flèches';
-  if (m) { $('#kMembres').textContent = ['KeyQ', 'KeyE', 'KeyR', 'KeyF'].map(l).join(' '); for (const b of document.querySelectorAll('[data-k]')) b.textContent = l(b.dataset.k); } else $('#kMembres').textContent = 'A (ou Q) E R F'; };
+const lettres = m => { const l = c => (m && m.get(c) || c.slice(3)).toUpperCase(); $('#kDir').textContent = m ? ['KeyW', 'KeyA', 'KeyS', 'KeyD'].map(l).join(' ') + t(' ou flèches', ' or arrow keys') : t('ZQSD, WASD ou flèches', 'WASD or arrow keys');
+  if (m) { $('#kMembres').textContent = ['KeyQ', 'KeyE', 'KeyR', 'KeyF'].map(l).join(' '); for (const b of document.querySelectorAll('[data-k]')) b.textContent = l(b.dataset.k); } else $('#kMembres').textContent = t('A (ou Q) E R F', 'Q E R F'); };
 lettres(null); if (navigator.keyboard && navigator.keyboard.getLayoutMap) navigator.keyboard.getLayoutMap().then(m => m.size && lettres(m)).catch(() => {});
 if (!/Chrome\//.test(navigator.userAgent)) $('#tNavigateur').hidden = false;
 
@@ -208,7 +211,7 @@ $('#bRetente').onclick = e => e.currentTarget.dataset.neuf ? location.reload() :
 $('#bQuandMeme').onclick = charge;
 for (const b of document.querySelectorAll('.copie')) b.onclick = async () => { const u = location.href.split(/[?#]/)[0];
   if (b.classList.contains('partage') && navigator.share) { try { await navigator.share({ title: 'Splice: The Fallen Gods', url: u }); } catch {} return; }
-  try { await navigator.clipboard.writeText(u); b.textContent = 'Lien copié'; } catch { b.textContent = u; } };
+  try { await navigator.clipboard.writeText(u); b.textContent = t('Lien copié', 'Link copied'); } catch { b.textContent = u; } };
 
 const v = document.createElement('canvas').getContext('webgl2'), tel = matchMedia('(pointer:coarse)').matches && !matchMedia('(any-pointer:fine)').matches;
 if (v) { const x = v.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }

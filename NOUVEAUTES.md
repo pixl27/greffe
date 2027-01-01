@@ -1,5 +1,41 @@
 # Nouveautés de Splice: The Fallen Gods
 
+## Version 0.18.0 : Plus dur, et en anglais
+
+1er janvier 2027
+
+Le jeu se joue en anglais, il est bien plus dur, et XYZ a été refait. *English below.*
+
+**En français ou en anglais**
+- Tout est traduit : menus, dons, dialogues, noms. Le choix se fait dans les Réglages, même en pleine partie.
+- Au premier lancement, le jeu prend la langue de ton navigateur.
+
+**Plus dur, surtout quand tu es déjà fort**
+- Vous m’avez dit que c’était beaucoup trop facile. Vous aviez raison : une fois bien équipé, on gagnait presque à chaque fois.
+- Les ennemis du début frappent plus fort et arrivent plus nombreux. Les salles des deux premiers étages soignent moins.
+- Les boss ont plus de vie, et leurs coups comptent même si tu as beaucoup de vie.
+- Nouveau : la **Faim**. Plus tu portes de Chair et d’ADN, plus les coups reçus font mal et plus les boss tiennent. Tu gagnes aussi plus d’os. L’écran Anatomie te dit combien.
+- Second cœur te relève avec moins de vie.
+
+**XYZ, celui qui plie le monde**
+- Son apparence, son portrait, ses salles et ses attaques ont été refaits. Il a maintenant ses propres sons.
+
+**À me dire**
+- À quel étage meurs-tu ? Après combien de parties gagnes-tu pour la première fois ? Réglages, puis « Copier le diagnostic » : le texte contient maintenant le résumé de tes douze dernières parties, et rien de personnel.
+
+**Sauvegardes**
+- Ta progression est gardée. La version Windows a les mêmes nouveautés.
+
+---
+
+**English**
+- The whole game is now in English: menus, boons, dialogue, names. Change the language in Settings at any time.
+- It is much harder, above all once you are well equipped. Early enemies hit harder and come in larger numbers, rooms heal less, bosses last longer.
+- New: **Hunger**. The more Flesh and DNA you carry, the harder you get hit and the longer bosses last. You also earn more bone. The Anatomy screen shows how much.
+- XYZ, the one who folds the world, has a new look, new rooms, new attacks and new sounds.
+- Tell me which floor kills you, and how many runs your first win took. Settings, then “Copy the diagnostic”: the text now includes a summary of your last twelve runs, and nothing personal.
+- Your progress is kept.
+
 ## Version 0.17.0 : Celui qui plie le monde
 
 1er janvier 2027

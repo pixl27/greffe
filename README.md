@@ -7,7 +7,7 @@ Il te faut un **ordinateur**, **Chrome** ou **Edge**, et de quoi jouer : clavier
 
 ## ⬇ [Télécharger pour Windows](https://github.com/pixl27/greffe/releases/latest/download/Splice-Windows.zip)
 
-Le même jeu dans sa propre fenêtre, en plein écran, sans navigateur ni Internet. 41 Mo, pour Windows 10 et 11. C’est aussi la version à prendre si le jeu rame ou s’affiche mal dans ton navigateur.
+Le même jeu dans sa propre fenêtre, en plein écran, sans navigateur ni Internet. 44 Mo, pour Windows 10 et 11. C’est aussi la version à prendre si le jeu rame ou s’affiche mal dans ton navigateur.
 
 1. Fais un clic droit sur `Splice-Windows.zip`, puis **Extraire tout**.
 2. Ouvre `Splice.exe` dans le dossier extrait. Garde-le à côté du dossier `data`, qui contient le jeu.
@@ -15,6 +15,10 @@ Le même jeu dans sa propre fenêtre, en plein écran, sans navigateur ni Intern
 La première fois, Windows peut afficher « Windows a protégé votre ordinateur », parce que le jeu n'a pas de signature payante. Clique sur **Informations complémentaires**, puis **Exécuter quand même**.
 
 [![Le héros de dos, face à trois géants enchaînés au fond d’un gouffre](apercu.jpg)](https://pixl27.github.io/greffe/)
+
+## In English
+
+[Play now](https://pixl27.github.io/greffe/) in Chrome or Edge on a computer, or [download the Windows version](https://github.com/pixl27/greffe/releases/latest/download/Splice-Windows.zip): right-click the zip, choose **Extract all**, then open `Splice.exe`. The game follows your browser's language, and you can change it in Settings at any time. Tell me what you think in [the tickets](https://github.com/pixl27/greffe/issues), in English or in French.
 
 ## Le jeu
 
@@ -75,6 +79,6 @@ Dans les deux cas, dis ce que tu faisais, ce qui s'est passé, et si tu joues av
 - La version Windows a sa propre progression, séparée de celle du navigateur. Elle reste quand tu remplaces le dossier par une version plus récente, y compris si tu avais `Greffe.exe` ou `Splice.exe` tout seul.
 - Pour jouer sans Internet, télécharge le fichier dont le nom commence par `splice-` dans la [dernière publication](https://github.com/pixl27/greffe/releases/latest), puis ouvre-le dans Chrome ou Edge.
 
-Version 0.17.0, 1 janvier 2027. [Voir les nouveautés](NOUVEAUTES.md).
+Version 0.18.0, 1 janvier 2027. [Voir les nouveautés](NOUVEAUTES.md).
 
 <sub>Polices Grenze et Alegreya Sans, sous licence SIL Open Font License 1.1.</sub>
