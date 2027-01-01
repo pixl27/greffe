@@ -1,5 +1,49 @@
 # Nouveautés de Splice: The Fallen Gods
 
+## Version 0.19.0 : Bronze noir
+
+1er janvier 2027
+
+De nouvelles arènes, un héros qui bouge enfin comme un héros, et quatre boss réanimés. *English below.*
+
+**Les arènes**
+- Les 33 salles ont été refaites : bronze noir, pierre, braises, soie. Chaque étage a sa couleur et sa lumière.
+- Le sol a du relief : les joints et les gravures se creusent quand tu te déplaces.
+- Le centre des salles ne brille plus. On voit mieux les ennemis et les zones de danger.
+
+**Le héros et ses armes**
+- Il se tient debout, tranquille, l’arme basse devant lui. Il court à grandes foulées.
+- Les 33 armes ont leur façon d’être portées : la hache pèse, la lance se tient le long du corps, le bouclier couvre le buste, les pistolets restent à la hanche.
+- Les coups partent en vraie fente et la pose tient un instant. Le rythme, la portée et les dégâts n’ont pas changé.
+- Quand tu prends un coup, son corps le montre, dans le sens du choc.
+
+**Les boss**
+- Gorak, Ignara, Nyx et Morkath ont chacun leur façon de bouger, et elle change quand ils s’énervent.
+- Morkath a une nouvelle attaque : il plante sa faux au loin, et il la rejoint.
+- Nyx, Voltar et Morkath ont un peu moins de vie, pour que la difficulté reste celle de la 0.18.0.
+
+**Corrigé**
+- Quand tu enchaînais beaucoup de parties sans relancer le jeu, certains groupes d’ennemis ne venaient presque plus. Ils reviennent tous.
+
+**À me dire**
+- Le jeu est-il plus lent chez toi qu’avant ? Réglages, « Images », puis « Légères, pour un petit PC » : cela coupe le relief. « Copier le diagnostic » me donne le reste, et rien de personnel.
+- Une arme mal tenue, un geste qui fait rire : dis-moi laquelle.
+
+**Sauvegardes**
+- Ta progression est gardée. La version Windows a les mêmes nouveautés.
+
+---
+
+**English**
+- All 33 arenas have been rebuilt in black bronze, stone, embers and silk. Floors now have real depth, and the centre of each room no longer glows, so enemies and danger zones read better.
+- The hero stands tall, runs in long strides, and carries each of the 33 weapons in its own way. Strikes land in full lunges. Speed, reach and damage are unchanged.
+- The hero’s body now reacts when you get hit.
+- Gorak, Ignara, Nyx and Morkath each move in their own way, and change as they get angry. Morkath has a new attack: he plants his scythe far away, then joins it.
+- Nyx, Voltar and Morkath have a little less health, to keep the difficulty where 0.18.0 set it.
+- Fixed: after many runs in a row without restarting the game, some enemy groups almost stopped showing up. They all come back now.
+- Does the game run slower than before? In Settings, light images turn the floor depth off. “Copy the diagnostic” tells me the rest, and nothing personal.
+- Your progress is kept.
+
 ## Version 0.18.0 : Plus dur, et en anglais
 
 1er janvier 2027
