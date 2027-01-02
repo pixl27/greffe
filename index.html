@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://pixl27.github.io/greffe/">
 <meta property="og:title" content="Splice: The Fallen Gods">
 <meta property="og:description" content="Ils t’ont pris ton corps, prends le leur. Un jeu d’action à jouer tout de suite dans ton navigateur, sur ordinateur.">
-<meta property="og:image" content="https://pixl27.github.io/greffe/apercu.jpg?v=0.20.0">
+<meta property="og:image" content="https://pixl27.github.io/greffe/apercu.jpg?v=0.21.0">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -125,12 +125,12 @@ body[data-etat=telephone] .touches{display:none}
  <li data-en="DNA power taken from monsters">Pouvoir d’ADN pris aux monstres <b data-k="KeyX">X</b></li>
  <li data-en="Pause and settings">Pause et réglages <b data-en="Esc">Échap</b></li>
 </ul>
-<footer><span data-en="Version 0.20.0">Version 0.20.0, 2 janvier 2027</span><a href="https://github.com/pixl27/greffe/releases/latest/download/Splice-Windows.zip" data-en="Download for Windows">Télécharger pour Windows</a><a href="https://github.com/pixl27/greffe/blob/main/NOUVEAUTES.md" target="_blank" rel="noopener" data-en="What’s new">Nouveautés</a><a href="https://github.com/pixl27/greffe#donner-ton-avis" target="_blank" rel="noopener" data-en="Give feedback">Donner ton avis</a><span id="tNavigateur" hidden data-en="The game has never been tried in this browser. If something goes wrong, open it in Chrome or Edge.">Le jeu n’a jamais été essayé sur ce navigateur. En cas de souci, ouvre-le dans Chrome ou Edge.</span></footer>
+<footer><span data-en="Version 0.21.0">Version 0.21.0, 2 janvier 2027</span><a href="https://github.com/pixl27/greffe/releases/latest/download/Splice-Windows.zip" data-en="Download for Windows">Télécharger pour Windows</a><a href="https://github.com/pixl27/greffe/blob/main/NOUVEAUTES.md" target="_blank" rel="noopener" data-en="What’s new">Nouveautés</a><a href="https://github.com/pixl27/greffe#donner-ton-avis" target="_blank" rel="noopener" data-en="Give feedback">Donner ton avis</a><span id="tNavigateur" hidden data-en="The game has never been tried in this browser. If something goes wrong, open it in Chrome or Edge.">Le jeu n’a jamais été essayé sur ce navigateur. En cas de souci, ouvre-le dans Chrome ou Edge.</span></footer>
 </main>
 <script>
 (() => {
 'use strict';
-const FICHIER = 'jeu-0.20.0.html', TAILLE = 67931021, EMPREINTE = '3fd2f48d4e696407f082d1a25e93cf8f896f929eb1d9f44df4e4ac2d6ab49693', RESERVE = 'greffe-jeu';
+const FICHIER = 'jeu-0.21.0.html', TAILLE = 68006083, EMPREINTE = '310dc4033dfc948592ff23dba7f7eaf47e260bea5e45b1758ebf93ab92f396b7', RESERVE = 'greffe-jeu';
 const $ = s => document.querySelector(s), svg = $('.logo'), attend = ms => new Promise(r => setTimeout(r, ms));
 const mo = n => t((n / 1e6).toFixed(1).replace('.', ',') + ' Mo', (n / 1e6).toFixed(1) + ' MB');
 const ANGLAIS = (() => { let c = null, vieux = false; try { c = localStorage.getItem('greffe_langue'); vieux = ['greffe_meta', 'greffe_best', 'greffe_reglages'].some(k => localStorage.getItem(k) !== null); } catch {} return c === 'en' || c !== 'fr' && !vieux && !/^fr\b/i.test(navigator.language || 'fr'); })();

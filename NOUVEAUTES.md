@@ -1,5 +1,47 @@
 # Nouveautés de Splice: The Fallen Gods
 
+## Version 0.21.0 : Lumière des Titans
+
+2 janvier 2027
+
+Les dons des Titans deviennent de la lumière. *English below.*
+
+**Attaques**
+- Les 8 dons d’attaque sont refaits. C’est la traînée de ton arme qui devient braise, éclair, eau, givre, sève ou ombre.
+- L’effet est bref et laisse voir l’ennemi, qui prend un instant la couleur du Titan au lieu de devenir tout blanc.
+- Cronos : l’écho rejoue ton coup là où tu l’as donné.
+
+**Éveils, coups spéciaux, greffes et ruées**
+- Plus d’objets posés au milieu du combat : ils sont presque tous redessinés en lumière, plus courts et plus lisibles.
+- Typhon : un serpent d’éclair s’enroule autour de la salle, puis frappe.
+- Océan : une grande marée transparente, et de vrais geysers.
+- Némésis : une épée suspendue, et une chaîne qui claque derrière ta ruée.
+- Cronos : des engrenages de lumière au sol.
+- Le sillage de ta ruée prend la couleur du Titan.
+
+**Dons jumeaux et légendaires**
+- Les 28 jumeaux et les 8 légendaires ont eux aussi leur propre effet : un arbre de foudre, un tourbillon, une fleur de givre, des chaînes, des spectres…
+
+**États**
+- Brûlure, venin, écho et sentence sont allégés : on lit mieux qui souffre de quoi.
+
+**Fluidité**
+- Les gros combats demandent nettement moins de travail à l’ordinateur.
+- Corrigé : avec six dons de Prométhée, la liste de tes pouvoirs actifs pouvait planter.
+- Corrigé : sous l’orage, la pluie partait de côté de plus en plus vite quand la partie durait.
+
+Dégâts, portée et durée des dons n’ont pas changé. Ta progression est gardée. Suite : les Titans.
+
+---
+
+**English**
+- The Titans’ boons are now made of light. All 8 attack boons are redone: your weapon’s own trail turns into ember, lightning, water, frost, sap or shadow.
+- Awakenings, specials, grafts and dashes: no more objects dropped on the fight. Nearly all are redrawn as light, shorter and easier to read: a lightning serpent, a clear tide, a hanging sword, gears of light.
+- All 28 duo boons and 8 legendary boons have their own effect too.
+- A struck enemy briefly takes the Titan’s colour instead of turning white. Burn, venom, echo and sentence are lighter.
+- Big fights are much easier on your computer. Fixed: with six Prometheus boons, the list of active powers could crash. Fixed: storm rain no longer drifts sideways faster and faster during long runs.
+- Damage, reach and duration are unchanged. Your progress is kept. The Titans themselves come next.
+
 ## Version 0.20.0 : Le réveil des dons
 
 2 janvier 2027
