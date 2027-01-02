@@ -1,5 +1,43 @@
 # Nouveautés de Splice: The Fallen Gods
 
+## Version 0.22.0 : Le cercle des Titans
+
+2 janvier 2027
+
+Chaque Titan a son cercle, et les combats sonnent mieux. *English below.*
+
+**Cercles des dons**
+- Le don t’attend toujours dans son cercle, mais chacun des 8 Titans a maintenant le sien : flammes de Prométhée, éclairs de Typhon, eau d’Océan, glace de Léthé, ronces de Gaïa, ombre et yeux d’Érèbe, lames de Némésis, engrenage de Cronos.
+- Le sol et la lumière autour changent avec lui.
+
+**Coups**
+- L’épée a de nouveaux sons sur la chair et sur la pierre, avec six variantes chacun pour ne pas lasser.
+- Les lames dans le vide, la dague, la ruée, l’os et le dernier coup d’un enchaînement sont retravaillés.
+
+**Mélange**
+- Dans les gros combats, beaucoup moins de sons partent en même temps : on entend enfin ses coups et les attaques qui arrivent.
+- Le tintement des dons passifs est plus doux et plus rare.
+- La foudre de Typhon claque plus court.
+
+**Fluidité et réglages**
+- Corrigé : le jeu se figeait une demi-seconde la première fois qu’on ouvrait un don. La moelle, la trempe, la greffe et le marchand s’ouvrent aussi plus vite.
+- Corrigé : dans la version Windows, la dernière ligne des Réglages sortait du cadre.
+
+Certains bruitages ont été créés avec l’aide d’une IA ; c’est aussi écrit dans les Réglages.
+
+Les règles du jeu n’ont pas changé. Ta progression est gardée. Suite : d’autres sons (armure, coup reçu, feu, ombre).
+
+---
+
+**English**
+- Each of the 8 Titans now has their own boon circle: flames, lightning, water, ice, brambles, shadow and eyes, blades, clockwork. The floor and the light around it change too.
+- New sword sounds on flesh and stone, with six variations each. Missed swings, dagger, dash, bone hits and combo finishers are reworked.
+- Far fewer sounds start at once in big fights: you can finally hear your own hits and incoming attacks. Passive boon chimes are softer and rarer. Typhon’s lightning is snappier.
+- Some sound effects were created with the help of AI. This is also stated in Settings.
+- Fixed: the game froze for half a second the first time you opened a boon. Marrow, tempering, grafting and the merchant open faster too.
+- Fixed: in the Windows version, the last Settings row fell outside its frame.
+- Game rules are unchanged. Your progress is kept. Next: more sounds (armour, getting hit, fire, shadow).
+
 ## Version 0.21.0 : Lumière des Titans
 
 2 janvier 2027
